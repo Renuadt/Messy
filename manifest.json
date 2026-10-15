@@ -1,0 +1,25 @@
+{
+  "name": "AuraMess // SRM Oct '26 Chrono-Culinary OS",
+  "short_name": "AuraMess",
+  "description": "Offline-first, time-aware daily mess schedule PWA with live countdowns, 15-min meal drop alerts, and 3D glassmorphic UI.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#06060b",
+  "theme_color": "#06060b",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='44' fill='%230b0b16'/><circle cx='96' cy='96' r='66' fill='none' stroke='%23ec4899' stroke-width='8'/><path d='M68 58v76M54 58v30c0 9 6 15 14 15s14-6 14-15V58M124 58c-11 0-19 13-19 30v13h13v33h13V58h-7z' stroke='%2338bdf8' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='120' fill='%230b0b16'/><circle cx='256' cy='256' r='176' fill='none' stroke='%23ec4899' stroke-width='20'/><path d='M180 154v204M144 154v80c0 24 16 40 36 40s36-16 36-40v-80M330 154c-28 0-50 34-50 80v34h34v90h34V154h-18z' stroke='%2338bdf8' stroke-width='20' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+:root {
+  --orb-1: #ff6b6b;
+  --orb-2: #feca57;
+  --orb-3: #48dbfb;
+  --glow-primary: rgba(236, 72, 153, 0.55);
+  --glow-secondary: rgba(56, 189, 248, 0.45);
+  --card-border-active: rgba(244, 114, 182, 0.75);
+}
+
+/* Smooth scrolling & iOS tap highlight removal */
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #06060b;
+  overflow-x: hidden;
+}
+
+/* Dynamic Time-of-Day Atmospheric Mesh Orbs */
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  opacity: 0.38;
+  transition: background 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 10s ease-in-out;
+  will-change: transform, background;
+}
+
+.orb-1 {
+  width: 34rem;
+  height: 34rem;
+  top: -10rem;
+  left: -8rem;
+  background: radial-gradient(circle, var(--orb-1), transparent 70%);
+  animation: floatOrb1 18s infinite alternate ease-in-out;
+}
+
+.orb-2 {
+  width: 38rem;
+  height: 38rem;
+  top: 25%;
+  right: -12rem;
+  background: radial-gradient(circle, var(--orb-2), transparent 70%);
+  animation: floatOrb2 22s infinite alternate ease-in-out;
+}
+
+.orb-3 {
+  width: 32rem;
+  height: 32rem;
+  bottom: -10rem;
+  left: 20%;
+  background: radial-gradient(circle, var(--orb-3), transparent 70%);
+  animation: floatOrb3 20s infinite alternate ease-in-out;
+}
+
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse at center, black 60%, transparent 100%);
+}
+
+@keyframes floatOrb1 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(60px, 50px) scale(1.15); }
+}
+@keyframes floatOrb2 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-70px, -40px) scale(1.12); }
+}
+@keyframes floatOrb3 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(40px, -60px) scale(1.18); }
+}
+
+/* Heavy iOS Glassmorphism Surfaces */
+.glass-panel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 100%);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.glass-island {
+  background: rgba(10, 10, 18, 0.78);
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* 3D Perspective Stage for GSAP Card Flip & Liquid Morph */
+.perspective-stage {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.meal-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease,
+              border-color 0.35s ease;
+  will-change: transform;
+}
+
+/* ACTIVE MEAL CARD: Massive, Glowing, Pulsing Aura */
+.meal-card.is-live-meal {
+  grid-column: 1 / -1;
+  border-color: var(--card-border-active) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.13) 0%, rgba(236, 72, 153, 0.07) 50%, rgba(56, 189, 248, 0.08) 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 0 45px -5px var(--glow-primary),
+    0 0 90px -15px var(--glow-secondary),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  animation: liveCardPulse 3.2s infinite ease-in-out;
+}
+
+/* Expanding Glowing Ring Around Active Meal Card */
+.meal-card.is-live-meal::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 1.6rem;
+  padding: 2px;
+  background: linear-gradient(90deg, #38bdf8, #ec4899, #f59e0b, #38bdf8);
+  background-size: 300% 100%;
+  animation: borderSynthFlow 4s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.meal-card.is-live-meal::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 1.75rem;
+  border: 2px solid var(--card-border-active);
+  opacity: 0;
+  pointer-events: none;
+  animation: sonarRingExpand 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes liveCardPulse {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.008);
+  }
+}
+
+@keyframes borderSynthFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+@keyframes sonarRingExpand {
+  0% {
+    transform: scale(0.99);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.035);
+    opacity: 0;
+  }
+}
+
+/* Upcoming Next Meal Subtle Highlight */
+.meal-card.is-next-meal {
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 15px 40px -10px rgba(56, 189, 248, 0.22);
+}
+
+/* Filter Pill Active State */
+.filter-pill.active {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.85), rgba(139, 92, 246, 0.85));
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(236, 72, 153, 0.35);
+}
+
+/* Dish Pill Micro-Interactions */
+.dish-item {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.2s ease,
+              border-color 0.2s ease;
+}
+
+.dish-item:hover {
+  transform: translateY(-2px) scale(1.015);
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.dish-item:active {
+  transform: scale(0.97);
+}
+
+/* Highlighted Student Choice Shimmer */
+.dish-highlighted {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(236, 72, 153, 0.12) 100%);
+  border-color: rgba(251, 191, 36, 0.45) !important;
+}
