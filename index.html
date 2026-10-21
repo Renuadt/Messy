@@ -1,295 +1,50 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="system">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>AURA MESS // SRM Oct '26 Chrono-Culinary OS</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>AuraMess — SRM Hostel Menu</title>
 
-  <!-- PWA & iOS Native Web App Meta Tags -->
-  <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#07070c" id="meta-theme-color" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="AuraMess" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='42' fill='%230b0b16'/><circle cx='90' cy='90' r='62' fill='none' stroke='%23ec4899' stroke-width='8'/><path d='M65 55v70M52 55v28c0 8 6 14 13 14s13-6 13-14V55M115 55c-10 0-18 12-18 28v12h12v30h12V55h-6z' stroke='%2338bdf8' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#F3EDE0" id="meta-theme-color">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AuraMess">
+  <!-- black-translucent draws content under the iOS status bar so the meal block reaches the top edge; padded with env(safe-area-inset-top) -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">
 
-  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="./fonts/bebas-neue-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Space Grotesk"', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    };
-  </script>
+  <style>
+    :root { --bg: #F3EDE0; --ink: #1B1812; color-scheme: light dark; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --bg: #141210; --ink: #F2ECDF; }
+    }
+    :root[data-theme="dark"] { --bg: #141210; --ink: #F2ECDF; }
+    :root[data-theme="light"] { --bg: #F3EDE0; --ink: #1B1812; }
+    html, body { margin: 0; padding: 0; background-color: var(--bg); color: var(--ink); }
+  </style>
 
-  <!-- Custom Glassmorphic & Keyframe Styles -->
-  <link rel="stylesheet" href="./styles.css" />
-
-  <!-- GSAP (GreenSock Animation Platform) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/app.js"></script>
 </head>
-<body class="bg-[#06060b] text-slate-100 font-sans antialiased selection:bg-pink-500/30 selection:text-pink-200 overflow-x-hidden min-h-screen relative">
-
-  <!-- Ambient Dynamic Time-of-Day Mesh Background -->
-  <div id="ambient-bg" class="fixed inset-0 pointer-events-none z-0 transition-all duration-1000">
-    <div id="orb-1" class="ambient-orb orb-1"></div>
-    <div id="orb-2" class="ambient-orb orb-2"></div>
-    <div id="orb-3" class="ambient-orb orb-3"></div>
-    <div class="noise-overlay"></div>
-  </div>
-
-  <!-- Background Floating Particles & Confetti Burst Canvas -->
-  <canvas id="fx-canvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
-
-  <!-- iOS Dynamic Island Live Telemetry Bar -->
-  <header class="sticky top-3 z-50 px-4 flex justify-center pointer-events-none">
-    <div id="dynamic-island" class="dynamic-island pointer-events-auto flex items-center justify-between gap-3 px-4 py-2.5 rounded-full glass-island border border-white/15 shadow-2xl transition-all duration-500 max-w-xl w-full">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span id="island-pulse-dot" class="relative flex h-3 w-3 shrink-0">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-        </span>
-        <div class="truncate">
-          <div id="island-status-title" class="text-xs font-bold tracking-wider uppercase text-white/95 truncate">INITIALIZING CRON...</div>
-          <div id="island-status-sub" class="text-[11px] font-mono text-white/60 truncate">Syncing SRM Oct '26 DB</div>
-        </div>
-      </div>
-
-      <!-- Live Digital Clock & Action Icons -->
-      <div class="flex items-center gap-2 shrink-0">
-        <div id="live-clock" class="font-mono text-xs md:text-sm font-bold px-2.5 py-1 rounded-full bg-white/10 text-cyan-300 border border-white/10 tracking-tight">
-          00:00:00
-        </div>
-        <button id="btn-notify" title="Enable 15-Min Meal Drop Alerts" class="p-2 rounded-full bg-white/10 hover:bg-white/20 active:scale-90 transition border border-white/10 text-amber-300 relative">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
-          </svg>
-          <span id="notify-badge" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 rounded-full ring-2 ring-black"></span>
-        </button>
-        <button id="btn-sim-toggle" title="Open Time-Travel Simulator" class="p-2 rounded-full bg-white/10 hover:bg-white/20 active:scale-90 transition border border-white/10 text-pink-400">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-        </button>
-      </div>
+<body>
+  <noscript>
+    <div style="padding: 24px; font-family: sans-serif;">
+      JavaScript is required to view the interactive SRM hostel mess menu.
     </div>
-  </header>
+  </noscript>
 
-  <!-- Main App Container -->
-  <main class="relative z-20 max-w-6xl mx-auto px-4 pt-5 pb-32">
+  <header id="topbar" class="topbar" role="banner"></header>
 
-    <!-- Hero Telemetry Banner -->
-    <section class="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
-      <div>
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-pink-300 mb-2">
-          <span>⚡ SRM MESS OS v2.6</span>
-          <span class="text-white/30">•</span>
-          <span id="theme-phase-label">SYNTHWAVE CYCLE</span>
-          <span class="text-white/30">•</span>
-          <span id="db-status-pill" class="text-emerald-400">IndexedDB Ready</span>
-        </div>
-        <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-none">
-          Daily Mess <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-pink-400 to-amber-300">Chrono-Deck</span>
-        </h1>
-      </div>
+  <main id="view" class="view-main" tabindex="-1"></main>
 
-      <!-- Dietary & Feedback Filter Pills -->
-      <div class="flex flex-wrap items-center gap-1.5 bg-white/5 p-1.5 rounded-2xl border border-white/10 backdrop-blur-xl self-start">
-        <button data-filter="all" class="filter-pill active px-3 py-1.5 rounded-xl text-xs font-semibold transition">All Items</button>
-        <button data-filter="veg" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>Veg Only
-        </button>
-        <button data-filter="highlighted" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1 text-amber-300">
-          <span>★</span>Student Specials
-        </button>
-        <button data-filter="nonveg" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1">
-          <span class="w-2 h-2 rounded-full bg-rose-500"></span>Egg / Non-Veg
-        </button>
-      </div>
-    </section>
+  <nav id="tabs" class="tabbar" aria-label="Main"></nav>
 
-    <!-- Time-Travel Cron Simulator Drawer (Toggled via Clock Icon) -->
-    <section id="sim-drawer" class="hidden mb-6 glass-panel rounded-3xl p-4 sm:p-5 border border-pink-500/30 shadow-2xl">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-        <div>
-          <div class="text-xs font-mono uppercase tracking-wider text-pink-400 font-bold flex items-center gap-2">
-            <span>🧪 Chrono-Simulator Override</span>
-            <span id="sim-active-badge" class="hidden px-2 py-0.5 text-[10px] rounded bg-pink-500/20 text-pink-300 border border-pink-500/40">SIMULATION ACTIVE</span>
-          </div>
-          <p class="text-xs text-slate-300 mt-0.5">Scrub time to test the 1:00 PM Lunch pulse, dynamic sky gradients, or trigger 15-min pre-meal push alarms.</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="btn-test-confetti" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-pink-500 to-violet-600 text-white shadow-lg hover:opacity-90 active:scale-95 transition">
-            🎉 Test Meal Drop + Alert
-          </button>
-          <button id="btn-sim-reset" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-slate-200 border border-white/10 transition">
-            Reset to Real Time
-          </button>
-        </div>
-      </div>
+  <div id="sheet-root" class="sheet-root" aria-live="off"></div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-        <div class="md:col-span-2 flex items-center gap-3">
-          <span class="font-mono text-xs text-slate-400">00:00</span>
-          <input id="sim-time-slider" type="range" min="0" max="1439" value="780" class="w-full accent-pink-500 cursor-pointer" />
-          <span class="font-mono text-xs text-slate-400">23:59</span>
-        </div>
-        <div class="flex flex-wrap gap-1.5 justify-end">
-          <button data-jump="405" class="sim-jump-btn px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 hover:bg-white/15 border border-white/10">06:45 (Bfast -15m)</button>
-          <button data-jump="480" class="sim-jump-btn px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 hover:bg-white/15 border border-white/10">08:00 (Bfast Live)</button>
-          <button data-jump="780" class="sim-jump-btn px-2.5 py-1 rounded-lg text-[11px] font-mono bg-pink-500/20 hover:bg-pink-500/30 text-pink-200 border border-pink-500/40">13:00 (1PM Lunch)</button>
-          <button data-jump="1005" class="sim-jump-btn px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 hover:bg-white/15 border border-white/10">16:45 (Snack Live)</button>
-          <button data-jump="1200" class="sim-jump-btn px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/5 hover:bg-white/15 border border-white/10">20:00 (Dinner Live)</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7-Day Tactile Selector Dock (Swipeable + Keyboard Navigable) -->
-    <nav aria-label="Day of Week Selector" class="mb-6">
-      <div class="flex items-center justify-between mb-2">
-        <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Select Day (or Swipe Cards 3D)</span>
-        <div class="flex items-center gap-2">
-          <button id="btn-add-custom" class="text-xs font-mono text-cyan-300 hover:text-cyan-200 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/20 transition">
-            <span>+ Custom Dish / Note</span>
-          </button>
-          <button id="btn-today" class="text-xs font-mono text-pink-300 hover:text-pink-200 px-2.5 py-1 rounded-lg bg-pink-500/10 border border-pink-500/20 transition">
-            Jump to Today
-          </button>
-        </div>
-      </div>
-      <div id="day-dock" class="grid grid-cols-7 gap-1.5 sm:gap-2 p-1.5 rounded-2xl glass-panel border border-white/10">
-        <!-- Populated dynamically by app.js -->
-      </div>
-    </nav>
-
-    <!-- Active Day Header & Search Bar -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-      <div class="flex items-center gap-3">
-        <button id="btn-prev-day" aria-label="Previous Day" class="p-2.5 rounded-xl glass-panel hover:bg-white/10 active:scale-90 transition border border-white/10">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-        </button>
-        <div>
-          <div class="flex items-center gap-2">
-            <h2 id="active-day-title" class="font-display text-2xl sm:text-3xl font-bold text-white">Wednesday</h2>
-            <span id="active-day-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono uppercase font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">TODAY</span>
-          </div>
-          <p id="active-day-subtitle" class="text-xs text-slate-400">SRM October 2026 Official Mess Schedule</p>
-        </div>
-        <button id="btn-next-day" aria-label="Next Day" class="p-2.5 rounded-xl glass-panel hover:bg-white/10 active:scale-90 transition border border-white/10">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </div>
-
-      <!-- Instant Dish Search -->
-      <div class="relative w-full sm:w-64">
-        <input id="dish-search" type="search" placeholder="Search paneer, biryani, idli..." class="w-full pl-9 pr-3 py-2 rounded-xl glass-panel border border-white/15 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-pink-500/60 transition" />
-        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-        </svg>
-      </div>
-    </div>
-
-    <!-- 3D Perspective Stage for Meal Cards -->
-    <div id="meal-stage-perspective" class="perspective-stage">
-      <div id="meal-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <!-- 4 Meal Cards (Breakfast, Lunch, Snack, Dinner) dynamically rendered & animated here -->
-      </div>
-    </div>
-
-    <!-- Legend & SRM Mess Footnotes -->
-    <footer class="mt-8 glass-panel rounded-2xl p-4 border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-400">
-      <div class="flex flex-wrap items-center gap-4">
-        <span class="inline-flex items-center gap-1.5 text-amber-300 font-medium">
-          <span class="px-1.5 py-0.5 rounded bg-amber-400/20 border border-amber-400/40 text-[10px] font-mono">★ NEW</span>
-          Student Feedback Special Dish
-        </span>
-        <span class="inline-flex items-center gap-1.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Pure Veg
-        </span>
-        <span class="inline-flex items-center gap-1.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Egg Prep
-        </span>
-        <span class="inline-flex items-center gap-1.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Non-Veg
-        </span>
-      </div>
-      <div class="font-mono text-[11px] text-slate-500">
-        Offline-First IndexedDB • Tap any dish to ★ Favorite
-      </div>
-    </footer>
-  </main>
-
-  <!-- Custom Dish / Personal Override Modal -->
-  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-md">
-    <div class="glass-panel border border-white/20 rounded-3xl max-w-md w-full p-6 shadow-2xl">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-display text-xl font-bold text-white">Add Custom Dish / Note</h3>
-        <button id="btn-close-modal" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300">✕</button>
-      </div>
-      <form id="custom-dish-form" class="space-y-4">
-        <div>
-          <label class="block text-xs font-mono uppercase text-slate-300 mb-1">Day of Week</label>
-          <select id="form-day" class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-2 text-sm text-white">
-            <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
-            <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-mono uppercase text-slate-300 mb-1">Meal Block</label>
-          <select id="form-meal" class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-2 text-sm text-white">
-            <option value="breakfast">Breakfast (07:00 AM - 09:00 AM)</option>
-            <option value="lunch">Lunch (12:00 PM - 02:00 PM)</option>
-            <option value="snack">Snack (04:30 PM - 05:30 PM)</option>
-            <option value="dinner">Dinner (07:15 PM - 09:15 PM)</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-mono uppercase text-slate-300 mb-1">Category Label</label>
-          <input id="form-category" type="text" required placeholder="e.g., Special Counter / Protein Add-on" class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-2 text-sm text-white" />
-        </div>
-        <div>
-          <label class="block text-xs font-mono uppercase text-slate-300 mb-1">Dish Name</label>
-          <input id="form-dish" type="text" required placeholder="e.g., Roasted Paneer Tikka" class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-2 text-sm text-white" />
-        </div>
-        <div class="flex items-center justify-between pt-2">
-          <button type="button" id="btn-reset-db" class="text-xs font-mono text-rose-400 hover:underline">Reset Factory SRM Menu</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-pink-500 text-white font-semibold text-sm shadow-lg">Save to IndexedDB</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- iOS "Add to Home Screen" Bottom Prompt Banner -->
-  <div id="ios-install-banner" class="fixed bottom-4 inset-x-4 z-50 hidden max-w-md mx-auto glass-island rounded-2xl p-4 border border-white/20 shadow-2xl">
-    <div class="flex items-start justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500 to-cyan-500 flex items-center justify-center text-lg font-bold shrink-0">⚡</div>
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Install AuraMess on iOS</h4>
-          <p class="text-[11px] text-slate-300 mt-0.5">Tap <span class="text-cyan-300 font-semibold">Share ↑</span> in Safari, then choose <span class="text-pink-300 font-semibold">"Add to Home Screen"</span> for full-screen offline mode & push alarms.</p>
-        </div>
-      </div>
-      <button id="btn-dismiss-ios" class="text-slate-400 hover:text-white text-xs p-1">✕</button>
-    </div>
-  </div>
-
-  <!-- In-App Toast Alert (iOS Fallback & Confirmation) -->
-  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-  <!-- Main Application Logic -->
-  <script src="./app.js" defer></script>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
