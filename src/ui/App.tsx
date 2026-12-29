@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Menu } from '../domain/menu.ts';
+import { MenuNotice } from './MenuNotice.tsx';
 import { addDays, mealsOnDate } from '../domain/schedule.ts';
 import { dateLabel } from '../prototype/sample.ts';
 import type { Dish } from '../prototype/sample.ts';
@@ -141,31 +142,36 @@ export function App({
           ))}
         </div>
       </section>
-      <div className="menu-tools">
-        <div className="menu-build">
-          <button className="phase-button" onClick={build}>
-            <Icon name="plus" /> Build a plate
-          </button>
-          <small>Quick log adds to today’s diary.</small>
-        </div>
-        <label>
-          <span className="visually-hidden">Find dishes</span>
-          <input
-            type="search"
-            placeholder="Search dishes"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
-        </label>
-        <div className="filter-strip" aria-label="Dietary filters">
-          {filters.map(([value, name]) => (
-            <button key={value} aria-pressed={filter === value} onClick={() => setFilter(value)}>
-              {name}
+      <MenuNotice menu={menu} date={date} />
+      {slots.length > 0 && (
+        <div className="menu-tools">
+          <div className="menu-build">
+            <button className="phase-button" onClick={build}>
+              <Icon name="plus" /> Build a plate
             </button>
-          ))}
+            <small>Quick log adds to today’s diary.</small>
+          </div>
+          <label>
+            <span className="visually-hidden">Find dishes</span>
+            <input
+              type="search"
+              placeholder="Search dishes"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          </label>
+          <div className="filter-strip" aria-label="Dietary filters">
+            {filters.map(([value, name]) => (
+              <button key={value} aria-pressed={filter === value} onClick={() => setFilter(value)}>
+                {name}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
-      {!slots.length && <p className="phase-card">No meals listed for this date.</p>}
+      )}
+      {!slots.length && menu.notices?.[date]?.kind !== 'closure' && (
+        <p className="phase-card">No meals listed for this date.</p>
+      )}
       {slots.map((slot, index) => (
         <MealSection
           key={date + '/' + slot.meal.id}

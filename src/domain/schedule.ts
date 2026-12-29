@@ -47,7 +47,8 @@ export function mealsOnDate(menu: Menu, date: string): ScheduledMeal[] {
   // IANA campus time is IST (UTC+05:30) throughout the supported modern menu dates.
   const midnight = Date.parse(date + 'T00:00:00+05:30');
   return menu.meals
-    .flatMap((meal) => {
+    .flatMap((regularMeal) => {
+      const meal = { ...regularMeal, ...menu.timeOverrides?.[date]?.[regularMeal.id] };
       if (!Object.hasOwn(dayMenu, meal.id)) return [];
       const entries = dayMenu[meal.id];
       if (!entries?.length) return [];

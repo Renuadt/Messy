@@ -1,3 +1,4 @@
+import { NoticeEditor } from './NoticeEditor.tsx';
 import { ZodError } from 'zod';
 import { useMemo, useState } from 'react';
 import { compareMenus, makeSnapshot, rowResolver, sameLocation } from '../domain/menu-import.ts';
@@ -10,11 +11,13 @@ interface Props {
   setDraft: (value: MenuDraft) => void;
   catalog: CatalogRecord[];
   history: MenuSnapshot[];
+  needsReview: boolean;
   create: (index: number) => void;
   publish: (snapshot: MenuSnapshot) => void;
 }
 
-export function ImportEditor({ draft, setDraft, catalog, history, create, publish }: Props) {
+export function ImportEditor({ draft, setDraft, catalog, history, needsReview, create, publish }: Props) {
+  const [ocrReviewed, setOcrReviewed] = useState(false);
   const [page, setPage] = useState(0);
   const [review, setReview] = useState<number>();
   const matches = useMemo(() => draft.rows.map(rowResolver(catalog, draft.incoming)), [draft, catalog]);
@@ -46,6 +49,7 @@ export function ImportEditor({ draft, setDraft, catalog, history, create, publis
 
   return (
     <>
+      <NoticeEditor draft={draft} setDraft={setDraft} />
       <section className="phase-card">
         <div className="admin-heading">
           <h2>Location and effective dates</h2>
@@ -322,6 +326,9 @@ export function ImportEditor({ draft, setDraft, catalog, history, create, publis
                 {snapshot.menu.validThrough}
               </p>
             )}
+            {changes.exceptions && (
+              <p>Dated notices or service hours changed. Review the dated changes above.</p>
+            )}
             {previous && changes.timings && (
               <div>
                 <p>
@@ -338,7 +345,21 @@ export function ImportEditor({ draft, setDraft, catalog, history, create, publis
                 </p>
               </div>
             )}
-            <button className="primary" onClick={() => publish(snapshot)}>
+            {needsReview && (
+              <label>
+                <input
+                  type="checkbox"
+                  checked={ocrReviewed}
+                  onChange={(event) => setOcrReviewed(event.target.checked)}
+                />{' '}
+                I checked the extracted dishes, dates and times against the original.
+              </label>
+            )}
+            <button
+              className="primary"
+              disabled={needsReview && !ocrReviewed}
+              onClick={() => publish(snapshot)}
+            >
               Accept local version {snapshot.menu.version}
             </button>
           </>

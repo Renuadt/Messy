@@ -23,6 +23,8 @@ export interface MenuDraft {
   validThrough: string;
   meals: Menu['meals'];
   rows: ImportRow[];
+  notices?: Menu['notices'];
+  timeOverrides?: Menu['timeOverrides'];
   incoming: CatalogRecord[];
 }
 export interface MenuExtractionAdapter {
@@ -222,10 +224,24 @@ export function snapshotDraft(snapshot: MenuSnapshot): MenuDraft {
       })),
     );
     rows.push(...items);
-    if (!items.length && dateFormat.safeParse(when).success)
+    if (
+      !items.length &&
+      dateFormat.safeParse(when).success &&
+      snapshot.menu.notices?.[when]?.kind !== 'closure'
+    )
       rows.push({ when, meal: '', name: '', category: '', highlighted: false });
   }
-  return { campus, diningHall, validFrom, validThrough, meals, rows, incoming: snapshot.catalog };
+  return {
+    campus,
+    diningHall,
+    validFrom,
+    validThrough,
+    meals,
+    rows,
+    incoming: snapshot.catalog,
+    notices: snapshot.menu.notices,
+    timeOverrides: snapshot.menu.timeOverrides,
+  };
 }
 
 export function readMenuFile(filename: string, body: string): MenuDraft {
@@ -293,7 +309,8 @@ export function makeSnapshot(
   catalog: readonly CatalogRecord[],
   history: readonly MenuSnapshot[],
 ) {
-  if (!draft.rows.length || draft.rows.length > 2500) throw new Error('Include 1 to 2,500 menu rows.');
+  if ((!draft.rows.length && !Object.keys(draft.notices ?? {}).length) || draft.rows.length > 2500)
+    throw new Error('Include 1 to 2,500 menu rows.');
   const week: Menu['week'] = { mon: {}, tue: {}, wed: {}, thu: {}, fri: {}, sat: {}, sun: {} };
   const dates: NonNullable<Menu['dates']> = {};
   const used = new Map<string, CatalogRecord>();
@@ -322,7 +339,14 @@ export function makeSnapshot(
     schedule[row.meal]!.push({ dishId: record.id, category: row.category, highlighted: row.highlighted });
     used.set(record.id, record);
   }
-  if (!used.size) throw new Error('Assign at least one dish.');
+  for (const [date, notice] of Object.entries(draft.notices ?? {})) {
+    if (notice.kind !== 'closure') continue;
+    if (dates[date] && Object.values(dates[date]).some((entries) => entries.length))
+      throw new Error('Remove meal assignments on the closed date ' + date + '.');
+    dates[date] = {};
+  }
+  if (!used.size && !Object.values(draft.notices ?? {}).some((notice) => notice.kind === 'closure'))
+    throw new Error('Assign at least one dish or add a closure.');
   const version =
     history.reduce(
       (max, item) => (sameLocation(item.menu, draft) ? Math.max(max, item.menu.version) : max),
@@ -352,6 +376,8 @@ export function makeSnapshot(
     meals: draft.meals,
     week,
     dates,
+    notices: draft.notices,
+    timeOverrides: draft.timeOverrides,
     dishes,
   });
   for (const record of used.values()) {
@@ -394,6 +420,9 @@ export function compareMenus(previous: Menu | undefined, current: Menu) {
       .filter(([key, item]) => before.has(key) && item.value !== before.get(key)?.value)
       .map(([, item]) => item.label),
     timings: JSON.stringify(previous?.meals) !== JSON.stringify(current.meals),
+    exceptions:
+      JSON.stringify([previous?.notices ?? {}, previous?.timeOverrides ?? {}]) !==
+      JSON.stringify([current.notices ?? {}, current.timeOverrides ?? {}]),
     range: previous?.validFrom !== current.validFrom || previous?.validThrough !== current.validThrough,
   };
 }

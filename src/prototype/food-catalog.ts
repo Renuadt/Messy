@@ -1,3 +1,5 @@
+import commons from '../data/commons-images.json' with { type: 'json' };
+
 type Attribution =
   | { kind: 'original' }
   | { kind: 'licensed'; creator: string; sourceUrl: string; license: string; licenseUrl: string };
@@ -86,8 +88,17 @@ export function normalizeDishName(name: string) {
     .join(' ');
 }
 
+const acquiredAssets: Asset[] = commons.map(({ names, file, thumbnail, attribution }) => ({
+  names,
+  file,
+  thumbnail,
+  attribution: { ...attribution, kind: 'licensed' },
+}));
+
 const dedicated = new Map(
-  assets.flatMap((asset) => asset.names.map((name) => [normalizeDishName(name), asset] as const)),
+  [...acquiredAssets, ...assets].flatMap((asset) =>
+    asset.names.map((name) => [normalizeDishName(name), asset] as const),
+  ),
 );
 
 export function resolveFoodImage(name: string) {
@@ -99,11 +110,11 @@ export function resolveFoodImage(name: string) {
   return match ? { asset: match, category: match.category?.label } : undefined;
 }
 
-export const foodCredits = assets.flatMap(({ names, attribution }) =>
+export const foodCredits = [...assets, ...acquiredAssets].flatMap(({ names, attribution }) =>
   attribution.kind === 'licensed' ? [{ name: names[0], ...attribution }] : [],
 );
 
-export const dedicatedImages = assets.map((asset) => ({
+export const dedicatedImages = [...assets, ...acquiredAssets].map((asset) => ({
   name: asset.names[0]!,
   aliases: [...asset.names.slice(1)],
 }));

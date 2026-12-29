@@ -10,4 +10,4 @@ This branch restores the approved Phase 04 runtime source, tests, and images fro
 
 ## Manage menus locally
 
-Open the preview with ?admin=1. See [the import and catalog guide](docs/menu-management.md) for CSV and JSON formats, review, versioning and nutrition provenance.
+Open the preview with ?admin=1. See [the import and catalog guide](docs/menu-management.md) for CSV and JSON formats, review, versioning and nutrition provenance. See the [SRM release guide](docs/release.md) for Excel, photo OCR, enrichment and publishing.

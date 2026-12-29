@@ -6,20 +6,24 @@ import './admin.css';
 import { UpdateNotice } from '../ui/UpdateNotice.tsx';
 import { loadAdmin, saveAdmin } from '../storage/admin.ts';
 import type { AdminState } from '../storage/admin.ts';
-import { emptyDraft, readMenuFile, snapshotDraft } from '../domain/menu-import.ts';
-import type { MenuDraft, MenuSnapshot } from '../domain/menu-import.ts';
+import { emptyDraft, snapshotDraft } from '../domain/menu-import.ts';
+import type { MenuDraft } from '../domain/menu-import.ts';
 import { catalogMatches, sameRecord } from '../domain/catalog.ts';
 import type { CatalogRecord } from '../domain/catalog.ts';
 import { ImportEditor } from './ImportEditor.tsx';
 import { CatalogEditor, newDish } from './CatalogEditor.tsx';
 
-function download(snapshot: MenuSnapshot) {
+import { readSource } from './import-source.ts';
+import { composePublication } from '../domain/publication.ts';
+import { estimateFor } from '../domain/nutrition.ts';
+
+function download(snapshot: unknown, filename: string) {
   const url = URL.createObjectURL(
     new Blob([JSON.stringify(snapshot, null, 2) + '\n'], { type: 'application/json' }),
   );
   const link = document.createElement('a');
   link.href = url;
-  link.download = snapshot.menu.id + '-v' + snapshot.menu.version + '.json';
+  link.download = filename;
   link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -42,7 +46,10 @@ export function Admin() {
   const [editor, setEditor] = useState<{ record: CatalogRecord; editing: boolean; row?: number }>();
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [needsReview, setNeedsReview] = useState(false);
+  const [importing, setImporting] = useState(false);
   function start(data: MenuDraft) {
+    setNeedsReview(false);
     setDraft(data);
     setDraftKey((key) => key + 1);
     setTab('import');
@@ -143,24 +150,44 @@ export function Admin() {
               <>
                 <section className="phase-card">
                   <h2>Import a menu</h2>
-                  <p>Choose a spreadsheet saved as CSV or a Messy JSON menu.</p>
+                  <p>
+                    Upload Excel (.xlsx), CSV, Messy JSON, a photo, or OCR text. Review extracted text against
+                    the original.
+                  </p>
+                  {importing && <p role="status">Reading menu file…</p>}
                   <div className="admin-actions">
                     <label>
                       Menu file
                       <input
                         aria-label="Menu file"
                         type="file"
-                        accept=".csv,.json"
+                        accept=".csv,.json,.xlsx,.txt,image/jpeg,image/png,image/webp"
+                        disabled={importing}
                         onChange={async (event) => {
                           const input = event.currentTarget,
                             file = input.files?.[0];
                           if (!file) return;
                           input.value = '';
                           try {
-                            if (file.size > 1_000_000) throw new Error('Choose a menu file under 1 MB.');
-                            start(readMenuFile(file.name, await file.text()));
+                            setImporting(true);
+                            setError('');
+                            const source = await readSource(file);
+                            start(source.draft);
+                            setNeedsReview(source.needsReview);
+                            const key = 'messy.menu-upload-checksums.v1';
+                            const history = (localStorage.getItem(key) ?? '').split(',').filter(Boolean);
+                            if (history.includes(source.fingerprint)) {
+                              setNotice('This file was already imported. Its draft is open for review.');
+                            } else {
+                              localStorage.setItem(
+                                key,
+                                [source.fingerprint, ...history].slice(0, 300).join(','),
+                              );
+                            }
                           } catch (cause) {
                             setError(errorText(cause));
+                          } finally {
+                            setImporting(false);
                           }
                         }}
                       />
@@ -180,6 +207,7 @@ export function Admin() {
                 {draft && (
                   <ImportEditor
                     key={draftKey}
+                    needsReview={needsReview}
                     {...{ draft, setDraft, catalog: state.catalog, history: state.snapshots }}
                     create={(index) => {
                       const row = draft.rows[index]!;
@@ -231,6 +259,32 @@ export function Admin() {
                     </button>
                   </div>
                   <p>{state.catalog.length} records. Catalog edits apply to future menu versions.</p>
+                  <button
+                    className="phase-button"
+                    onClick={() => {
+                      let matches = 0;
+                      const catalog = state.catalog.map((item) => {
+                        if (item.estimate.confidence !== 'unknown') return item;
+                        const estimate = estimateFor(item.name);
+                        if (estimate.confidence === 'unknown') return item;
+                        matches++;
+                        return { ...item, estimate };
+                      });
+                      try {
+                        if (matches) setState(saveAdmin({ ...state, catalog }));
+                        setError('');
+                        setNotice(
+                          matches
+                            ? 'Added reference estimates to ' + matches + ' catalog records.'
+                            : 'No new reference matches.',
+                        );
+                      } catch (cause) {
+                        setError(errorText(cause));
+                      }
+                    }}
+                  >
+                    Fill exact nutrition reference matches
+                  </button>
                   {draft?.incoming.some(
                     (item) => !state.catalog.some((local) => local.id === item.id && sameRecord(local, item)),
                   ) && (
@@ -294,6 +348,21 @@ export function Admin() {
             {tab === 'history' && (
               <section className="phase-card">
                 <h2>Accepted versions</h2>
+                <button
+                  className="phase-button"
+                  disabled={!state.snapshots.length}
+                  onClick={() => {
+                    try {
+                      download(composePublication(state.snapshots), 'srm-menu.json');
+                      setError('');
+                      setNotice('Shared release exported. The owner can publish it from GitHub.');
+                    } catch (cause) {
+                      setError(errorText(cause));
+                    }
+                  }}
+                >
+                  Export shared release
+                </button>
                 {!state.snapshots.length && (
                   <p>
                     No local menus accepted yet. The original October archive is available in the student
@@ -315,7 +384,10 @@ export function Admin() {
                         <button className="phase-button" onClick={() => start(snapshotDraft(item))}>
                           Use as draft
                         </button>
-                        <button className="phase-button" onClick={() => download(item)}>
+                        <button
+                          className="phase-button"
+                          onClick={() => download(item, item.menu.id + '-v' + item.menu.version + '.json')}
+                        >
                           Export JSON
                         </button>
                       </div>

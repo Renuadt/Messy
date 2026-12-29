@@ -565,7 +565,31 @@ button.dish-open {
   color: white;
   font-size: 13px;
   text-align: center;
-  pointer-events: none;
+  margin: 0;
+}
+.log-toast button {
+  min-height: 44px;
+  margin-inline-start: 10px;
+  padding-inline: 8px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+}
+.menu-notice {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0;
+  padding: 12px 16px;
+  border-inline-start: 3px solid #664880;
+  background: #f1e8f5;
+  color: #30233b;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.menu-freshness {
+  font-size: 0.8125rem;
+  margin: 0 0 12px;
 }
 @media (max-width: 640px) {
   .personal-hero {

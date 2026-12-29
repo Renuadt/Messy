@@ -71,6 +71,15 @@ const menuSchema = z
     dishes: z.record(id, dish),
     week,
     dates: z.record(z.iso.date(), day).optional(),
+    timeOverrides: z
+      .record(z.iso.date(), z.record(id, z.strictObject({ startsAt: time, endsAt: time })))
+      .optional(),
+    notices: z
+      .record(
+        z.iso.date(),
+        z.strictObject({ kind: z.enum(['closure', 'special']), text: z.string().trim().min(1).max(180) }),
+      )
+      .optional(),
   })
   .superRefine((menu, ctx) => {
     if (menu.validFrom > menu.validThrough) {
@@ -83,6 +92,42 @@ const menuSchema = z
       }
       mealIds.add(mealId);
     });
+    for (const [date, overrides] of Object.entries(menu.timeOverrides ?? {})) {
+      for (const [mealId, times] of Object.entries(overrides)) {
+        if (
+          date < menu.validFrom ||
+          date > menu.validThrough ||
+          menu.notices?.[date]?.kind === 'closure' ||
+          !mealIds.has(mealId) ||
+          times.startsAt === times.endsAt
+        ) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['timeOverrides', date, mealId],
+            message: 'Use an open date in the effective range, a defined meal and distinct times',
+          });
+        }
+      }
+    }
+    for (const [date, notice] of Object.entries(menu.notices ?? {})) {
+      if (date < menu.validFrom || date > menu.validThrough)
+        ctx.addIssue({
+          code: 'custom',
+          path: ['notices', date],
+          message: 'Notice falls outside the effective range',
+        });
+      if (
+        notice.kind === 'closure' &&
+        (!menu.dates ||
+          !Object.hasOwn(menu.dates, date) ||
+          Object.values(menu.dates[date]!).some((entries) => entries.length))
+      )
+        ctx.addIssue({
+          code: 'custom',
+          path: ['notices', date],
+          message: 'Closure needs an empty dated schedule',
+        });
+    }
     for (const date of Object.keys(menu.dates ?? {})) {
       if (date < menu.validFrom || date > menu.validThrough) {
         ctx.addIssue({

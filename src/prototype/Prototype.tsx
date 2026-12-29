@@ -51,6 +51,7 @@ export function Prototype({
   allDishes = initialMenu.dishes,
   showMenuInitially = false,
   choices,
+  releasedAt,
 }: {
   menu: Menu;
   versions?: Menu[];
@@ -58,6 +59,7 @@ export function Prototype({
   allDishes?: Menu['dishes'];
   showMenuInitially?: boolean;
   choices?: MenuChoice;
+  releasedAt?: string;
 }) {
   const timestamp = useCampusClock('minute');
   const now = new Date(timestamp);
@@ -72,6 +74,7 @@ export function Prototype({
   const [data, setData] = useState(diningStore.load);
   const [failed, setFailed] = useState(false);
   const [feedback, setFeedback] = useState('');
+  const [undoIds, setUndoIds] = useState<string[]>([]);
   const [menuChanged, setMenuChanged] = useState(false);
   const [selectedDate, setDate] = useState<string>();
   const [chosenDiaryDate, setDiaryDate] = useState<string>();
@@ -125,9 +128,15 @@ export function Prototype({
 
   useEffect(() => {
     if (!feedback) return;
-    const timer = window.setTimeout(() => setFeedback(''), 3200);
+    const timer = window.setTimeout(
+      () => {
+        setFeedback('');
+        setUndoIds([]);
+      },
+      undoIds.length ? 10000 : 3200,
+    );
     return () => window.clearTimeout(timer);
-  }, [feedback]);
+  }, [feedback, undoIds]);
 
   useEffect(() => {
     function watchMenu(event: StorageEvent) {
@@ -185,7 +194,9 @@ export function Prototype({
       note: '',
       rating: null,
     }));
+    if (!added.length) return;
     store({ ...data, entries: [...data.entries, ...added] });
+    setUndoIds(added.map(({ id }) => id));
     setFeedback(added.length === 1 ? added[0]!.name + ' logged for today' : 'Plate logged for today');
     if (openDiary) {
       setDish(undefined);
@@ -255,14 +266,26 @@ export function Prototype({
         </div>
       )}
       {failed && <p role="alert">Storage unavailable. Changes last for this session.</p>}
-      <p className={feedback ? 'log-toast' : 'visually-hidden'} role="status">
-        {feedback}
-      </p>
+      <div className={feedback ? 'log-toast' : 'visually-hidden'}>
+        <span role="status">{feedback}</span>
+        {undoIds.length > 0 && (
+          <button
+            onClick={() => {
+              store({ ...data, entries: data.entries.filter(({ id }) => !undoIds.includes(id)) });
+              setUndoIds([]);
+              setFeedback('Meal logging undone');
+            }}
+          >
+            Undo
+          </button>
+        )}
+      </div>
       {screen === 'today' && (
         <Today
           day={day}
           menu={menu}
           service={service}
+          releasedAt={releasedAt}
           ratings={ratings}
           upcomingFavorites={upcomingFavorites}
           quickLog={(item) => log([{ dish: item, portions: 1 }], false)}
@@ -418,7 +441,7 @@ export function Prototype({
               {foodCredits.map((credit) => (
                 <li key={credit.sourceUrl}>
                   {credit.name} · <a href={credit.sourceUrl}>{credit.creator}</a> ·{' '}
-                  <a href={credit.licenseUrl}>{credit.license}</a>
+                  <a href={credit.licenseUrl}>{credit.license}</a> · Resized and converted to WebP
                 </li>
               ))}
             </ul>

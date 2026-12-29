@@ -1,0 +1,58 @@
+[
+  {
+    "names": ["Pesarattu"],
+    "file": "commons/5c20657bc85ab3882d70.webp",
+    "thumbnail": "commons/5c20657bc85ab3882d70-small.webp",
+    "pageId": 16998436,
+    "digest": "5c20657bc85ab3882d7012afe4192ea8d4bf6c85b0acf189141b364d5d2c6a53",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Ryallabandi at en.wikipedia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pesarattu.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "names": ["Medu Wada"],
+    "file": "commons/2d0292a8c8e6fc5b5f0c.webp",
+    "thumbnail": "commons/2d0292a8c8e6fc5b5f0c-small.webp",
+    "pageId": 40913856,
+    "digest": "2d0292a8c8e6fc5b5f0ceca9c7598915df78aa4c1b5107c1dbcaddb31478ff85",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Sunshinegal10",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Medhu_Vadai_%26_Coconut_Chutney.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "names": ["Guava"],
+    "file": "commons/1f9521e6cc23fc2a3b9d.webp",
+    "thumbnail": "commons/1f9521e6cc23fc2a3b9d-small.webp",
+    "pageId": 127883386,
+    "digest": "1f9521e6cc23fc2a3b9deda3a9641aa52406d9071379e86eb225a17e3d1bb432",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Gaurav Dhwaj Khadka",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guava_Slices.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "names": ["Gulab Jamun"],
+    "file": "flickr/2b8ae8c34e3313447ae0.webp",
+    "thumbnail": "flickr/2b8ae8c34e3313447ae0-small.webp",
+    "pageId": "403120539",
+    "digest": "2b8ae8c34e3313447ae0342d3262e5642a5bca7f6bfc83e83365fc1b2260d858",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Charles Haynes",
+      "sourceUrl": "https://www.flickr.com/photos/87232391@N00/403120539",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    }
+  }
+]

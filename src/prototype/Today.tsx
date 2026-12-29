@@ -1,8 +1,9 @@
+import { MenuNotice } from '../ui/MenuNotice.tsx';
 import { useRef, useState } from 'react';
 import type { Menu } from '../domain/menu.ts';
 import type { studentService } from '../domain/student-service.ts';
 import { MealService, ShareMenu } from './MealService.tsx';
-import type { ScheduledMeal } from '../domain/schedule.ts';
+import { campusDate, type ScheduledMeal } from '../domain/schedule.ts';
 import type { Profile } from '../storage/dining.ts';
 import { Flourish, Food, Icon } from './Art.tsx';
 import { dateLabel, mealName, timeLabel } from './sample.ts';
@@ -13,6 +14,7 @@ import type { nutritionTotals } from '../domain/nutrition.ts';
 interface Props {
   day: ReturnType<typeof diningDay>;
   menu: Menu;
+  releasedAt?: string;
   service: ReturnType<typeof studentService>;
   ratings: Record<string, number>;
   upcomingFavorites: Dish[];
@@ -34,6 +36,7 @@ interface Props {
 export function Today({
   day,
   menu,
+  releasedAt,
   service,
   ratings,
   upcomingFavorites,
@@ -67,13 +70,17 @@ export function Today({
           <span>No live service for this menu</span>
         ) : (
           <span title={menu.validFrom + ' to ' + menu.validThrough}>
-            Local menu v{menu.version} · Through{' '}
+            {releasedAt ? 'Approved menu' : 'Local menu'} v{menu.version} · Through{' '}
             {new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(
               new Date(menu.validThrough + 'T00:00:00Z'),
             )}
           </span>
         )}
       </div>
+      {releasedAt && !day.archive && (
+        <p className="menu-freshness">Published {dateLabel(campusDate(new Date(releasedAt)), true)}</p>
+      )}
+      <MenuNotice menu={menu} date={day.today} />
       {current && focus ? (
         <section
           className={'hero personal-hero ' + current.dish.color}
