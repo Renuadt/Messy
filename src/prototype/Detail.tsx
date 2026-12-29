@@ -108,7 +108,12 @@ export function Detail({
           {source ? (
             <p>
               <small>
-                Reference estimate. <a href={source.url}>{source.name}</a>
+                {dish.estimate.confidence === 'measured'
+                  ? 'Measured values'
+                  : dish.estimate.confidence === 'recipe estimate'
+                    ? 'Recipe estimate'
+                    : 'Sourced reference'}
+                . <a href={source.url}>{source.name}</a>
               </small>
             </p>
           ) : (

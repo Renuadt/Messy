@@ -102,3 +102,8 @@ export function resolveFoodImage(name: string) {
 export const foodCredits = assets.flatMap(({ names, attribution }) =>
   attribution.kind === 'licensed' ? [{ name: names[0], ...attribution }] : [],
 );
+
+export const dedicatedImages = assets.map((asset) => ({
+  name: asset.names[0]!,
+  aliases: [...asset.names.slice(1)],
+}));

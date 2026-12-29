@@ -85,7 +85,7 @@ export function MealSection({
                   <strong>{dish.name}</strong>
                   <small>
                     {dietLabels[dish.diet]}
-                    {resolveFoodImage(dish.name)?.category && ' · Category photo'}
+                    {resolveFoodImage(dish.imageKey ?? dish.name)?.category && ' · Category photo'}
                   </small>
                 </span>
               </button>

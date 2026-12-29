@@ -6,7 +6,7 @@ export interface NutritionEstimate {
   servingGrams: number | null;
   values: Nutrients;
   source: { name: string; url: string } | null;
-  confidence: 'reference estimate' | 'unknown';
+  confidence: 'measured' | 'reference estimate' | 'recipe estimate' | 'unknown';
 }
 
 const pilot: Record<string, { id: number; values: Nutrients }> = {

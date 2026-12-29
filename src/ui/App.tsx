@@ -73,7 +73,7 @@ export function App({
       <header className="phase-heading">
         <div>
           <p className="eyeline">
-            {menu.status === 'historical-sample' ? 'October 2026 archive' : 'Campus dining'}
+            {menu.status === 'historical-sample' ? 'October 2026 archive' : menu.diningHall.name}
           </p>
           <h1>Full menu</h1>
         </div>

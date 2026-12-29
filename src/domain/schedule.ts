@@ -43,23 +43,27 @@ export interface ScheduledMeal {
 
 export function mealsOnDate(menu: Menu, date: string): ScheduledMeal[] {
   if (date < menu.validFrom || date > menu.validThrough) return [];
-  const dayMenu = menu.week[weekdayOf(date)];
+  const dayMenu = menu.dates?.[date] ?? menu.week[weekdayOf(date)];
   // IANA campus time is IST (UTC+05:30) throughout the supported modern menu dates.
   const midnight = Date.parse(date + 'T00:00:00+05:30');
-  return menu.meals.flatMap((meal) => {
-    if (!Object.hasOwn(dayMenu, meal.id)) return [];
-    const entries = dayMenu[meal.id];
-    if (!entries?.length) return [];
-    const start = clockMinutes(meal.startsAt);
-    const end = clockMinutes(meal.endsAt);
-    return [{
-      meal,
-      date,
-      entries,
-      startsAt: new Date(midnight + start * minuteMs),
-      endsAt: new Date(midnight + (end <= start ? end + 1440 : end) * minuteMs),
-    }];
-  }).sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime());
+  return menu.meals
+    .flatMap((meal) => {
+      if (!Object.hasOwn(dayMenu, meal.id)) return [];
+      const entries = dayMenu[meal.id];
+      if (!entries?.length) return [];
+      const start = clockMinutes(meal.startsAt);
+      const end = clockMinutes(meal.endsAt);
+      return [
+        {
+          meal,
+          date,
+          entries,
+          startsAt: new Date(midnight + start * minuteMs),
+          endsAt: new Date(midnight + (end <= start ? end + 1440 : end) * minuteMs),
+        },
+      ];
+    })
+    .sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime());
 }
 
 export function getMealStatus(menu: Menu, instant: Date) {
@@ -70,10 +74,15 @@ export function getMealStatus(menu: Menu, instant: Date) {
   const live: ScheduledMeal[] = [];
   let upcoming: ScheduledMeal | undefined;
 
-  // Include the previous service day for meals spanning midnight. The menu repeats weekly.
-  for (let offset = 0; offset <= 8; offset += 1) {
+  // Overrides can suppress weekly slots and add service outside the next week.
+  const overrides = Object.keys(menu.dates ?? {});
+  const candidates = new Set(overrides.filter((date) => date >= first && date <= menu.validThrough));
+  for (let offset = 0; offset <= overrides.length + 8; offset++) {
     const date = addDays(first, offset);
     if (date > menu.validThrough) break;
+    candidates.add(date);
+  }
+  for (const date of [...candidates].sort()) {
     for (const slot of mealsOnDate(menu, date)) {
       if (slot.startsAt.getTime() > now) {
         upcoming ??= slot;

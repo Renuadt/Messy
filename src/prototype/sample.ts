@@ -24,6 +24,7 @@ export interface Dish {
   diet: Diet;
   color: string;
   estimate: NutritionEstimate;
+  imageKey?: string;
 }
 
 export const dietLabels: Record<Diet, string> = {
@@ -43,7 +44,8 @@ export function dishFor(menu: Menu, id: string, meal: string): Dish {
     meal,
     diet: dish.diet,
     color,
-    estimate: estimateFor(dish.name),
+    estimate: dish.estimate ?? estimateFor(menu.status === 'historical-sample' ? dish.name : ''),
+    imageKey: dish.imageKey,
   };
 }
 
@@ -101,7 +103,7 @@ export function suggestions(
             : variety
               ? 'You haven’t logged this dish yet.'
               : tracked
-                ? 'A reference estimate is available for tracking.'
+                ? 'Nutrition information is available for tracking.'
                 : profile && profile.diet !== 'any'
                   ? 'Matches your selected menu diet label.'
                   : 'On this menu.';
@@ -110,7 +112,7 @@ export function suggestions(
         Number(named) * 6 +
         Number(familiar || variety) * 3 +
         Number(tracked) * 2 +
-        Number(!!resolveFoodImage(dish.name));
+        Number(!!resolveFoodImage(dish.imageKey ?? dish.name));
       return [{ dish, reason, score }];
     })
     .sort((a, b) => b.score - a.score);

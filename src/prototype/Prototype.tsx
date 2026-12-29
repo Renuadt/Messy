@@ -32,9 +32,26 @@ const campusTime = new Intl.DateTimeFormat('en-GB', {
   hourCycle: 'h23',
 });
 
-export function Prototype({ menu }: { menu: Menu }) {
+interface MenuChoice {
+  current: string;
+  options: { value: string; label: string }[];
+  select: (id: string) => void;
+}
+
+export function Prototype({
+  menu,
+  allDishes = menu.dishes,
+  showMenuInitially = false,
+  choices,
+}: {
+  menu: Menu;
+  allDishes?: Menu['dishes'];
+  showMenuInitially?: boolean;
+  choices?: MenuChoice;
+}) {
+  const savedMenu = { ...menu, dishes: allDishes };
   const [now, setNow] = useState(() => new Date());
-  const [screen, setScreen] = useState<Screen>('today');
+  const [screen, setScreen] = useState<Screen>(showMenuInitially ? 'menu' : 'today');
   const [returnScreen, setReturnScreen] = useState<Tab>('today');
   const [dish, setDish] = useState<Dish>();
   const [preferences, setPreferences] = useState(preferenceStore.load);
@@ -67,10 +84,10 @@ export function Prototype({ menu }: { menu: Menu }) {
   const slotImages = Object.fromEntries(
     day.slots.map((slot) => [
       slot.meal.id,
-      preferred(slot).find(({ dish }) => resolveFoodImage(dish.name))?.dish ??
+      preferred(slot).find(({ dish }) => resolveFoodImage(dish.imageKey ?? dish.name))?.dish ??
         slot.entries
           .map((entry) => dishFor(menu, entry.dishId, slot.meal.id))
-          .find((dish) => resolveFoodImage(dish.name)),
+          .find((dish) => resolveFoodImage(dish.imageKey ?? dish.name)),
     ]),
   );
   const totals = nutritionTotals(data.entries.filter((entry) => entry.date === day.today));
@@ -174,7 +191,8 @@ export function Prototype({ menu }: { menu: Menu }) {
           <button className="profile-link" onClick={openProfile} aria-label="Open profile">
             <Icon name="pin" size={19} />
             <span>
-              SRM AP<small>Profile · {clock} IST</small>
+              {menu.campus.id === 'srm-university-ap' ? 'SRM AP' : menu.campus.name}
+              <small>Profile · {clock} IST</small>
             </span>
           </button>
           <UpdateNotice />
@@ -208,21 +226,35 @@ export function Prototype({ menu }: { menu: Menu }) {
         />
       )}
       {screen === 'menu' && (
-        <App
-          menu={menu}
-          date={date}
-          today={day.today}
-          activeMeal={day.live?.meal.id}
-          activeDate={day.live?.date}
-          initialMeal={initialMeal}
-          setDate={setDate}
-          preferences={preferences}
-          save={save}
-          onFavorite={toggle}
-          onDish={setDish}
-          build={() => openPlate(date, initialMeal)}
-          onLog={(item) => log([{ dish: item, portions: 1 }], false)}
-        />
+        <>
+          {choices && (
+            <label className="phase4 calendar-picker">
+              Menu version
+              <select value={choices.current} onChange={(event) => choices.select(event.target.value)}>
+                {choices.options.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <App
+            menu={menu}
+            date={date}
+            today={day.today}
+            activeMeal={day.live?.meal.id}
+            activeDate={day.live?.date}
+            initialMeal={initialMeal}
+            setDate={setDate}
+            preferences={preferences}
+            save={save}
+            onFavorite={toggle}
+            onDish={setDish}
+            build={() => openPlate(date, initialMeal)}
+            onLog={(item) => log([{ dish: item, portions: 1 }], false)}
+          />
+        </>
       )}
       {screen === 'planner' && (
         <Planner
@@ -274,12 +306,16 @@ export function Prototype({ menu }: { menu: Menu }) {
             </div>
           )}
           {preferences.favoriteIds
-            .filter((id) => Object.hasOwn(menu.dishes, id))
+            .filter((id) => Object.hasOwn(allDishes, id))
             .map((id) => {
               const service = mealsOnDate(menu, date).find((slot) =>
                 slot.entries.some((entry) => entry.dishId === id),
               );
-              const item = dishFor(menu, id, service?.meal.id ?? 'meal');
+              const item = dishFor(
+                Object.hasOwn(menu.dishes, id) ? menu : savedMenu,
+                id,
+                service?.meal.id ?? 'meal',
+              );
               return (
                 <div className="plan-row" key={id}>
                   <button onClick={() => setDish(item)}>

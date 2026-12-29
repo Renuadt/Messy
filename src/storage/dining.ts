@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { estimateSchema } from '../domain/nutrition-record.ts';
 
 const goal = z.number().positive().max(10000).optional();
 const profile = z.object({
@@ -8,17 +9,6 @@ const profile = z.object({
   interest: z.enum(['variety', 'familiar', 'fitness', 'none']),
   goals: z.object({ kcal: goal, protein: goal, carbs: goal, fat: goal }),
 });
-const estimate = z.object({
-  servingGrams: z.number().positive().nullable(),
-  values: z.object({
-    kcal: z.number().nonnegative().nullable(),
-    protein: z.number().nonnegative().nullable(),
-    carbs: z.number().nonnegative().nullable(),
-    fat: z.number().nonnegative().nullable(),
-  }),
-  source: z.object({ name: z.string(), url: z.url({ protocol: /^https$/ }) }).nullable(),
-  confidence: z.enum(['reference estimate', 'unknown']),
-});
 const entry = z.object({
   id: z.string(),
   dishId: z.string(),
@@ -26,7 +16,7 @@ const entry = z.object({
   date: z.iso.date(),
   meal: z.string(),
   portions: z.number().min(0.5).max(6).multipleOf(0.5),
-  estimate,
+  estimate: estimateSchema,
   note: z.string().max(240),
   rating: z.int().min(1).max(5).nullable(),
 });

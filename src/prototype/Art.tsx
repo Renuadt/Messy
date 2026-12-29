@@ -71,11 +71,11 @@ export function Food({
   priority = false,
   thumbnail = false,
 }: {
-  dish: { name: string };
+  dish: { name: string; imageKey?: string };
   priority?: boolean;
   thumbnail?: boolean;
 }) {
-  const match = resolveFoodImage(dish.name);
+  const match = resolveFoodImage(dish.imageKey ?? dish.name);
   const [failed, setFailed] = useState<string>();
   const file = thumbnail ? (match?.asset.thumbnail ?? match?.asset.file) : match?.asset.file;
   if (!file || failed === file) {

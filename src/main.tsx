@@ -1,15 +1,91 @@
-import { StrictMode } from 'react';
+import { lazy, StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import './ui/styles.css';
 import { Prototype } from './prototype/Prototype.tsx';
 import { loadHistoricalSample } from './data/menu-repository.ts';
+import { loadAdmin } from './storage/admin.ts';
+import { campusDate } from './domain/schedule.ts';
 
+const Admin = lazy(() => import('./admin/Admin.tsx').then((module) => ({ default: module.Admin })));
 const root = createRoot(document.getElementById('root')!);
+const query = new URLSearchParams(location.search);
 
 try {
-  const sample = loadHistoricalSample();
-  root.render(<StrictMode><Prototype menu={sample} /></StrictMode>);
+  if (query.has('admin')) {
+    root.render(
+      <StrictMode>
+        <Suspense fallback={<main className="page">Opening menu management…</main>}>
+          <Admin />
+        </Suspense>
+      </StrictMode>,
+    );
+  } else {
+    const archive = loadHistoricalSample();
+    let published: ReturnType<typeof loadAdmin>['snapshots'] = [];
+    try {
+      published = loadAdmin().snapshots;
+    } catch {
+      /* Keep the bundled menu available if admin storage is unreadable. */
+    }
+    const id = (menu: typeof archive) => menu.id + '/' + menu.version;
+    const menus = [...published.map((snapshot) => snapshot.menu), archive];
+    const today = campusDate(new Date());
+    const active = menus.find(
+      (menu) => menu.status === 'published' && today >= menu.validFrom && today <= menu.validThrough,
+    );
+    const menu = menus.find((menu) => id(menu) === query.get('menu')) ?? active ?? archive;
+    const allDishes = Object.assign(
+      {},
+      archive.dishes,
+      ...published
+        .slice()
+        .reverse()
+        .map((item) => item.menu.dishes),
+      menu.dishes,
+    );
+    function selectMenu(value: string) {
+      const url = new URL(location.href);
+      url.searchParams.set('menu', value);
+      url.searchParams.set('view', 'menu');
+      location.assign(url);
+    }
+    root.render(
+      <StrictMode>
+        <Prototype
+          menu={menu}
+          allDishes={allDishes}
+          showMenuInitially={query.get('view') === 'menu'}
+          choices={
+            menus.length > 1
+              ? {
+                  current: id(menu),
+                  options: menus.map((item) => ({
+                    value: id(item),
+                    label:
+                      item.status === 'historical-sample'
+                        ? 'October 2026 archive'
+                        : item.campus.name +
+                          ' / ' +
+                          item.diningHall.name +
+                          ' · ' +
+                          item.validFrom +
+                          ' · v' +
+                          item.version,
+                  })),
+                  select: selectMenu,
+                }
+              : undefined
+          }
+        />
+      </StrictMode>,
+    );
+  }
 } catch (error) {
-  console.error('Menu snapshot validation failed', error);
-  root.render(<main className="page"><h1>Messy</h1><p role="alert">The menu could not be loaded.</p></main>);
+  console.error('Menu startup failed', error);
+  root.render(
+    <main className="page">
+      <h1>Messy</h1>
+      <p role="alert">The menu could not be loaded.</p>
+    </main>,
+  );
 }

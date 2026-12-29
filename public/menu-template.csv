@@ -1,0 +1,6 @@
+campus_id,campus_name,hall_id,hall_name,valid_from,valid_through,day,meal_id,meal_name,starts_at,ends_at,dish_name,category,highlighted
+srm-university-ap,SRM University AP,sample-hall,Sample Hall,2027-01-01,2027-01-31,mon,lunch,Lunch,12:00,14:00,Steam Rice,Rice,false
+srm-university-ap,SRM University AP,sample-hall,Sample Hall,2027-01-01,2027-01-31,mon,lunch,Lunch,12:00,14:00,Banana,Fruit,true
+srm-university-ap,SRM University AP,sample-hall,Sample Hall,2027-01-01,2027-01-31,2027-01-04,breakfast,Breakfast,07:00,09:00,Boiled Egg,Main,false
+srm-university-ap,SRM University AP,sample-hall,Sample Hall,2027-01-01,2027-01-31,2027-01-04,lunch,Lunch,12:00,14:00,Steam Rice,Rice,false
+srm-university-ap,SRM University AP,sample-hall,Sample Hall,2027-01-01,2027-01-31,2027-01-11,,,,,,,
