@@ -1,0 +1,116 @@
+.meal-service {
+  margin-block: 12px;
+  border: 1px solid #e9e2ec;
+  border-radius: 22px;
+  background: white;
+  padding: 4px 14px;
+}
+.service-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 10px;
+}
+.service-line + .service-line {
+  border-top: 1px solid #eee7f0;
+}
+.service-line > div:first-child {
+  min-width: 0;
+}
+.service-line strong,
+.service-line small {
+  display: block;
+}
+.service-line strong {
+  font-size: 15px;
+}
+.serving-label {
+  color: #316126;
+  font-weight: 750;
+}
+.service-count {
+  min-width: 88px;
+  text-align: right;
+  flex: none;
+}
+.service-count strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 19px;
+}
+.service-count progress {
+  display: block;
+  width: 88px;
+  height: 5px;
+  margin-top: 4px;
+  accent-color: #78994d;
+}
+.calendar-action {
+  min-height: 44px;
+  color: #44305e;
+  text-decoration: underline;
+  padding: 0 5px;
+  margin-left: -5px;
+  font-size: 13px;
+}
+.upcoming-favorites {
+  margin-block: 12px;
+  background: #f0e9fa;
+}
+.upcoming-favorites h2 {
+  margin-bottom: 4px;
+}
+.upcoming-favorites ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.upcoming-favorites .phase-button {
+  background: #fff;
+}
+.share-text {
+  flex: 1 1 100%;
+}
+.personal-backup {
+  max-width: 670px;
+  margin: 12px auto 0;
+}
+.personal-backup p {
+  margin-block: 6px;
+}
+.backup-input {
+  flex: 1 1 200px;
+  font-size: 13px;
+  font-weight: 700;
+  min-width: 0;
+}
+@media (min-width: 801px) {
+  .meal-service:has(.service-line + .service-line) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 22px;
+  }
+  .service-line + .service-line {
+    border-top: 0;
+    border-left: 1px solid #eee7f0;
+    padding-left: 22px;
+  }
+}
+
+.calendar-feedback {
+  grid-column: 1 / -1;
+  display: block;
+  padding-block: 6px;
+}
+
+.menu-update {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: #f0e9fa;
+  margin-bottom: 8px;
+}

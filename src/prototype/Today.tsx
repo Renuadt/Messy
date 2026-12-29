@@ -1,4 +1,7 @@
 import { useRef, useState } from 'react';
+import type { Menu } from '../domain/menu.ts';
+import type { studentService } from '../domain/student-service.ts';
+import { MealService, ShareMenu } from './MealService.tsx';
 import type { ScheduledMeal } from '../domain/schedule.ts';
 import type { Profile } from '../storage/dining.ts';
 import { Flourish, Food, Icon } from './Art.tsx';
@@ -9,6 +12,11 @@ import type { nutritionTotals } from '../domain/nutrition.ts';
 
 interface Props {
   day: ReturnType<typeof diningDay>;
+  menu: Menu;
+  service: ReturnType<typeof studentService>;
+  ratings: Record<string, number>;
+  upcomingFavorites: Dish[];
+  quickLog: (dish: Dish) => void;
   focus?: ScheduledMeal;
   featured: ReturnType<typeof suggestions>;
   slotImages: Record<string, Dish | undefined>;
@@ -25,6 +33,11 @@ interface Props {
 
 export function Today({
   day,
+  menu,
+  service,
+  ratings,
+  upcomingFavorites,
+  quickLog,
   focus,
   featured,
   slotImages,
@@ -50,7 +63,16 @@ export function Today({
     <main className="today-screen phase4" id="content" tabIndex={-1}>
       <div className="today-meta">
         <span>{day.archive ? 'Archive · ' + dateLabel(day.date, true) : dateLabel(day.today, true)}</span>
-        {day.archive && <span>No live menu for today</span>}
+        {day.archive || !service.active ? (
+          <span>No live service for this menu</span>
+        ) : (
+          <span title={menu.validFrom + ' to ' + menu.validThrough}>
+            Local menu v{menu.version} · Through{' '}
+            {new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(
+              new Date(menu.validThrough + 'T00:00:00Z'),
+            )}
+          </span>
+        )}
       </div>
       {current && focus ? (
         <section
@@ -69,13 +91,16 @@ export function Today({
           }}
         >
           <div className="service">
-            <span>{day.archive ? 'Sample menu' : day.live ? 'Serving now' : 'Up next'}</span>
+            <span>{day.archive ? 'Sample menu' : day.live ? 'On the menu' : 'Coming up'}</span>
             {focus.meal.label} · {timeLabel(focus.meal.startsAt)}
           </div>
           <div className="hero-title" aria-live="polite">
             <h1 key={current.dish.id}>{current.dish.name}</h1>
           </div>
-          <p className="dish-reason">{current.reason}</p>
+          <p className="dish-reason">
+            {current.reason}
+            {ratings[current.dish.id] && ' · You rated ' + ratings[current.dish.id] + '/5'}
+          </p>
           <button className="primary view" onClick={() => showDish(current.dish)}>
             View dish <Icon name="up" size={19} />
           </button>
@@ -123,6 +148,25 @@ export function Today({
           </button>
         </section>
       )}
+      {service.active && <MealService {...service} today={day.today} />}
+      {upcomingFavorites.length > 0 && (
+        <section className="phase-card upcoming-favorites">
+          <h2>Saved dishes coming up</h2>
+          <p>
+            {service.next?.slot.meal.label} · {service.next && dateLabel(service.next.slot.date, true)}
+          </p>
+          <ul>
+            {upcomingFavorites.map((item) => (
+              <li key={item.id}>
+                <button className="phase-button" onClick={() => showDish(item)}>
+                  {item.name}
+                  {ratings[item.id] && ' · ' + ratings[item.id] + '/5'}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {profile?.avoid && (
         <p className="restriction-note">
           Avoid-list matches use dish names. Ask dining staff about ingredients and cross-contact.
@@ -135,6 +179,12 @@ export function Today({
         <button className="phase-button" onClick={() => showMenu()}>
           Full menu <Icon name="arrow" />
         </button>
+        {current && focus && day.live && service.current && (
+          <button className="phase-button" onClick={() => quickLog(current.dish)}>
+            Log {current.dish.name}
+          </button>
+        )}
+        <ShareMenu menu={menu} date={day.date} />
       </div>
       {onboarding && (
         <div className="onboarding-card">

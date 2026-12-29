@@ -5,6 +5,7 @@ import { Prototype } from './prototype/Prototype.tsx';
 import { loadHistoricalSample } from './data/menu-repository.ts';
 import { loadAdmin } from './storage/admin.ts';
 import { campusDate } from './domain/schedule.ts';
+import { isEffective } from './domain/student-service.ts';
 
 const Admin = lazy(() => import('./admin/Admin.tsx').then((module) => ({ default: module.Admin })));
 const root = createRoot(document.getElementById('root')!);
@@ -30,10 +31,9 @@ try {
     const id = (menu: typeof archive) => menu.id + '/' + menu.version;
     const menus = [...published.map((snapshot) => snapshot.menu), archive];
     const today = campusDate(new Date());
-    const active = menus.find(
-      (menu) => menu.status === 'published' && today >= menu.validFrom && today <= menu.validThrough,
-    );
-    const menu = menus.find((menu) => id(menu) === query.get('menu')) ?? active ?? archive;
+    const selectCurrent = (date: string) => menus.find((menu) => isEffective(menu, date)) ?? archive;
+    const explicit = menus.find((menu) => id(menu) === query.get('menu'));
+    const menu = explicit ?? selectCurrent(today);
     const allDishes = Object.assign(
       {},
       archive.dishes,
@@ -53,6 +53,8 @@ try {
       <StrictMode>
         <Prototype
           menu={menu}
+          versions={menus}
+          currentMenu={explicit ? undefined : selectCurrent}
           allDishes={allDishes}
           showMenuInitially={query.get('view') === 'menu'}
           choices={

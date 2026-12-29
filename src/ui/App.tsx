@@ -14,6 +14,7 @@ interface Props {
   activeMeal?: string;
   activeDate?: string;
   initialMeal?: string;
+  ratings?: Record<string, number>;
   setDate: (date: string) => void;
   preferences: Preferences;
   save: (next: Preferences) => void;
@@ -39,6 +40,7 @@ export function App({
   activeMeal,
   activeDate,
   initialMeal,
+  ratings = {},
   setDate,
   preferences,
   save,
@@ -169,6 +171,7 @@ export function App({
           key={date + '/' + slot.meal.id}
           {...{
             menu,
+            ratings,
             slot,
             onDish,
             onLog,

@@ -7,7 +7,7 @@ const noteSchema = z.strictObject({
   text: z.string().trim().min(1).max(120),
 });
 
-const preferencesSchema = z.strictObject({
+export const preferencesSchema = z.strictObject({
   favoriteIds: z.array(z.string()),
   notes: z.array(noteSchema),
 });
@@ -20,14 +20,16 @@ export interface PreferencesStore {
   save(preferences: Preferences): boolean;
 }
 
-const storageKey = 'messy.preferences.v1';
+export const preferencesKey = 'messy.preferences.v1';
 const empty = (): Preferences => ({ favoriteIds: [], notes: [] });
 
-export function createPreferencesStore(getStorage: () => Pick<Storage, 'getItem' | 'setItem'>): PreferencesStore {
+export function createPreferencesStore(
+  getStorage: () => Pick<Storage, 'getItem' | 'setItem'>,
+): PreferencesStore {
   return {
     load() {
       try {
-        const raw = getStorage().getItem(storageKey);
+        const raw = getStorage().getItem(preferencesKey);
         return raw ? preferencesSchema.parse(JSON.parse(raw)) : empty();
       } catch {
         return empty();
@@ -35,7 +37,7 @@ export function createPreferencesStore(getStorage: () => Pick<Storage, 'getItem'
     },
     save(preferences) {
       try {
-        getStorage().setItem(storageKey, JSON.stringify(preferencesSchema.parse(preferences)));
+        getStorage().setItem(preferencesKey, JSON.stringify(preferencesSchema.parse(preferences)));
         return true;
       } catch {
         return false;

@@ -9,6 +9,7 @@ import type { Dish } from '../prototype/sample.ts';
 
 interface Props {
   menu: Menu;
+  ratings?: Record<string, number>;
   slot: ScheduledMeal;
   query: string;
   filter: string;
@@ -25,6 +26,7 @@ interface Props {
 
 export function MealSection({
   menu,
+  ratings = {},
   slot,
   query,
   filter,
@@ -85,6 +87,7 @@ export function MealSection({
                   <strong>{dish.name}</strong>
                   <small>
                     {dietLabels[dish.diet]}
+                    {ratings[dish.id] && ' · Your rating ' + ratings[dish.id] + '/5'}
                     {resolveFoodImage(dish.imageKey ?? dish.name)?.category && ' · Category photo'}
                   </small>
                 </span>

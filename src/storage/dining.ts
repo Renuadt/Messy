@@ -20,22 +20,24 @@ const entry = z.object({
   note: z.string().max(240),
   rating: z.int().min(1).max(5).nullable(),
 });
-const dining = z.object({
+export const diningSchema = z.object({
   profile: profile.nullable(),
   entries: z.array(entry),
   onboardingSeen: z.boolean(),
 });
 export type Profile = z.infer<typeof profile>;
 export type DiaryEntry = z.infer<typeof entry>;
-export type Dining = z.infer<typeof dining>;
+export type Dining = z.infer<typeof diningSchema>;
 export const emptyProfile: Profile = { diet: 'any', avoid: '', foods: '', interest: 'none', goals: {} };
+
+export const diningKey = 'messy.dining.v1';
 
 export function createDiningStore(getStorage: () => Pick<Storage, 'getItem' | 'setItem'>) {
   return {
     load(): Dining {
       try {
-        const raw = getStorage().getItem('messy.dining.v1');
-        if (raw) return dining.parse(JSON.parse(raw));
+        const raw = getStorage().getItem(diningKey);
+        if (raw) return diningSchema.parse(JSON.parse(raw));
       } catch {
         // An unavailable or unreadable store starts a session without personal data.
       }
@@ -43,7 +45,7 @@ export function createDiningStore(getStorage: () => Pick<Storage, 'getItem' | 's
     },
     save(state: Dining): boolean {
       try {
-        getStorage().setItem('messy.dining.v1', JSON.stringify(dining.parse(state)));
+        getStorage().setItem(diningKey, JSON.stringify(diningSchema.parse(state)));
         return true;
       } catch {
         return false;

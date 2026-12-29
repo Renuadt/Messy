@@ -7,7 +7,7 @@ import { loadHistoricalSample } from '../data/menu-repository.ts';
 import { estimateFor } from '../domain/nutrition.ts';
 import { dedicatedImages } from '../prototype/food-catalog.ts';
 
-const key = 'messy.admin.v1';
+export const adminStorageKey = 'messy.admin.v1';
 const shape = z.strictObject({
   revision: z.int().nonnegative(),
   catalog: z.array(catalogRecordSchema).max(3000),
@@ -45,7 +45,7 @@ export function readAdmin(raw: string | null): AdminState {
 }
 
 export function loadAdmin() {
-  return readAdmin(window.localStorage.getItem(key));
+  return readAdmin(window.localStorage.getItem(adminStorageKey));
 }
 
 export function saveAdmin(state: AdminState) {
@@ -53,6 +53,6 @@ export function saveAdmin(state: AdminState) {
     throw new Error('Another tab made changes. Reload before saving.');
   const raw = JSON.stringify({ ...state, revision: state.revision + 1 });
   const checked = readAdmin(raw);
-  window.localStorage.setItem(key, raw);
+  window.localStorage.setItem(adminStorageKey, raw);
   return checked;
 }

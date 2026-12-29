@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react';
 import type { Menu } from '../domain/menu.ts';
 import { mealsOnDate, campusDate } from '../domain/schedule.ts';
+import { studentService } from '../domain/student-service.ts';
+import { useCampusClock } from '../ui/useCampusClock.ts';
+import { mergePersonalBackup, savePersonalBackup } from '../storage/backup.ts';
+import { PersonalData } from './PersonalData.tsx';
+import './student.css';
+import { adminStorageKey } from '../storage/admin.ts';
 import { nutritionTotals } from '../domain/nutrition.ts';
 import { createDiningStore } from '../storage/dining.ts';
 import type { Dining, DiaryEntry } from '../storage/dining.ts';
@@ -39,18 +45,26 @@ interface MenuChoice {
 }
 
 export function Prototype({
-  menu,
-  allDishes = menu.dishes,
+  menu: initialMenu,
+  versions = [initialMenu],
+  currentMenu,
+  allDishes = initialMenu.dishes,
   showMenuInitially = false,
   choices,
 }: {
   menu: Menu;
+  versions?: Menu[];
+  currentMenu?: (date: string) => Menu;
   allDishes?: Menu['dishes'];
   showMenuInitially?: boolean;
   choices?: MenuChoice;
 }) {
+  const timestamp = useCampusClock('minute');
+  const now = new Date(timestamp);
+  const today = campusDate(now);
+  const menu = currentMenu?.(today) ?? initialMenu;
   const savedMenu = { ...menu, dishes: allDishes };
-  const [now, setNow] = useState(() => new Date());
+  const service = studentService(menu, versions, now);
   const [screen, setScreen] = useState<Screen>(showMenuInitially ? 'menu' : 'today');
   const [returnScreen, setReturnScreen] = useState<Tab>('today');
   const [dish, setDish] = useState<Dish>();
@@ -58,10 +72,16 @@ export function Prototype({
   const [data, setData] = useState(diningStore.load);
   const [failed, setFailed] = useState(false);
   const [feedback, setFeedback] = useState('');
-  const [date, setDate] = useState(() => diningDay(menu, now).date);
-  const [diaryDate, setDiaryDate] = useState(() => campusDate(now));
+  const [menuChanged, setMenuChanged] = useState(false);
+  const [selectedDate, setDate] = useState<string>();
+  const [chosenDiaryDate, setDiaryDate] = useState<string>();
+  const diaryDate = chosenDiaryDate ?? today;
   const [initialMeal, setInitialMeal] = useState<string>();
   const day = diningDay(menu, now);
+  const date =
+    selectedDate && selectedDate >= menu.validFrom && selectedDate <= menu.validThrough
+      ? selectedDate
+      : day.date;
   const clock = campusTime.format(now);
   const focus =
     day.live ??
@@ -81,6 +101,16 @@ export function Prototype({
       data.entries,
     );
   const picks = preferred(focus).slice(0, 3);
+  const ratings: Record<string, number> = Object.create(null);
+  for (const entry of data.entries.slice().sort((a, b) => a.date.localeCompare(b.date))) {
+    if (entry.rating !== null) ratings[entry.dishId] = entry.rating;
+  }
+  const next = service.next;
+  const upcomingFavorites = next
+    ? [...new Set(next.slot.entries.map((entry) => entry.dishId))]
+        .filter((id) => preferences.favoriteIds.includes(id))
+        .map((id) => dishFor(next.menu, id, next.slot.meal.id))
+    : [];
   const slotImages = Object.fromEntries(
     day.slots.map((slot) => [
       slot.meal.id,
@@ -94,14 +124,25 @@ export function Prototype({
   const activeTab = screen === 'profile' || screen === 'plate' ? returnScreen : screen;
 
   useEffect(() => {
-    const timer = window.setInterval(() => setNow(new Date()), 15_000);
-    return () => window.clearInterval(timer);
-  }, []);
-  useEffect(() => {
     if (!feedback) return;
     const timer = window.setTimeout(() => setFeedback(''), 3200);
     return () => window.clearTimeout(timer);
   }, [feedback]);
+
+  useEffect(() => {
+    function watchMenu(event: StorageEvent) {
+      if (event.key !== adminStorageKey || !event.newValue) return;
+      try {
+        const previous = event.oldValue ? (JSON.parse(event.oldValue).snapshots?.length ?? 0) : 0;
+        const current = JSON.parse(event.newValue).snapshots?.length ?? 0;
+        if (current > previous) setMenuChanged(true);
+      } catch {
+        /* Ignore unrelated or unreadable local data. */
+      }
+    }
+    window.addEventListener('storage', watchMenu);
+    return () => window.removeEventListener('storage', watchMenu);
+  }, []);
 
   function navigate(next: Screen, meal?: string) {
     setScreen(next);
@@ -198,6 +239,21 @@ export function Prototype({
           <UpdateNotice />
         </div>
       </header>
+      {menuChanged && (
+        <div className="phase-card menu-update" role="status">
+          <span>A new local menu version is available.</span>
+          <button
+            className="phase-button"
+            onClick={() => {
+              const url = new URL(location.href);
+              url.searchParams.delete('menu');
+              location.assign(url);
+            }}
+          >
+            Reload menu
+          </button>
+        </div>
+      )}
       {failed && <p role="alert">Storage unavailable. Changes last for this session.</p>}
       <p className={feedback ? 'log-toast' : 'visually-hidden'} role="status">
         {feedback}
@@ -205,6 +261,11 @@ export function Prototype({
       {screen === 'today' && (
         <Today
           day={day}
+          menu={menu}
+          service={service}
+          ratings={ratings}
+          upcomingFavorites={upcomingFavorites}
+          quickLog={(item) => log([{ dish: item, portions: 1 }], false)}
           focus={focus}
           featured={picks}
           slotImages={slotImages}
@@ -230,7 +291,10 @@ export function Prototype({
           {choices && (
             <label className="phase4 calendar-picker">
               Menu version
-              <select value={choices.current} onChange={(event) => choices.select(event.target.value)}>
+              <select
+                value={menu.id + '/' + menu.version}
+                onChange={(event) => choices.select(event.target.value)}
+              >
                 {choices.options.map((option) => (
                   <option key={option.value} value={option.value}>
                     {option.label}
@@ -246,6 +310,7 @@ export function Prototype({
             activeMeal={day.live?.meal.id}
             activeDate={day.live?.date}
             initialMeal={initialMeal}
+            ratings={ratings}
             setDate={setDate}
             preferences={preferences}
             save={save}
@@ -281,17 +346,32 @@ export function Prototype({
         />
       )}
       {screen === 'profile' && (
-        <Profile
-          initial={data.profile}
-          save={(profile) => {
-            store({ ...data, profile, onboardingSeen: true });
-            navigate(returnScreen);
-          }}
-          leave={() => {
-            store({ ...data, onboardingSeen: true });
-            navigate(returnScreen);
-          }}
-        />
+        <>
+          <Profile
+            initial={data.profile}
+            save={(profile) => {
+              store({ ...data, profile, onboardingSeen: true });
+              navigate(returnScreen);
+            }}
+            leave={() => {
+              store({ ...data, onboardingSeen: true });
+              navigate(returnScreen);
+            }}
+          />
+          <PersonalData
+            current={{ format: 'messy-personal-v1', preferences, dining: data }}
+            merge={(incoming) => {
+              const combined = mergePersonalBackup(
+                { format: 'messy-personal-v1', preferences, dining: data },
+                incoming,
+              );
+              savePersonalBackup(window.localStorage, combined);
+              setPreferences(combined.preferences);
+              setData(combined.dining);
+              setFailed(false);
+            }}
+          />
+        </>
       )}
       {screen === 'saved' && (
         <main className="saved-screen phase4" id="content" tabIndex={-1}>
