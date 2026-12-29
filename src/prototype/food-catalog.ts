@@ -1,0 +1,104 @@
+type Attribution =
+  | { kind: 'original' }
+  | { kind: 'licensed'; creator: string; sourceUrl: string; license: string; licenseUrl: string };
+
+interface Asset {
+  file: string;
+  thumbnail?: string;
+  names: readonly string[];
+  attribution: Attribution;
+  category?: { label: string; keywords: readonly string[] };
+}
+
+// Bundle licensed files locally for offline use. Record the original source and license here.
+const assets: Asset[] = [
+  {
+    file: 'chicken.webp',
+    thumbnail: 'chicken-small.webp',
+    names: ['Hyderabadi Murgh dum Biryani', 'Chicken Biryani', 'Chicken Dum Biryani'],
+    attribution: { kind: 'original' },
+  },
+  {
+    file: 'paneer.webp',
+    thumbnail: 'paneer-small.webp',
+    names: ['Veg. Paneer Biryani', 'Paneer Biryani'],
+    attribution: { kind: 'original' },
+  },
+  {
+    file: 'uttapam.webp',
+    thumbnail: 'uttapam-small.webp',
+    names: ['Onion Utthapam'],
+    category: { label: 'Uttapam', keywords: ['uttapam'] },
+    attribution: { kind: 'original' },
+  },
+  {
+    file: 'beet.webp',
+    thumbnail: 'beet-small.webp',
+    names: ['Beetroot Poriyal'],
+    attribution: { kind: 'original' },
+  },
+  {
+    file: 'raita.webp',
+    thumbnail: 'raita-small.webp',
+    names: ['Veg Raitha + Pickle', 'Vegetable Raita'],
+    category: { label: 'Raita', keywords: ['raita'] },
+    attribution: { kind: 'original' },
+  },
+  {
+    file: 'muffin.webp',
+    thumbnail: 'muffin-small.webp',
+    names: ['Muffin(Eggless)', 'Eggless Muffin'],
+    category: { label: 'Muffin', keywords: ['muffin', 'muffins'] },
+    attribution: { kind: 'original' },
+  },
+  {
+    file: 'gobi.webp',
+    thumbnail: 'gobi-small.webp',
+    names: ['Gobi Matar'],
+    attribution: { kind: 'original' },
+  },
+  {
+    file: 'dal.webp',
+    thumbnail: 'dal-small.webp',
+    names: ['Yellow Dal'],
+    category: { label: 'Dal', keywords: ['dal'] },
+    attribution: { kind: 'original' },
+  },
+];
+
+const spellings: Record<string, string> = {
+  utthapam: 'uttapam',
+  uthappam: 'uttapam',
+  uttappam: 'uttapam',
+  raitha: 'raita',
+  daal: 'dal',
+  dhal: 'dal',
+};
+
+export function normalizeDishName(name: string) {
+  return name
+    .normalize('NFKD')
+    .toLowerCase()
+    .replace(/\p{M}/gu, '')
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean)
+    .map((word) => (Object.hasOwn(spellings, word) ? spellings[word] : word))
+    .join(' ');
+}
+
+const dedicated = new Map(
+  assets.flatMap((asset) => asset.names.map((name) => [normalizeDishName(name), asset] as const)),
+);
+
+export function resolveFoodImage(name: string) {
+  const normalized = normalizeDishName(name);
+  const exact = dedicated.get(normalized);
+  if (exact) return { asset: exact, category: undefined };
+  const words = normalized.split(' ');
+  const match = assets.find((asset) => asset.category?.keywords.some((word) => words.includes(word)));
+  return match ? { asset: match, category: match.category?.label } : undefined;
+}
+
+export const foodCredits = assets.flatMap(({ names, attribution }) =>
+  attribution.kind === 'licensed' ? [{ name: names[0], ...attribution }] : [],
+);

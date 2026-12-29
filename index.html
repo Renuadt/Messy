@@ -1,50 +1,19 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="system">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self';">
-  <title>AuraMess — SRM Hostel Menu</title>
-
-  <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#F3EDE0" id="meta-theme-color">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="AuraMess">
-  <!-- black-translucent draws content under the iOS status bar so the meal block reaches the top edge; padded with env(safe-area-inset-top) -->
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">
-
-  <link rel="preload" href="./fonts/bebas-neue-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-
-  <style>
-    :root { --bg: #F3EDE0; --ink: #1B1812; color-scheme: light dark; }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) { --bg: #141210; --ink: #F2ECDF; }
-    }
-    :root[data-theme="dark"] { --bg: #141210; --ink: #F2ECDF; }
-    :root[data-theme="light"] { --bg: #F3EDE0; --ink: #1B1812; }
-    html, body { margin: 0; padding: 0; background-color: var(--bg); color: var(--ink); }
-  </style>
-
-  <link rel="stylesheet" href="./css/styles.css">
-  <script type="module" src="./js/app.js"></script>
-</head>
-<body>
-  <noscript>
-    <div style="padding: 24px; font-family: sans-serif;">
-      JavaScript is required to view the interactive SRM hostel mess menu.
-    </div>
-  </noscript>
-
-  <header id="topbar" class="topbar" role="banner"></header>
-
-  <main id="view" class="view-main" tabindex="-1"></main>
-
-  <nav id="tabs" class="tabbar" aria-label="Main"></nav>
-
-  <div id="sheet-root" class="sheet-root" aria-live="off"></div>
-
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-</body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#faf9f5" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="./icons/messy-192.png" />
+    <link rel="apple-touch-icon" href="./icons/messy-180.png" />
+    <title>Messy | Campus dining</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Enable JavaScript to view the Messy menu.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

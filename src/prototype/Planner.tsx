@@ -1,0 +1,187 @@
+import { useState } from 'react';
+import { nutritionTotals } from '../domain/nutrition.ts';
+import type { DiaryEntry, Profile } from '../storage/dining.ts';
+import { Food, Icon } from './Art.tsx';
+import { Portion } from './Detail.tsx';
+import { nutrientValue, Progress } from './Progress.tsx';
+import { mealName } from './sample.ts';
+
+function EditEntry({
+  entry,
+  save,
+  cancel,
+}: {
+  entry: DiaryEntry;
+  save: (value: DiaryEntry) => void;
+  cancel: () => void;
+}) {
+  const [draft, setDraft] = useState(entry);
+  return (
+    <form
+      className="edit-entry"
+      onSubmit={(event) => {
+        event.preventDefault();
+        save(draft);
+      }}
+    >
+      <label>
+        Date
+        <input
+          type="date"
+          required
+          value={draft.date}
+          onChange={(event) => setDraft({ ...draft, date: event.target.value })}
+        />
+      </label>
+      <div className="quantity">
+        <span>Portions</span>
+        <Portion value={draft.portions} set={(portions) => setDraft({ ...draft, portions })} />
+      </div>
+      <label>
+        Rating
+        <select
+          value={draft.rating ?? ''}
+          onChange={(event) => setDraft({ ...draft, rating: Number(event.target.value) || null })}
+        >
+          <option value="">Unrated</option>
+          {[1, 2, 3, 4, 5].map((score) => (
+            <option key={score} value={score}>
+              {score} / 5
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Personal note
+        <textarea
+          maxLength={240}
+          value={draft.note}
+          onChange={(event) => setDraft({ ...draft, note: event.target.value })}
+        />
+      </label>
+      <div className="form-actions">
+        <button className="primary">Save entry</button>
+        <button type="button" onClick={cancel}>
+          Cancel
+        </button>
+      </div>
+    </form>
+  );
+}
+
+export function Planner({
+  entries,
+  date,
+  setDate,
+  goals,
+  save,
+  remove,
+  build,
+}: {
+  entries: DiaryEntry[];
+  date: string;
+  goals?: Profile['goals'];
+  setDate: (value: string) => void;
+  save: (entry: DiaryEntry) => void;
+  remove: (id: string) => void;
+  build: () => void;
+}) {
+  const [editing, setEditing] = useState<string>();
+  const current = entries.filter((entry) => entry.date === date);
+  const meals = [...new Set(current.map((entry) => entry.meal))];
+  return (
+    <main className="phase4 diary" id="content" tabIndex={-1}>
+      <header className="phase-heading">
+        <div>
+          <p className="eyeline">Your dining history</p>
+          <h1>Meal diary</h1>
+        </div>
+        <button className="phase-button" onClick={build}>
+          <Icon name="plus" /> Build a plate
+        </button>
+      </header>
+      <label className="calendar-picker">
+        Diary date
+        <input
+          type="date"
+          value={date}
+          onChange={(event) => {
+            if (event.target.value) setDate(event.target.value);
+          }}
+        />
+      </label>
+      <div className="plan-grid">
+        <Progress {...nutritionTotals(current)} goals={goals} />
+        <div className="diary-meals">
+          {!current.length && (
+            <section className="phase-card">
+              <h2>Nothing logged yet</h2>
+              <p>Log a dish from the menu or build a plate.</p>
+            </section>
+          )}
+          {meals.map((meal) => (
+            <section className="phase-card" key={meal}>
+              <h2>{mealName(meal)}</h2>
+              {current
+                .filter((entry) => entry.meal === meal)
+                .map((entry) => {
+                  const values = nutritionTotals([entry]).values;
+                  return (
+                    <article className="diary-entry" key={entry.id}>
+                      <div className="menu-dish">
+                        <div className="dish-open">
+                          <Food dish={entry} thumbnail />
+                          <span>
+                            <strong>{entry.name}</strong>
+                            <small>
+                              {entry.portions} portion{entry.portions === 1 ? '' : 's'} ·{' '}
+                              {values.kcal === null
+                                ? 'Nutrition unknown'
+                                : nutrientValue(values.kcal, 'kcal')}
+                              {entry.rating ? ' · ' + entry.rating + '/5' : ''}
+                            </small>
+                          </span>
+                        </div>
+                        <button
+                          className="phase-button"
+                          aria-label={'Edit ' + entry.name}
+                          onClick={() => setEditing(entry.id)}
+                        >
+                          Edit
+                        </button>
+                      </div>
+                      {entry.note && editing !== entry.id && <p className="entry-note">{entry.note}</p>}
+                      {editing === entry.id && (
+                        <>
+                          <EditEntry
+                            entry={entry}
+                            save={(draft) => {
+                              save(draft);
+                              setEditing(undefined);
+                            }}
+                            cancel={() => setEditing(undefined)}
+                          />
+                          <button
+                            type="button"
+                            className="remove-entry"
+                            onClick={() => {
+                              if (window.confirm('Delete this diary entry?')) {
+                                remove(entry.id);
+                                setEditing(undefined);
+                              }
+                            }}
+                          >
+                            Delete entry
+                          </button>
+                        </>
+                      )}
+                    </article>
+                  );
+                })}
+            </section>
+          ))}
+        </div>
+      </div>
+    </main>
+  );
+}

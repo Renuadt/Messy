@@ -1,0 +1,1742 @@
+{
+  "schemaVersion": 1,
+  "id": "srm-ap-october-2026-sample",
+  "version": 1,
+  "status": "historical-sample",
+  "campus": {
+    "id": "srm-university-ap",
+    "name": "SRM University–AP"
+  },
+  "diningHall": {
+    "id": "legacy-unidentified",
+    "name": "Hall unspecified in the source"
+  },
+  "timezone": "Asia/Kolkata",
+  "validFrom": "2026-10-01",
+  "validThrough": "2026-10-31",
+  "meals": [
+    {
+      "id": "breakfast",
+      "label": "Breakfast",
+      "startsAt": "07:00",
+      "endsAt": "09:00",
+      "reminderMinutesBefore": 15
+    },
+    {
+      "id": "lunch",
+      "label": "Lunch",
+      "startsAt": "12:00",
+      "endsAt": "14:00",
+      "reminderMinutesBefore": 15
+    },
+    {
+      "id": "snack",
+      "label": "Evening Snack",
+      "startsAt": "16:30",
+      "endsAt": "17:30",
+      "reminderMinutesBefore": 15
+    },
+    {
+      "id": "dinner",
+      "label": "Dinner",
+      "startsAt": "19:15",
+      "endsAt": "21:15",
+      "reminderMinutesBefore": 15
+    }
+  ],
+  "dishes": {
+    "dish-pongal-5ec548c4": {
+      "name": "Pongal",
+      "diet": "unknown"
+    },
+    "dish-medu-wada-73380352": {
+      "name": "Medu Wada",
+      "diet": "unknown"
+    },
+    "dish-coconut-chutney-si-sambar-ea6eba2c": {
+      "name": "Coconut Chutney(SI) , Sambar",
+      "diet": "unknown"
+    },
+    "dish-whole-wheat-bread-d64611e7": {
+      "name": "Whole wheat bread",
+      "diet": "unknown"
+    },
+    "dish-butter-jam-fe953c6f": {
+      "name": "Butter/ Jam",
+      "diet": "unknown"
+    },
+    "dish-cut-watermelon-cc7fd53c": {
+      "name": "Cut Watermelon",
+      "diet": "unknown"
+    },
+    "dish-masala-omlette-7b5f2db1": {
+      "name": "Masala Omlette",
+      "diet": "egg"
+    },
+    "dish-tea-coffee-milk-db28fcd4": {
+      "name": "Tea/Coffee/Milk",
+      "diet": "unknown"
+    },
+    "dish-garden-green-salad-857265b7": {
+      "name": "Garden Green Salad",
+      "diet": "unknown"
+    },
+    "dish-dondakaya-peanut-fry-55b26a6f": {
+      "name": "Dondakaya peanut Fry",
+      "diet": "vegetarian"
+    },
+    "dish-lauki-chanadal-ki-subzi-0acdd582": {
+      "name": "Lauki chanadal ki Subzi",
+      "diet": "unknown"
+    },
+    "dish-dal-tadka-5c53019e": {
+      "name": "Dal Tadka",
+      "diet": "unknown"
+    },
+    "dish-steam-rice-4c24b511": {
+      "name": "Steam Rice",
+      "diet": "unknown"
+    },
+    "dish-rosted-jeera-chapathi-chapati-dd806618": {
+      "name": "Rosted jeera Chapathi, Chapati",
+      "diet": "unknown"
+    },
+    "dish-curd-ff55ed21": {
+      "name": "Curd",
+      "diet": "unknown"
+    },
+    "dish-palak-kura-pappu-c6e492ba": {
+      "name": "Palak kura Pappu",
+      "diet": "unknown"
+    },
+    "dish-fresh-chutney-d946bd60": {
+      "name": "Fresh Chutney",
+      "diet": "unknown"
+    },
+    "dish-fryums-7c9a0c06": {
+      "name": "Fryums",
+      "diet": "unknown"
+    },
+    "dish-tea-cooffee-milk-63105241": {
+      "name": "Tea/Cooffee/ Milk",
+      "diet": "unknown"
+    },
+    "dish-bhel-puri-5f59101c": {
+      "name": "Bhel Puri",
+      "diet": "unknown"
+    },
+    "dish-kadhai-paneer-for-veg-45847f61": {
+      "name": "Kadhai Paneer (for Veg)",
+      "diet": "vegetarian"
+    },
+    "dish-ginger-rasam-4643cd71": {
+      "name": "Ginger Rasam",
+      "diet": "unknown"
+    },
+    "dish-mint-pulao-ni-3b5a36ee": {
+      "name": "Mint Pulao (NI)",
+      "diet": "unknown"
+    },
+    "dish-phulka-bf6b36f7": {
+      "name": "Phulka",
+      "diet": "unknown"
+    },
+    "dish-mix-veg-pickle-4a9f906c": {
+      "name": "Mix veg pickle",
+      "diet": "vegetarian"
+    },
+    "dish-buttermilk-20af00c1": {
+      "name": "Buttermilk",
+      "diet": "unknown"
+    },
+    "dish-ice-cream-55e898bd": {
+      "name": "Ice Cream",
+      "diet": "unknown"
+    },
+    "dish-murgh-rogonjosh-6ba4249c": {
+      "name": "Murgh Rogonjosh",
+      "diet": "non-vegetarian"
+    },
+    "dish-rayalseema-kodi-curry-f4e71ac8": {
+      "name": "Rayalseema Kodi Curry",
+      "diet": "non-vegetarian"
+    },
+    "dish-malabari-paratha-9a3c09cd": {
+      "name": "Malabari paratha",
+      "diet": "unknown"
+    },
+    "dish-carrot-idli-idli-fab6cd97": {
+      "name": "Carrot Idli / Idli",
+      "diet": "unknown"
+    },
+    "dish-potato-green-peas-korma-sambar-peanut-chutney-e1331679": {
+      "name": "Potato green peas korma, Sambar, Peanut Chutney",
+      "diet": "unknown"
+    },
+    "dish-cut-pappya-ca5ba3cb": {
+      "name": "Cut Pappya",
+      "diet": "unknown"
+    },
+    "dish-egg-bhurji-ni-39b79236": {
+      "name": "Egg Bhurji (NI)",
+      "diet": "egg"
+    },
+    "dish-tossed-salad-ni-693d845e": {
+      "name": "Tossed Salad (NI)",
+      "diet": "unknown"
+    },
+    "dish-chikkudukaya-vepudu-beans-fry-c49d0266": {
+      "name": "Chikkudukaya Vepudu (Beans Fry)",
+      "diet": "vegetarian"
+    },
+    "dish-mix-veg-curry-a5db363c": {
+      "name": "Mix veg curry",
+      "diet": "vegetarian"
+    },
+    "dish-toor-dal-fry-5675292b": {
+      "name": "Toor Dal Fry",
+      "diet": "unknown"
+    },
+    "dish-mint-rasam-dfcca216": {
+      "name": "Mint Rasam",
+      "diet": "unknown"
+    },
+    "dish-gulab-jamun-f195449e": {
+      "name": "Gulab Jamun",
+      "diet": "unknown"
+    },
+    "dish-tea-coffee-milk-edf73020": {
+      "name": "Tea/Coffee/ Milk",
+      "diet": "unknown"
+    },
+    "dish-punugulu-chutney-a70567f1": {
+      "name": "Punugulu & Chutney",
+      "diet": "unknown"
+    },
+    "dish-aloo-gobi-matar-22c9f562": {
+      "name": "Aloo Gobi Matar",
+      "diet": "unknown"
+    },
+    "dish-tomato-drumstick-6d24ce31": {
+      "name": "Tomato Drumstick",
+      "diet": "unknown"
+    },
+    "dish-vegetable-sambhar-24c6dca1": {
+      "name": "Vegetable Sambhar",
+      "diet": "unknown"
+    },
+    "dish-tamarind-rice-fcddfd7b": {
+      "name": "Tamarind Rice",
+      "diet": "unknown"
+    },
+    "dish-pickle-f85d4cb7": {
+      "name": "Pickle",
+      "diet": "unknown"
+    },
+    "dish-sweetlime-ab9a11ea": {
+      "name": "Sweetlime",
+      "diet": "unknown"
+    },
+    "dish-semiyan-upma-ea840f6b": {
+      "name": "Semiyan Upma",
+      "diet": "unknown"
+    },
+    "dish-chole-bhature-puri-3526182d": {
+      "name": "Chole, bhature/ Puri",
+      "diet": "unknown"
+    },
+    "dish-tomato-chutney-756b0066": {
+      "name": "Tomato Chutney",
+      "diet": "unknown"
+    },
+    "dish-water-melon-juice-edfaf6ab": {
+      "name": "Water Melon Juice",
+      "diet": "unknown"
+    },
+    "dish-boiled-egg-320d4553": {
+      "name": "Boiled Egg",
+      "diet": "egg"
+    },
+    "dish-green-salad-with-beetroot-ni-ef9d6097": {
+      "name": "Green Salad with beetroot (NI)",
+      "diet": "unknown"
+    },
+    "dish-mixed-veg-poriyal-95e5c86b": {
+      "name": "Mixed Veg Poriyal",
+      "diet": "vegetarian"
+    },
+    "dish-soya-chunk-masala-37f62383": {
+      "name": "Soya chunk Masala",
+      "diet": "unknown"
+    },
+    "dish-whole-musoor-dal-fry-d7552ad2": {
+      "name": "Whole Musoor dal Fry",
+      "diet": "unknown"
+    },
+    "dish-kasoori-methi-chapathi-chapati-5a5ce3d4": {
+      "name": "Kasoori Methi Chapathi, Chapati",
+      "diet": "unknown"
+    },
+    "dish-curd-rice-5b224159": {
+      "name": "Curd rice",
+      "diet": "unknown"
+    },
+    "dish-pumpkin-sambar-si-5cb8e00c": {
+      "name": "Pumpkin Sambar (SI)",
+      "diet": "unknown"
+    },
+    "dish-fresh-chutney-6891a1db": {
+      "name": "Fresh chutney",
+      "diet": "unknown"
+    },
+    "dish-herb-toseed-steamed-corn-05e818de": {
+      "name": "Herb Toseed Steamed Corn",
+      "diet": "unknown"
+    },
+    "dish-paneer-afgani-for-veg-8c70dea8": {
+      "name": "Paneer Afgani (for Veg)",
+      "diet": "vegetarian"
+    },
+    "dish-tomato-rasam-ff5c0d46": {
+      "name": "Tomato Rasam",
+      "diet": "unknown"
+    },
+    "dish-coriander-pulao-76f00192": {
+      "name": "Coriander Pulao",
+      "diet": "unknown"
+    },
+    "dish-mango-pickel-8ade52c0": {
+      "name": "Mango pickel",
+      "diet": "unknown"
+    },
+    "dish-chicken-korma-388fce8e": {
+      "name": "Chicken Korma",
+      "diet": "non-vegetarian"
+    },
+    "dish-guntur-chicken-curry-d69ec9ef": {
+      "name": "Guntur Chicken Curry",
+      "diet": "non-vegetarian"
+    },
+    "dish-pesarattu-7ad3c249": {
+      "name": "Pesarattu",
+      "diet": "unknown"
+    },
+    "dish-rawa-veg-upma-9a290482": {
+      "name": "Rawa Veg Upma",
+      "diet": "vegetarian"
+    },
+    "dish-sambhar-ginger-chutney-0edb66e9": {
+      "name": "Sambhar, Ginger Chutney",
+      "diet": "unknown"
+    },
+    "dish-cut-papaya-a8c3ea2e": {
+      "name": "Cut Papaya",
+      "diet": "unknown"
+    },
+    "dish-kachumber-salad-ni-7270e39a": {
+      "name": "Kachumber Salad (NI)",
+      "diet": "unknown"
+    },
+    "dish-dumpa-vepudu-3d4eab30": {
+      "name": "Dumpa Vepudu",
+      "diet": "vegetarian"
+    },
+    "dish-sprouts-masala-8ae54199": {
+      "name": "Sprouts Masala",
+      "diet": "unknown"
+    },
+    "dish-dal-makhni-3779ad8d": {
+      "name": "Dal Makhni",
+      "diet": "unknown"
+    },
+    "dish-thotakura-pappu-9555ebc0": {
+      "name": "Thotakura Pappu",
+      "diet": "unknown"
+    },
+    "dish-yellow-mysore-pak-c5971e5a": {
+      "name": "Yellow Mysore pak",
+      "diet": "unknown"
+    },
+    "dish-aloo-bonda-5f33aac9": {
+      "name": "Aloo Bonda",
+      "diet": "unknown"
+    },
+    "dish-yam-vepudu-af84d46b": {
+      "name": "Yam Vepudu",
+      "diet": "unknown"
+    },
+    "dish-bhindi-masala-a5ca961b": {
+      "name": "Bhindi Masala",
+      "diet": "unknown"
+    },
+    "dish-sambar-8d406e4d": {
+      "name": "Sambar",
+      "diet": "unknown"
+    },
+    "dish-mix-veg-pulao-a956549f": {
+      "name": "Mix Veg Pulao",
+      "diet": "vegetarian"
+    },
+    "dish-papad-341f5fd7": {
+      "name": "Papad",
+      "diet": "unknown"
+    },
+    "dish-guava-3c5cdb84": {
+      "name": "Guava",
+      "diet": "unknown"
+    },
+    "dish-veg-burger-6bd60f92": {
+      "name": "Veg Burger",
+      "diet": "vegetarian"
+    },
+    "dish-plain-idli-bd2d4cff": {
+      "name": "Plain idli",
+      "diet": "unknown"
+    },
+    "dish-coconut-chutney-tiffin-sambar-tomato-ketchup-6ad23d11": {
+      "name": "Coconut Chutney,Tiffin Sambar , Tomato Ketchup",
+      "diet": "unknown"
+    },
+    "dish-banana-f9782dd7": {
+      "name": "Banana",
+      "diet": "unknown"
+    },
+    "dish-green-salad-ni-d285ee4a": {
+      "name": "Green Salad (NI)",
+      "diet": "unknown"
+    },
+    "dish-white-pumpkin-perugu-364c20c2": {
+      "name": "White Pumpkin Perugu",
+      "diet": "vegetarian"
+    },
+    "dish-nabaratana-korma-bbad039f": {
+      "name": "Nabaratana Korma",
+      "diet": "unknown"
+    },
+    "dish-dhaba-dal-tadka-50c1ccd4": {
+      "name": "Dhaba Dal tadka",
+      "diet": "unknown"
+    },
+    "dish-masala-chapati-chapati-8a0791fc": {
+      "name": "Masala Chapati, Chapati",
+      "diet": "unknown"
+    },
+    "dish-drumstick-sambar-0db7aa44": {
+      "name": "Drumstick Sambar",
+      "diet": "unknown"
+    },
+    "dish-samosa-chocolate-swiss-roll-28b93ce7": {
+      "name": "Samosa/Chocolate Swiss roll",
+      "diet": "unknown"
+    },
+    "dish-amritsari-paneer-for-veg-c2624f80": {
+      "name": "Amritsari Paneer (for Veg)",
+      "diet": "vegetarian"
+    },
+    "dish-pepper-rasam-d307fe05": {
+      "name": "Pepper Rasam",
+      "diet": "unknown"
+    },
+    "dish-jeera-pulao-ni-b2c0d7b1": {
+      "name": "Jeera Pulao (NI)",
+      "diet": "unknown"
+    },
+    "dish-mango-gongura-pickle-6e57c4ea": {
+      "name": "Mango /Gongura pickle",
+      "diet": "unknown"
+    },
+    "dish-dhania-murgh-d37b7c19": {
+      "name": "Dhania Murgh",
+      "diet": "non-vegetarian"
+    },
+    "dish-gongura-kodi-curry-andhra-chicken-curry-si-24ae5284": {
+      "name": "Gongura kodi curry/ Andhra Chicken curry (SI)",
+      "diet": "non-vegetarian"
+    },
+    "dish-aloo-paratha-ni-b6ce9786": {
+      "name": "Aloo Paratha (NI)",
+      "diet": "unknown"
+    },
+    "dish-semiyan-kichadi-d0ede34c": {
+      "name": "Semiyan Kichadi",
+      "diet": "unknown"
+    },
+    "dish-curd-peanut-chutney-01d67f06": {
+      "name": "Curd, Peanut Chutney",
+      "diet": "unknown"
+    },
+    "dish-rajma-masala-de5672df": {
+      "name": "Rajma masala",
+      "diet": "vegetarian"
+    },
+    "dish-bendakayee-vepudu-c237cc8e": {
+      "name": "Bendakayee Vepudu",
+      "diet": "unknown"
+    },
+    "dish-mudda-pappu-ghee-3715de40": {
+      "name": "Mudda Pappu, Ghee",
+      "diet": "unknown"
+    },
+    "dish-pachi-pulusu-e84fab18": {
+      "name": "Pachi Pulusu",
+      "diet": "unknown"
+    },
+    "dish-mango-pikcle-0214436d": {
+      "name": "Mango Pikcle",
+      "diet": "unknown"
+    },
+    "dish-rawa-pineapple-kesari-with-dryfruits-nuts-ac002d21": {
+      "name": "Rawa Pineapple Kesari with dryfruits &nuts",
+      "diet": "unknown"
+    },
+    "dish-paani-puri-4b76e715": {
+      "name": "Paani Puri",
+      "diet": "unknown"
+    },
+    "dish-methi-chaman-for-veg-88c063a2": {
+      "name": "Methi Chaman (for Veg)",
+      "diet": "vegetarian"
+    },
+    "dish-egg-curry-si-c47bf571": {
+      "name": "Egg Curry (SI)",
+      "diet": "egg"
+    },
+    "dish-veg-sambhar-cad050ef": {
+      "name": "Veg Sambhar",
+      "diet": "vegetarian"
+    },
+    "dish-curry-leaf-rice-si-9e7fc7c2": {
+      "name": "Curry Leaf Rice (SI)",
+      "diet": "unknown"
+    },
+    "dish-rice-papad-ab5714c6": {
+      "name": "Rice papad",
+      "diet": "unknown"
+    },
+    "dish-onion-utthapam-04792302": {
+      "name": "Onion Utthapam",
+      "diet": "unknown"
+    },
+    "dish-mysore-bonda-ba38330c": {
+      "name": "Mysore Bonda",
+      "diet": "unknown"
+    },
+    "dish-sambar-ground-nut-chutney-3dd3bc50": {
+      "name": "Sambar, Ground nut chutney",
+      "diet": "unknown"
+    },
+    "dish-onion-lemon-salad-243c6450": {
+      "name": "Onion &Lemon Salad",
+      "diet": "unknown"
+    },
+    "dish-lemonade-fdff52c1": {
+      "name": "Lemonade",
+      "diet": "vegetarian"
+    },
+    "dish-beetroot-poriyal-dc372dba": {
+      "name": "Beetroot Poriyal",
+      "diet": "unknown"
+    },
+    "dish-mix-dal-fry-si-ef63b5e6": {
+      "name": "Mix Dal Fry (SI)",
+      "diet": "unknown"
+    },
+    "dish-veg-paneer-biryani-ae057130": {
+      "name": "Veg. Paneer Biryani",
+      "diet": "vegetarian"
+    },
+    "dish-hyderabadi-murgh-dum-biryani-5d0fdee9": {
+      "name": "Hyderabadi Murgh dum Biryani",
+      "diet": "non-vegetarian"
+    },
+    "dish-mirchi-ka-salan-5440b912": {
+      "name": "Mirchi Ka Salan",
+      "diet": "unknown"
+    },
+    "dish-veg-raitha-pickle-d6953345": {
+      "name": "Veg Raitha + Pickle",
+      "diet": "vegetarian"
+    },
+    "dish-muffin-eggless-715a845f": {
+      "name": "Muffin(Eggless)",
+      "diet": "vegetarian"
+    },
+    "dish-gobi-matar-5a2c4048": {
+      "name": "Gobi Matar",
+      "diet": "unknown"
+    },
+    "dish-potato-65-cdf5bc9a": {
+      "name": "Potato 65",
+      "diet": "unknown"
+    },
+    "dish-yellow-dal-66af6c6f": {
+      "name": "Yellow dal",
+      "diet": "unknown"
+    },
+    "dish-bisibelabath-si-d36315a6": {
+      "name": "Bisibelabath (SI)",
+      "diet": "unknown"
+    },
+    "dish-appalam-8f683e6b": {
+      "name": "Appalam",
+      "diet": "unknown"
+    }
+  },
+  "week": {
+    "mon": {
+      "breakfast": [
+        {
+          "dishId": "dish-pongal-5ec548c4",
+          "category": "Hot Breakfast -1",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-medu-wada-73380352",
+          "category": "Hot Breakfast -2",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-coconut-chutney-si-sambar-ea6eba2c",
+          "category": "Accompaniment",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-whole-wheat-bread-d64611e7",
+          "category": "Breads",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-butter-jam-fe953c6f",
+          "category": "Accompaniment",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-cut-watermelon-cc7fd53c",
+          "category": "Fruits/Juice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-masala-omlette-7b5f2db1",
+          "category": "Egg Preparation",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-tea-coffee-milk-db28fcd4",
+          "category": "Beverage",
+          "highlighted": false
+        }
+      ],
+      "lunch": [
+        {
+          "dishId": "dish-garden-green-salad-857265b7",
+          "category": "Salad",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-dondakaya-peanut-fry-55b26a6f",
+          "category": "Dry - veg",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-lauki-chanadal-ki-subzi-0acdd582",
+          "category": "Main",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-dal-tadka-5c53019e",
+          "category": "Dal",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-steam-rice-4c24b511",
+          "category": "Steam Rice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-rosted-jeera-chapathi-chapati-dd806618",
+          "category": "Chapati Preparation",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-curd-ff55ed21",
+          "category": "Curd",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-palak-kura-pappu-c6e492ba",
+          "category": "Rasam / Samabr",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-fresh-chutney-d946bd60",
+          "category": "Pickle",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-fryums-7c9a0c06",
+          "category": "Dessert",
+          "highlighted": false
+        }
+      ],
+      "snack": [
+        {
+          "dishId": "dish-tea-cooffee-milk-63105241",
+          "category": "Beverage",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-bhel-puri-5f59101c",
+          "category": "Snack",
+          "highlighted": false
+        }
+      ],
+      "dinner": [
+        {
+          "dishId": "dish-kadhai-paneer-for-veg-45847f61",
+          "category": "Main 1",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-ginger-rasam-4643cd71",
+          "category": "Sambhar",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-steam-rice-4c24b511",
+          "category": "Rice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-mint-pulao-ni-3b5a36ee",
+          "category": "Flavoured rice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-phulka-bf6b36f7",
+          "category": "Chapati Preparation",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-curd-ff55ed21",
+          "category": "Accompanities",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-mix-veg-pickle-4a9f906c",
+          "category": "Pickle",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-buttermilk-20af00c1",
+          "category": "Buttermilk",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-ice-cream-55e898bd",
+          "category": "Desert/ Fruit",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-murgh-rogonjosh-6ba4249c",
+          "category": "(Non veg) North",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-rayalseema-kodi-curry-f4e71ac8",
+          "category": "(Non veg) south",
+          "highlighted": true
+        }
+      ]
+    },
+    "tue": {
+      "breakfast": [
+        {
+          "dishId": "dish-malabari-paratha-9a3c09cd",
+          "category": "Hot Breakfast -1",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-carrot-idli-idli-fab6cd97",
+          "category": "Hot Breakfast -2",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-potato-green-peas-korma-sambar-peanut-chutney-e1331679",
+          "category": "Accompaniment",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-whole-wheat-bread-d64611e7",
+          "category": "Breads",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-butter-jam-fe953c6f",
+          "category": "Accompaniment",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-cut-pappya-ca5ba3cb",
+          "category": "Fruits/Juice",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-egg-bhurji-ni-39b79236",
+          "category": "Egg Preparation",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-tea-coffee-milk-db28fcd4",
+          "category": "Beverage",
+          "highlighted": false
+        }
+      ],
+      "lunch": [
+        {
+          "dishId": "dish-tossed-salad-ni-693d845e",
+          "category": "Salad",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-chikkudukaya-vepudu-beans-fry-c49d0266",
+          "category": "Dry - veg",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-mix-veg-curry-a5db363c",
+          "category": "Main",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-toor-dal-fry-5675292b",
+          "category": "Dal",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-steam-rice-4c24b511",
+          "category": "Steam Rice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-phulka-bf6b36f7",
+          "category": "Chapati Preparation",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-curd-ff55ed21",
+          "category": "Curd",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-mint-rasam-dfcca216",
+          "category": "Rasam / Samabr",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-fresh-chutney-d946bd60",
+          "category": "Pickle",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-gulab-jamun-f195449e",
+          "category": "Dessert",
+          "highlighted": true
+        }
+      ],
+      "snack": [
+        {
+          "dishId": "dish-tea-coffee-milk-edf73020",
+          "category": "Beverage",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-punugulu-chutney-a70567f1",
+          "category": "Snack",
+          "highlighted": true
+        }
+      ],
+      "dinner": [
+        {
+          "dishId": "dish-aloo-gobi-matar-22c9f562",
+          "category": "Main 1",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-tomato-drumstick-6d24ce31",
+          "category": "Main 2",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-vegetable-sambhar-24c6dca1",
+          "category": "Sambhar",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-steam-rice-4c24b511",
+          "category": "Rice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-tamarind-rice-fcddfd7b",
+          "category": "Flavoured rice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-phulka-bf6b36f7",
+          "category": "Chapati Preparation",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-curd-ff55ed21",
+          "category": "Accompanities",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-fryums-7c9a0c06",
+          "category": "Accompaniment / Crisp",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-pickle-f85d4cb7",
+          "category": "Pickle",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-buttermilk-20af00c1",
+          "category": "Buttermilk",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-sweetlime-ab9a11ea",
+          "category": "Desert/ Fruit",
+          "highlighted": true
+        }
+      ]
+    },
+    "wed": {
+      "breakfast": [
+        {
+          "dishId": "dish-semiyan-upma-ea840f6b",
+          "category": "Hot Breakfast -1",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-chole-bhature-puri-3526182d",
+          "category": "Hot Breakfast -2",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-tomato-chutney-756b0066",
+          "category": "Accompaniment",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-whole-wheat-bread-d64611e7",
+          "category": "Breads",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-butter-jam-fe953c6f",
+          "category": "Accompaniment",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-water-melon-juice-edfaf6ab",
+          "category": "Fruits/Juice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-boiled-egg-320d4553",
+          "category": "Egg Preparation",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-tea-coffee-milk-db28fcd4",
+          "category": "Beverage",
+          "highlighted": false
+        }
+      ],
+      "lunch": [
+        {
+          "dishId": "dish-green-salad-with-beetroot-ni-ef9d6097",
+          "category": "Salad",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-mixed-veg-poriyal-95e5c86b",
+          "category": "Dry - veg",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-soya-chunk-masala-37f62383",
+          "category": "Main",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-whole-musoor-dal-fry-d7552ad2",
+          "category": "Dal",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-steam-rice-4c24b511",
+          "category": "Steam Rice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-kasoori-methi-chapathi-chapati-5a5ce3d4",
+          "category": "Chapati Preparation",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-curd-rice-5b224159",
+          "category": "Curd",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-pumpkin-sambar-si-5cb8e00c",
+          "category": "Rasam / Samabr",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-fresh-chutney-6891a1db",
+          "category": "Pickle",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-fryums-7c9a0c06",
+          "category": "Dessert",
+          "highlighted": false
+        }
+      ],
+      "snack": [
+        {
+          "dishId": "dish-tea-coffee-milk-edf73020",
+          "category": "Beverage",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-herb-toseed-steamed-corn-05e818de",
+          "category": "Snack",
+          "highlighted": false
+        }
+      ],
+      "dinner": [
+        {
+          "dishId": "dish-paneer-afgani-for-veg-8c70dea8",
+          "category": "Main 1",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-tomato-rasam-ff5c0d46",
+          "category": "Sambhar",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-steam-rice-4c24b511",
+          "category": "Rice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-coriander-pulao-76f00192",
+          "category": "Flavoured rice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-phulka-bf6b36f7",
+          "category": "Chapati Preparation",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-curd-ff55ed21",
+          "category": "Accompanities",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-mango-pickel-8ade52c0",
+          "category": "Pickle",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-buttermilk-20af00c1",
+          "category": "Buttermilk",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-ice-cream-55e898bd",
+          "category": "Desert/ Fruit",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-chicken-korma-388fce8e",
+          "category": "(Non veg) North",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-guntur-chicken-curry-d69ec9ef",
+          "category": "(Non veg) south",
+          "highlighted": false
+        }
+      ]
+    },
+    "thu": {
+      "breakfast": [
+        {
+          "dishId": "dish-pesarattu-7ad3c249",
+          "category": "Hot Breakfast -1",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-rawa-veg-upma-9a290482",
+          "category": "Hot Breakfast -2",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-sambhar-ginger-chutney-0edb66e9",
+          "category": "Accompaniment",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-whole-wheat-bread-d64611e7",
+          "category": "Breads",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-butter-jam-fe953c6f",
+          "category": "Accompaniment",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-cut-papaya-a8c3ea2e",
+          "category": "Fruits/Juice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-egg-bhurji-ni-39b79236",
+          "category": "Egg Preparation",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-tea-coffee-milk-db28fcd4",
+          "category": "Beverage",
+          "highlighted": false
+        }
+      ],
+      "lunch": [
+        {
+          "dishId": "dish-kachumber-salad-ni-7270e39a",
+          "category": "Salad",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-dumpa-vepudu-3d4eab30",
+          "category": "Dry - veg",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-sprouts-masala-8ae54199",
+          "category": "Main",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-dal-makhni-3779ad8d",
+          "category": "Dal",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-steam-rice-4c24b511",
+          "category": "Steam Rice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-phulka-bf6b36f7",
+          "category": "Chapati Preparation",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-curd-ff55ed21",
+          "category": "Curd",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-thotakura-pappu-9555ebc0",
+          "category": "Rasam / Samabr",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-fresh-chutney-6891a1db",
+          "category": "Pickle",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-yellow-mysore-pak-c5971e5a",
+          "category": "Dessert",
+          "highlighted": true
+        }
+      ],
+      "snack": [
+        {
+          "dishId": "dish-tea-coffee-milk-edf73020",
+          "category": "Beverage",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-aloo-bonda-5f33aac9",
+          "category": "Snack",
+          "highlighted": false
+        }
+      ],
+      "dinner": [
+        {
+          "dishId": "dish-yam-vepudu-af84d46b",
+          "category": "Main 1",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-bhindi-masala-a5ca961b",
+          "category": "Main 2",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-sambar-8d406e4d",
+          "category": "Sambhar",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-steam-rice-4c24b511",
+          "category": "Rice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-mix-veg-pulao-a956549f",
+          "category": "Flavoured rice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-phulka-bf6b36f7",
+          "category": "Chapati Preparation",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-curd-ff55ed21",
+          "category": "Accompanities",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-papad-341f5fd7",
+          "category": "Accompaniment / Crisp",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-fresh-chutney-6891a1db",
+          "category": "Pickle",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-buttermilk-20af00c1",
+          "category": "Buttermilk",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-guava-3c5cdb84",
+          "category": "Desert/ Fruit",
+          "highlighted": false
+        }
+      ]
+    },
+    "fri": {
+      "breakfast": [
+        {
+          "dishId": "dish-veg-burger-6bd60f92",
+          "category": "Hot Breakfast -1",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-plain-idli-bd2d4cff",
+          "category": "Hot Breakfast -2",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-coconut-chutney-tiffin-sambar-tomato-ketchup-6ad23d11",
+          "category": "Accompaniment",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-whole-wheat-bread-d64611e7",
+          "category": "Breads",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-butter-jam-fe953c6f",
+          "category": "Accompaniment",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-banana-f9782dd7",
+          "category": "Fruits/Juice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-boiled-egg-320d4553",
+          "category": "Egg Preparation",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-tea-coffee-milk-db28fcd4",
+          "category": "Beverage",
+          "highlighted": false
+        }
+      ],
+      "lunch": [
+        {
+          "dishId": "dish-green-salad-ni-d285ee4a",
+          "category": "Salad",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-white-pumpkin-perugu-364c20c2",
+          "category": "Dry - veg",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-nabaratana-korma-bbad039f",
+          "category": "Main",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-dhaba-dal-tadka-50c1ccd4",
+          "category": "Dal",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-steam-rice-4c24b511",
+          "category": "Steam Rice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-masala-chapati-chapati-8a0791fc",
+          "category": "Chapati Preparation",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-curd-ff55ed21",
+          "category": "Curd",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-drumstick-sambar-0db7aa44",
+          "category": "Rasam / Samabr",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-fresh-chutney-6891a1db",
+          "category": "Pickle",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-fryums-7c9a0c06",
+          "category": "Dessert",
+          "highlighted": false
+        }
+      ],
+      "snack": [
+        {
+          "dishId": "dish-tea-coffee-milk-edf73020",
+          "category": "Beverage",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-samosa-chocolate-swiss-roll-28b93ce7",
+          "category": "Snack",
+          "highlighted": true
+        }
+      ],
+      "dinner": [
+        {
+          "dishId": "dish-amritsari-paneer-for-veg-c2624f80",
+          "category": "Main 1",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-pepper-rasam-d307fe05",
+          "category": "Sambhar",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-steam-rice-4c24b511",
+          "category": "Rice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-jeera-pulao-ni-b2c0d7b1",
+          "category": "Flavoured rice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-phulka-bf6b36f7",
+          "category": "Chapati Preparation",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-curd-ff55ed21",
+          "category": "Accompanities",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-mango-gongura-pickle-6e57c4ea",
+          "category": "Pickle",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-buttermilk-20af00c1",
+          "category": "Buttermilk",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-ice-cream-55e898bd",
+          "category": "Desert/ Fruit",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-dhania-murgh-d37b7c19",
+          "category": "(Non veg) North",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-gongura-kodi-curry-andhra-chicken-curry-si-24ae5284",
+          "category": "(Non veg) south",
+          "highlighted": false
+        }
+      ]
+    },
+    "sat": {
+      "breakfast": [
+        {
+          "dishId": "dish-aloo-paratha-ni-b6ce9786",
+          "category": "Hot Breakfast -1",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-semiyan-kichadi-d0ede34c",
+          "category": "Hot Breakfast -2",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-curd-peanut-chutney-01d67f06",
+          "category": "Accompaniment",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-whole-wheat-bread-d64611e7",
+          "category": "Breads",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-butter-jam-fe953c6f",
+          "category": "Accompaniment",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-cut-watermelon-cc7fd53c",
+          "category": "Fruits/Juice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-boiled-egg-320d4553",
+          "category": "Egg Preparation",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-tea-coffee-milk-db28fcd4",
+          "category": "Beverage",
+          "highlighted": false
+        }
+      ],
+      "lunch": [
+        {
+          "dishId": "dish-green-salad-ni-d285ee4a",
+          "category": "Salad",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-rajma-masala-de5672df",
+          "category": "Dry - veg",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-bendakayee-vepudu-c237cc8e",
+          "category": "Main",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-mudda-pappu-ghee-3715de40",
+          "category": "Dal",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-steam-rice-4c24b511",
+          "category": "Steam Rice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-phulka-bf6b36f7",
+          "category": "Chapati Preparation",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-curd-ff55ed21",
+          "category": "Curd",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-pachi-pulusu-e84fab18",
+          "category": "Rasam / Samabr",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-mango-pikcle-0214436d",
+          "category": "Pickle",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-rawa-pineapple-kesari-with-dryfruits-nuts-ac002d21",
+          "category": "Dessert",
+          "highlighted": true
+        }
+      ],
+      "snack": [
+        {
+          "dishId": "dish-tea-coffee-milk-edf73020",
+          "category": "Beverage",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-paani-puri-4b76e715",
+          "category": "Snack",
+          "highlighted": false
+        }
+      ],
+      "dinner": [
+        {
+          "dishId": "dish-methi-chaman-for-veg-88c063a2",
+          "category": "Main 1",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-egg-curry-si-c47bf571",
+          "category": "Main 2",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-veg-sambhar-cad050ef",
+          "category": "Sambhar",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-steam-rice-4c24b511",
+          "category": "Rice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-curry-leaf-rice-si-9e7fc7c2",
+          "category": "Flavoured rice",
+          "highlighted": true
+        },
+        {
+          "dishId": "dish-phulka-bf6b36f7",
+          "category": "Chapati Preparation",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-curd-ff55ed21",
+          "category": "Accompanities",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-rice-papad-ab5714c6",
+          "category": "Accompaniment / Crisp",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-fresh-chutney-6891a1db",
+          "category": "Pickle",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-buttermilk-20af00c1",
+          "category": "Buttermilk",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-banana-f9782dd7",
+          "category": "Desert/ Fruit",
+          "highlighted": false
+        }
+      ]
+    },
+    "sun": {
+      "breakfast": [
+        {
+          "dishId": "dish-onion-utthapam-04792302",
+          "category": "Hot Breakfast -1",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-mysore-bonda-ba38330c",
+          "category": "Hot Breakfast -2",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-sambar-ground-nut-chutney-3dd3bc50",
+          "category": "Accompaniment",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-whole-wheat-bread-d64611e7",
+          "category": "Breads",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-butter-jam-fe953c6f",
+          "category": "Accompaniment",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-banana-f9782dd7",
+          "category": "Fruits/Juice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-boiled-egg-320d4553",
+          "category": "Egg Preparation",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-tea-coffee-milk-db28fcd4",
+          "category": "Beverage",
+          "highlighted": false
+        }
+      ],
+      "lunch": [
+        {
+          "dishId": "dish-onion-lemon-salad-243c6450",
+          "category": "Salad",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-lemonade-fdff52c1",
+          "category": "Dry - veg",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-beetroot-poriyal-dc372dba",
+          "category": "Main",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-mix-dal-fry-si-ef63b5e6",
+          "category": "Dal",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-steam-rice-4c24b511",
+          "category": "Steam Rice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-veg-paneer-biryani-ae057130",
+          "category": "Chapati Preparation",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-hyderabadi-murgh-dum-biryani-5d0fdee9",
+          "category": "Curd",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-mirchi-ka-salan-5440b912",
+          "category": "Rasam / Samabr",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-veg-raitha-pickle-d6953345",
+          "category": "Pickle",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-ice-cream-55e898bd",
+          "category": "Dessert",
+          "highlighted": false
+        }
+      ],
+      "snack": [
+        {
+          "dishId": "dish-tea-coffee-milk-edf73020",
+          "category": "Beverage",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-muffin-eggless-715a845f",
+          "category": "Snack",
+          "highlighted": false
+        }
+      ],
+      "dinner": [
+        {
+          "dishId": "dish-gobi-matar-5a2c4048",
+          "category": "Main 1",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-potato-65-cdf5bc9a",
+          "category": "Main 2",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-yellow-dal-66af6c6f",
+          "category": "Sambhar",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-steam-rice-4c24b511",
+          "category": "Rice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-bisibelabath-si-d36315a6",
+          "category": "Flavoured rice",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-phulka-bf6b36f7",
+          "category": "Chapati Preparation",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-curd-ff55ed21",
+          "category": "Accompanities",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-appalam-8f683e6b",
+          "category": "Accompaniment / Crisp",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-mix-veg-pickle-4a9f906c",
+          "category": "Pickle",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-buttermilk-20af00c1",
+          "category": "Buttermilk",
+          "highlighted": false
+        },
+        {
+          "dishId": "dish-sweetlime-ab9a11ea",
+          "category": "Desert/ Fruit",
+          "highlighted": false
+        }
+      ]
+    }
+  }
+}
