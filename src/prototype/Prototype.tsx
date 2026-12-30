@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Menu } from '../domain/menu.ts';
 import { mealsOnDate, campusDate } from '../domain/schedule.ts';
-import { studentService } from '../domain/student-service.ts';
+import { archiveService, studentService } from '../domain/student-service.ts';
 import { useCampusClock } from '../ui/useCampusClock.ts';
 import { mergePersonalBackup, savePersonalBackup } from '../storage/backup.ts';
 import { PersonalData } from './PersonalData.tsx';
@@ -25,6 +25,7 @@ import { Profile } from './Profile.tsx';
 import { Today } from './Today.tsx';
 import './prototype.css';
 import './personal.css';
+import '../ui/living.css';
 
 const tabs = ['today', 'menu', 'planner', 'saved'] as const;
 type Tab = (typeof tabs)[number];
@@ -66,7 +67,16 @@ export function Prototype({
   const today = campusDate(now);
   const menu = currentMenu?.(today) ?? initialMenu;
   const savedMenu = { ...menu, dishes: allDishes };
-  const service = studentService(menu, versions, now);
+  const rehearsal =
+    import.meta.env.VITE_ARCHIVE_PREVIEW === '1' &&
+    import.meta.env.VITE_PUBLIC_RELEASE !== '1' &&
+    menu.status === 'historical-sample'
+      ? archiveService(menu, now)
+      : undefined;
+  const service = rehearsal ?? studentService(menu, versions, now);
+  const positions = useRef<Partial<Record<Screen, number>>>({});
+  const [targetMenu, setTargetMenu] = useState<Menu>();
+  const browsing = targetMenu ?? menu;
   const [screen, setScreen] = useState<Screen>(showMenuInitially ? 'menu' : 'today');
   const [returnScreen, setReturnScreen] = useState<Tab>('today');
   const [dish, setDish] = useState<Dish>();
@@ -82,22 +92,21 @@ export function Prototype({
   const [initialMeal, setInitialMeal] = useState<string>();
   const day = diningDay(menu, now);
   const date =
-    selectedDate && selectedDate >= menu.validFrom && selectedDate <= menu.validThrough
+    selectedDate && selectedDate >= browsing.validFrom && selectedDate <= browsing.validThrough
       ? selectedDate
       : day.date;
   const clock = campusTime.format(now);
   const focus =
-    day.live ??
-    day.next ??
-    (day.archive
-      ? (day.slots.find(({ meal }) => meal.startsAt <= clock && clock < meal.endsAt) ??
-        day.slots.find(({ meal }) => meal.startsAt > clock) ??
-        day.slots[0])
-      : undefined);
+    service.current ??
+    service.next?.slot ??
+    (day.archive ? (day.slots.find((slot) => slot.meal.endsAt > clock) ?? day.slots[0]) : undefined);
+  const focusMenu = focus === service.next?.slot ? (service.next?.menu ?? menu) : menu;
   const preferred = (slot: typeof focus) =>
     suggestions(
       slot
-        ? [...new Set(slot.entries.map((entry) => entry.dishId))].map((id) => dishFor(menu, id, slot.meal.id))
+        ? [...new Set(slot.entries.map((entry) => entry.dishId))].map((id) =>
+            dishFor(slot === focus ? focusMenu : menu, id, slot.meal.id),
+          )
         : [],
       data.profile,
       preferences.favoriteIds,
@@ -153,7 +162,34 @@ export function Prototype({
     return () => window.removeEventListener('storage', watchMenu);
   }, []);
 
-  function navigate(next: Screen, meal?: string) {
+  useEffect(() => {
+    function restore(event: PopStateEvent) {
+      const next = event.state?.messyTab ?? 'today';
+      if (![...tabs, 'profile', 'plate'].includes(next)) return;
+      setDish(undefined);
+      navigate(next, undefined, true);
+    }
+    window.addEventListener('popstate', restore);
+    return () => window.removeEventListener('popstate', restore);
+  }, [screen]);
+  function navigate(next: Screen, meal?: string, restoring = false) {
+    if (!restoring && next !== screen && screen !== 'profile' && screen !== 'plate') {
+      history.replaceState({ messyTab: screen }, '');
+      history.pushState({ messyTab: next }, '');
+    }
+    if (
+      !restoring &&
+      (screen === 'profile' || screen === 'plate') &&
+      next === returnScreen &&
+      history.state?.messyTab === screen
+    ) {
+      history.back();
+      return;
+    }
+    if (!restoring && (screen === 'profile' || screen === 'plate'))
+      history.replaceState({ messyTab: next }, '');
+    positions.current[screen] = window.scrollY;
+    if (next !== 'plate' && next !== 'menu' && next !== 'profile') setTargetMenu(undefined);
     setScreen(next);
     setInitialMeal(meal);
     requestAnimationFrame(() => {
@@ -163,7 +199,7 @@ export function Prototype({
         target.focus({ preventScroll: true });
       }
       if (next === 'menu' && meal) target?.scrollIntoView({ block: 'start' });
-      else window.scrollTo(0, 0);
+      else window.scrollTo(0, next === screen ? 0 : (positions.current[next] ?? 0));
     });
   }
   function save(next: Preferences) {
@@ -204,6 +240,14 @@ export function Prototype({
       navigate('planner');
     }
   }
+  useEffect(() => {
+    function back(event: KeyboardEvent) {
+      if (event.key === 'Escape' && !dish && (screen === 'profile' || screen === 'plate'))
+        navigate(returnScreen);
+    }
+    window.addEventListener('keydown', back);
+    return () => window.removeEventListener('keydown', back);
+  }, [screen, dish, returnScreen]);
   function openProfile() {
     setReturnScreen(activeTab);
     navigate('profile');
@@ -285,6 +329,18 @@ export function Prototype({
           day={day}
           menu={menu}
           service={service}
+          simulation={!!rehearsal}
+          recent={data.entries
+            .filter((entry) => entry.date === day.today)
+            .slice(-3)
+            .reverse()
+            .map((entry) => entry.name)}
+          openNext={() => {
+            if (!service.next) return;
+            setTargetMenu(service.next.menu);
+            setDate(service.next.slot.date);
+            navigate('menu', service.next.slot.meal.id);
+          }}
           releasedAt={releasedAt}
           ratings={ratings}
           upcomingFavorites={upcomingFavorites}
@@ -303,10 +359,14 @@ export function Prototype({
             navigate('planner');
           }}
           showMenu={(meal, target) => {
+            setTargetMenu(undefined);
             setDate(target ?? day.date);
             navigate('menu', meal);
           }}
-          buildPlate={() => openPlate(focus?.date ?? day.date, focus?.meal.id)}
+          buildPlate={() => {
+            setTargetMenu(focusMenu);
+            openPlate(focus?.date ?? day.date, focus?.meal.id);
+          }}
         />
       )}
       {screen === 'menu' && (
@@ -315,7 +375,7 @@ export function Prototype({
             <label className="phase4 calendar-picker">
               Menu version
               <select
-                value={menu.id + '/' + menu.version}
+                value={browsing.id + '/' + browsing.version}
                 onChange={(event) => choices.select(event.target.value)}
               >
                 {choices.options.map((option) => (
@@ -327,7 +387,7 @@ export function Prototype({
             </label>
           )}
           <App
-            menu={menu}
+            menu={browsing}
             date={date}
             today={day.today}
             activeMeal={day.live?.meal.id}
@@ -360,7 +420,7 @@ export function Prototype({
       )}
       {screen === 'plate' && (
         <PlateBuilder
-          menu={menu}
+          menu={browsing}
           date={date}
           today={day.today}
           initialMeal={initialMeal}

@@ -10,9 +10,10 @@ import { isEffective } from './domain/student-service.ts';
 
 const publicSite = import.meta.env.VITE_PUBLIC_RELEASE === '1';
 const rehearsal = !publicSite && import.meta.env.VITE_ARCHIVE_PREVIEW === '1';
-const Admin = publicSite
-  ? null
-  : lazy(() => import('./admin/Admin.tsx').then((module) => ({ default: module.Admin })));
+const Admin =
+  publicSite || rehearsal
+    ? null
+    : lazy(() => import('./admin/Admin.tsx').then((module) => ({ default: module.Admin })));
 const root = createRoot(document.getElementById('root')!);
 const query = new URLSearchParams(location.search);
 
@@ -63,7 +64,11 @@ async function bootstrap() {
       }
       root.render(
         <StrictMode>
-          {rehearsal && <aside className="archive-rehearsal">iPhone test preview · October 2026 archive · Historical menu</aside>}
+          {rehearsal && (
+            <aside className="archive-rehearsal">
+              iPhone test preview · October 2026 archive · Historical menu
+            </aside>
+          )}
           <Prototype
             menu={menu}
             releasedAt={releasedAt}

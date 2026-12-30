@@ -58,14 +58,14 @@
 }
 .admin .admin-error,
 .admin-error {
-  color: #7b273b;
+  color: var(--danger, #7b273b);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 .admin-notice {
   padding: 10px 14px;
   border-radius: 14px;
-  background: #e2edc7;
+  background: var(--positive, #e2edc7);
 }
 .assignment {
   margin: 8px 0;
@@ -150,8 +150,8 @@
 
 .admin input[type='file']::file-selector-button {
   border: 0;
-  background: #e9dff6;
-  color: #37284c;
+  background: var(--soft, #e9dff6);
+  color: var(--secondary, #37284c);
   font: inherit;
   padding: 4px 10px;
   border-radius: 8px;

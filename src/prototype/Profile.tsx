@@ -15,6 +15,7 @@ export function Profile({
   leave: () => void;
 }) {
   const [profile, setProfile] = useState(initial ?? emptyProfile);
+  const [appearance, setAppearance] = useState(document.documentElement.dataset.appearance);
   return (
     <main id="content" tabIndex={-1} className="phase4 profile-page">
       <header className="phase-heading">
@@ -32,9 +33,47 @@ export function Profile({
           save(profile);
         }}
       >
-        <section className="phase-card profile-intro">
-          <h2>Your taste, your pace.</h2>
-          <p>Choose what matters to you. Changes stay on this device.</p>
+        <section className="phase-card settings">
+          <h2>Appearance</h2>
+          <div className="appearance" role="group" aria-label="Appearance">
+            {['system', 'light', 'dark'].map((mode) => (
+              <button
+                type="button"
+                key={mode}
+                aria-pressed={mode === appearance}
+                onClick={() => {
+                  setAppearance(mode);
+                  window.dispatchEvent(new CustomEvent('messy-theme', { detail: mode }));
+                }}
+              >
+                {mode === 'system' ? 'Follow system' : mode === 'dark' ? 'Dark' : 'Light'}
+              </button>
+            ))}
+          </div>
+        </section>
+        <section className="phase-card settings">
+          <h2>Walk to mess</h2>
+          <p>Optional estimates in minutes. Leave walking time blank to turn off.</p>
+          <div className="walking">
+            {(['walk', 'buffer'] as const).map((key) => (
+              <label key={key}>
+                {key === 'walk' ? 'Walking time' : 'Arrival buffer'}
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  min="0"
+                  max={key === 'walk' ? 120 : 60}
+                  value={profile[key] ?? ''}
+                  onChange={(event) =>
+                    setProfile({
+                      ...profile,
+                      [key]: event.target.value === '' ? undefined : event.target.valueAsNumber,
+                    })
+                  }
+                />
+              </label>
+            ))}
+          </div>
         </section>
         <section className="phase-card profile-fields">
           <label>

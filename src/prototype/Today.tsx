@@ -1,10 +1,10 @@
 import { resolveFoodImage } from './food-catalog.ts';
 import { MenuNotice } from '../ui/MenuNotice.tsx';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Menu } from '../domain/menu.ts';
 import type { studentService } from '../domain/student-service.ts';
 import { MealService, ShareMenu } from './MealService.tsx';
-import { campusDate, getMealStatus, type ScheduledMeal } from '../domain/schedule.ts';
+import { campusDate, type ScheduledMeal } from '../domain/schedule.ts';
 import type { Profile } from '../storage/dining.ts';
 import { Flourish, Food, Icon } from './Art.tsx';
 import { dateLabel, mealName, timeLabel } from './sample.ts';
@@ -12,35 +12,13 @@ import type { Dish, diningDay, suggestions } from './sample.ts';
 import { Progress } from './Progress.tsx';
 import type { nutritionTotals } from '../domain/nutrition.ts';
 
-import { useCampusClock } from '../ui/useCampusClock.ts';
-import { countdownLabel } from '../domain/student-service.ts';
-
-function ArchiveCountdown({ menu }: { menu: Menu }) {
-  const now = useCampusClock('minute');
-  const today = campusDate(new Date(now));
-  const dayOffset = new Date(today).getUTCDay();
-  const simulated = new Date(
-    Date.parse('2026-10-04T00:00:00+05:30') +
-      dayOffset * 86400000 +
-      now -
-      Date.parse(today + 'T00:00:00+05:30'),
-  );
-  const status = getMealStatus(menu, simulated);
-  const slot = status.live[0] ?? status.upcoming;
-  if (!slot) return null;
-  const target = status.live.length ? slot.endsAt : slot.startsAt;
-  return (
-    <p className="menu-notice">
-      Simulated October schedule · {slot.meal.label} {status.live.length ? 'ends' : 'starts'} in{' '}
-      {countdownLabel(target.getTime() - simulated.getTime())}
-    </p>
-  );
-}
-
 interface Props {
   day: ReturnType<typeof diningDay>;
   menu: Menu;
   releasedAt?: string;
+  simulation: boolean;
+  recent: string[];
+  openNext: () => void;
   service: ReturnType<typeof studentService>;
   ratings: Record<string, number>;
   upcomingFavorites: Dish[];
@@ -63,6 +41,9 @@ export function Today({
   day,
   menu,
   releasedAt,
+  simulation,
+  recent,
+  openNext,
   service,
   ratings,
   upcomingFavorites,
@@ -80,6 +61,22 @@ export function Today({
   showDiary,
   buildPlate,
 }: Props) {
+  const hour = Number(
+    new Intl.DateTimeFormat('en-GB', { hour: '2-digit', timeZone: 'Asia/Kolkata', hourCycle: 'h23' }).format(
+      new Date(),
+    ),
+  );
+  const [offlineReady, setOfflineReady] = useState(false);
+  useEffect(() => {
+    if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
+    let mounted = true;
+    void navigator.serviceWorker.ready.then(() => {
+      if (mounted) setOfflineReady(true);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
   const [slide, setSlide] = useState(0);
   const touch = useRef({ x: 0, y: 0 });
   const position = slide % Math.max(1, featured.length);
@@ -91,10 +88,20 @@ export function Today({
   }
   return (
     <main className="today-screen phase4" id="content" tabIndex={-1}>
+      <div className="welcome">
+        Good {hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening'}
+        <span>.</span>
+      </div>
       <div className="today-meta">
         <span>{day.archive ? 'Archive · ' + dateLabel(day.date, true) : dateLabel(day.today, true)}</span>
         {day.archive || !service.active ? (
-          <span>No live service for this menu</span>
+          <span>
+            {simulation
+              ? offlineReady
+                ? 'Available offline'
+                : 'Preparing offline menu…'
+              : 'No live service for this menu'}
+          </span>
         ) : (
           <span title={menu.validFrom + ' to ' + menu.validThrough}>
             {releasedAt ? 'Approved menu' : 'Local menu'} v{menu.version} · Through{' '}
@@ -107,10 +114,16 @@ export function Today({
       {releasedAt && !day.archive && (
         <p className="menu-freshness">Published {dateLabel(campusDate(new Date(releasedAt)), true)}</p>
       )}
-      {day.archive &&
-        import.meta.env.VITE_ARCHIVE_PREVIEW === '1' &&
-        import.meta.env.VITE_PUBLIC_RELEASE !== '1' && <ArchiveCountdown menu={menu} />}
       <MenuNotice menu={menu} date={day.today} />
+      {service.active && (
+        <MealService
+          {...service}
+          today={simulation && 'sample' in service ? String(service.sample) : day.today}
+          simulation={simulation}
+          profile={profile}
+          open={openNext}
+        />
+      )}
       {current && focus ? (
         <section
           className={'hero personal-hero ' + current.dish.color}
@@ -128,11 +141,13 @@ export function Today({
           }}
         >
           <div className="service">
-            <span>{day.archive ? 'Sample menu' : day.live ? 'On the menu' : 'Coming up'}</span>
+            <span>{day.archive ? 'Sample menu' : service.current ? 'On the menu' : 'Coming up'}</span>
             {focus.meal.label} · {timeLabel(focus.meal.startsAt)}
           </div>
           <div className="hero-title" aria-live="polite">
-            <h1 key={current.dish.id}>{current.dish.name}</h1>
+            <h1 className={current.dish.name.length > 23 ? 'long-title' : undefined} key={current.dish.id}>
+              {current.dish.name}
+            </h1>
           </div>
           <p className="dish-reason">
             {category && current.reason === 'On this menu.' ? category + ' category photo' : current.reason}
@@ -185,7 +200,7 @@ export function Today({
           </button>
         </section>
       )}
-      {service.active && <MealService {...service} today={day.today} />}
+
       {upcomingFavorites.length > 0 && (
         <section className="phase-card upcoming-favorites">
           <h2>Saved dishes coming up</h2>
@@ -223,6 +238,12 @@ export function Today({
         )}
         <ShareMenu menu={menu} date={day.date} />
       </div>
+      {recent.length > 0 && (
+        <button className="recent-log" onClick={showDiary}>
+          <strong>Logged today ↗</strong>
+          <span>{recent.join(' · ')}</span>
+        </button>
+      )}
       {onboarding && (
         <div className="onboarding-card">
           <div>

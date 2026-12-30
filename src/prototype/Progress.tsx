@@ -44,7 +44,7 @@ export function Progress({
             />
           </svg>
           <strong>{values.kcal === null ? '—' : '~' + Math.round(values.kcal)}</strong>
-          <span>kcal logged</span>
+          <span>{values.kcal === null ? 'No estimate' : missing ? 'kcal · partial' : 'kcal logged'}</span>
         </div>
         <div>
           {energyGoal && <b>Your goal · {energyGoal.toLocaleString('en-IN')} kcal</b>}
@@ -70,11 +70,13 @@ export function Progress({
         </div>
       </div>
       <small>
-        {missing
-          ? 'Partial estimates · ' + missing + ' with unknown nutrition'
-          : values.kcal !== null
-            ? 'Estimates from logged meals'
-            : 'Nutrition appears when you log a dish with an estimate.'}
+        {missing && nutrientKeys.every((key) => values[key] === null)
+          ? 'Nutrition unavailable for all logged dishes.'
+          : missing
+            ? 'Partial estimates · ' + missing + ' with unknown nutrition'
+            : values.kcal !== null
+              ? 'Estimates from logged meals'
+              : 'Nutrition appears when you log a dish with an estimate.'}
       </small>
     </section>
   );

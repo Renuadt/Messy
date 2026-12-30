@@ -32,7 +32,7 @@
   min-height: 46px;
   padding: 10px 13px;
   color: var(--ink);
-  background: #faf8fc;
+  background: var(--field, #faf8fc);
   border: 1px solid var(--hairline);
   border-radius: 13px;
   font: inherit;
@@ -76,8 +76,8 @@
   gap: 6px;
   border-radius: 999px;
   padding: 0 13px;
-  background: #f1ebfa;
-  color: #37284c;
+  background: var(--soft, #f1ebfa);
+  color: var(--secondary, #37284c);
   white-space: nowrap;
   font-weight: 700;
   font-size: 13px;
@@ -88,7 +88,7 @@
 .phase-card {
   padding: 16px;
   border-radius: 23px;
-  background: #fff;
+  background: var(--surface, #fff);
   border: 1px solid var(--hairline);
 }
 .dining-menu,
@@ -135,13 +135,13 @@
   margin: 10px 0 16px;
   max-width: 280px;
   font-weight: 700;
-  color: #554b63;
+  color: var(--secondary, #554b63);
   font-size: 13px;
 }
 .week-card {
   border-radius: 23px;
   padding: 10px;
-  background: #ede7fa;
+  background: var(--soft, #ede7fa);
 }
 .week-head {
   display: flex;
@@ -177,7 +177,7 @@
 }
 .week-strip span {
   font-size: 11px;
-  color: #645873;
+  color: var(--secondary, #645873);
 }
 .week-strip b {
   font-size: 21px;
@@ -209,21 +209,21 @@
   min-height: 44px;
   font-size: 13px;
   font-weight: 700;
-  background: #fff;
+  background: var(--surface, #fff);
   transition:
     background-color 180ms ease,
     border-color 180ms ease;
   scroll-snap-align: start;
 }
 .filter-strip button[aria-pressed='true'] {
-  background: #ddedbf;
+  background: var(--positive, #ddedbf);
   border-color: #c5d89f;
 }
 .menu-meal {
   margin: 8px 0;
   border: 1px solid var(--hairline);
   border-radius: 20px;
-  background: #fff;
+  background: var(--surface, #fff);
   scroll-margin-top: 12px;
 }
 .menu-meal.serving {
@@ -260,7 +260,7 @@
   transform: rotate(90deg);
 }
 .menu-meal.serving .meal-summary-end small {
-  color: #3e5724;
+  color: var(--success, #3e5724);
 }
 .meal-content {
   padding: 0 12px 8px;
@@ -315,7 +315,7 @@ button.dish-open {
 }
 .dish-open small {
   font-size: 11px;
-  color: #625b69;
+  color: var(--secondary, #625b69);
   margin-top: 3px;
 }
 .dish-open .food {
@@ -328,20 +328,20 @@ button.dish-open {
 .phase4 .food-placeholder {
   display: grid;
   place-items: center;
-  color: #675477;
-  background: #f1ebf8;
+  color: var(--secondary, #675477);
+  background: var(--soft, #f1ebf8);
 }
 .phase4 .round {
-  background: #f4eff8;
+  background: var(--soft, #f4eff8);
   flex: 0 0 44px;
 }
 .menu-dish .round[aria-pressed='true'],
 .menu-dish .quick-log {
-  background: #e4efcc;
+  background: var(--positive, #e4efcc);
 }
 .menu-notes {
   border-top: 1px solid var(--hairline);
-  color: #5b5069;
+  color: var(--secondary, #5b5069);
   font-size: 13px;
 }
 .menu-notes form {
@@ -392,14 +392,14 @@ button.dish-open {
   margin-block: 12px 3px;
 }
 .form-actions > button:not(.primary) {
-  color: #514360;
+  color: var(--secondary, #514360);
   padding-inline: 5px;
 }
 .today-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: #63566d;
+  color: var(--secondary, #63566d);
   font-size: 12px;
   font-weight: 700;
   margin: 0 2px 8px;
@@ -422,7 +422,7 @@ button.dish-open {
   margin: 0 0 13px;
   width: 46%;
   font-size: 13px;
-  color: #3f3146;
+  color: var(--secondary, #3f3146);
   z-index: 1;
 }
 .personal-hero .view,
@@ -446,7 +446,7 @@ button.dish-open {
   border-radius: 24px;
 }
 .today-empty {
-  background: #e6dcff;
+  background: var(--soft, #e6dcff);
 }
 .today-empty p {
   margin: 6px 0 12px;
@@ -465,7 +465,7 @@ button.dish-open {
   gap: 8px;
 }
 .onboarding-card {
-  background: #f2ecfa;
+  background: var(--soft, #f2ecfa);
   display: flex;
   align-items: center;
   gap: 5px;
@@ -516,12 +516,12 @@ button.dish-open {
   padding: 6px 4px;
 }
 .remove-entry {
-  color: #80283e;
+  color: var(--danger, #80283e);
   padding: 0 10px;
 }
 .plate-selection {
   margin: 10px 0;
-  background: #e7efcf;
+  background: var(--positive, #e7efcf);
 }
 .plate-selection .heading {
   margin-bottom: 2px;
@@ -582,8 +582,8 @@ button.dish-open {
   margin: 12px 0;
   padding: 12px 16px;
   border-inline-start: 3px solid #664880;
-  background: #f1e8f5;
-  color: #30233b;
+  background: var(--soft, #f1e8f5);
+  color: var(--secondary, #30233b);
   border-radius: 10px;
   overflow-wrap: anywhere;
 }

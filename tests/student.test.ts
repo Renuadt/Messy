@@ -3,6 +3,8 @@ import { test } from 'node:test';
 import { loadHistoricalSample } from '../src/data/menu-repository.ts';
 import type { Menu } from '../src/domain/menu.ts';
 import {
+  archiveService,
+  departure,
   countdownLabel,
   dailyMenuText,
   mealCalendar,
@@ -22,6 +24,16 @@ const nextMonth: Menu = {
   validFrom: '2026-11-01',
   validThrough: '2026-11-30',
 };
+test('a closed weekly service resumes after multiple skipped Mondays', () => {
+  const sparse: Menu = {
+    ...approved,
+    week: { mon: { lunch: approved.week.mon.lunch! }, tue: {}, wed: {}, thu: {}, fri: {}, sat: {}, sun: {} },
+    dates: { '2026-10-12': {}, '2026-10-19': {} },
+  };
+  const result = studentService(sparse, [sparse], new Date('2026-10-05T15:00:00+05:30'));
+  assert.equal(result.next?.slot.date, '2026-10-26');
+});
+
 const instant = (value: string) => new Date(value + '+05:30');
 
 test('serving starts and closes at the actual meal boundaries and identifies the next slot', () => {
@@ -31,8 +43,8 @@ test('serving starts and closes at the actual meal boundaries and identifies the
   const closing = studentService(approved, [approved], instant('2026-10-30T14:00:00'));
   assert.equal(closing.current, undefined);
   assert.equal(closing.next?.slot.meal.id, 'snack');
-  assert.equal(countdownLabel(3_660_000), '1h 1m');
-  assert.equal(countdownLabel(18_001), '19s');
+  assert.equal(countdownLabel(3_660_000), '01:01:00');
+  assert.equal(countdownLabel(18_001), '00:00:19');
 });
 
 test('tomorrow breakfast crosses calendar and accepted snapshot boundaries', () => {
@@ -99,4 +111,24 @@ test('private backup storage rolls back preferences if the diary write fails', (
   };
   assert.throws(() => savePersonalBackup(storage, local), /Quota/);
   assert.equal(values.get(preferencesKey), 'original preferences');
+});
+
+test('exact countdown clamps past times and retains days in the hour column', () => {
+  assert.equal(countdownLabel(-1), '00:00:00');
+  assert.equal(countdownLabel(1), '00:00:01');
+  assert.equal(countdownLabel(90061000), '25:01:01');
+});
+
+test('walking and arrival minutes move the cutoff earlier, including across midnight', () => {
+  const opening = instant('2026-10-03T00:10:00').getTime();
+  assert.equal(departure(opening, 10, 3), instant('2026-10-02T23:57:00').getTime());
+  assert.ok(departure(opening, 0, 0, true) < opening);
+});
+
+test('archive replay follows campus midnight without promoting the menu', () => {
+  const evening = archiveService(archive, instant('2027-01-04T22:30:00'));
+  const midnight = archiveService(archive, instant('2027-01-05T00:00:00'));
+  assert.equal(evening.next?.slot.startsAt.getTime(), instant('2027-01-05T07:00:00').getTime());
+  assert.equal(midnight.next?.slot.startsAt.getTime(), evening.next?.slot.startsAt.getTime());
+  assert.equal(archive.status, 'historical-sample');
 });

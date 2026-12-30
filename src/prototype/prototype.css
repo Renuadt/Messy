@@ -126,7 +126,7 @@ small {
   grid-template-columns: repeat(4, 1fr);
   align-items: stretch;
   gap: 0;
-  background: #efede8;
+  background: var(--soft, #efede8);
   padding: 5px;
   border-radius: 40px;
   width: 450px;
@@ -173,7 +173,7 @@ small {
   height: 44px;
   min-width: 44px;
   border-radius: 50%;
-  background: white;
+  background: var(--surface, white);
 }
 .lilac {
   --tint: #c9c5ff;
@@ -416,7 +416,7 @@ small {
   transition: transform 0.4s;
 }
 .progress {
-  background: white;
+  background: var(--surface, white);
   padding: 20px 24px;
   border-radius: 28px;
   align-self: start;
@@ -500,7 +500,7 @@ small {
   overflow: hidden;
   height: 7px;
   border-radius: 10px;
-  background: #f1f0ef;
+  background: var(--soft, #f1f0ef);
 }
 .track div {
   height: 100%;
@@ -584,7 +584,7 @@ small {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: white;
+  background: var(--surface, white);
   border-radius: 20px;
   padding: 12px 16px;
   gap: 12px;
@@ -596,10 +596,10 @@ small {
 }
 .plan-row .round,
 .stepper {
-  background: #f1efeb;
+  background: var(--soft, #f1efeb);
 }
 .plan-row [aria-pressed='true'] {
-  background: #d9efa4;
+  background: var(--positive, #d9efa4);
 }
 .saved-screen,
 .plan-screen {
@@ -648,7 +648,7 @@ small {
 }
 .detail-nav [aria-pressed='true'],
 .saved-screen .round {
-  color: #da3925;
+  color: var(--danger, #da3925);
 }
 .plate {
   position: relative;
@@ -657,7 +657,7 @@ small {
   animation: reveal 0.52s;
 }
 .sheet {
-  background: white;
+  background: var(--surface, white);
   border-radius: 32px 32px 0 0;
   padding: 26px;
   position: relative;
@@ -721,7 +721,7 @@ small {
 .archive input,
 .archive select {
   border-radius: 14px;
-  background: white;
+  background: var(--surface, white);
   padding: 8px 14px;
 }
 .archive .dish button {
@@ -733,7 +733,7 @@ small {
   padding: 0;
 }
 .archive .dish button[aria-pressed='true'] {
-  color: #ca3424;
+  color: var(--danger, #ca3424);
 }
 .archive .entry-photo {
   gap: 10px;
@@ -774,7 +774,7 @@ small {
     background: #373442;
   }
   .carousel-nav > button:hover {
-    background: white;
+    background: var(--surface, white);
   }
 }
 @media (max-width: 1100px) {
@@ -1185,8 +1185,8 @@ small {
 .archive .food-placeholder {
   display: grid;
   place-items: center;
-  background: #f0e9f9;
-  color: #634880;
+  background: var(--soft, #f0e9f9);
+  color: var(--secondary, #634880);
   box-shadow: none;
 }
 .plan-row {
@@ -1197,7 +1197,7 @@ small {
 }
 .plan-row:has([aria-pressed='true']) {
   border-color: #acd27480;
-  background: #fcfdf7;
+  background: var(--field, #fcfdf7);
 }
 .sheet .quantity b,
 .sheet .heading > b,

@@ -78,7 +78,13 @@ export function getMealStatus(menu: Menu, instant: Date) {
   // Overrides can suppress weekly slots and add service outside the next week.
   const overrides = Object.keys(menu.dates ?? {});
   const candidates = new Set(overrides.filter((date) => date >= first && date <= menu.validThrough));
-  for (let offset = 0; offset <= overrides.length + 8; offset++) {
+  // Each dated replacement may remove the week's only recurring service.
+  // Include the next occurrence of that weekday, even after consecutive closures.
+  for (const date of [...candidates]) {
+    const followingWeek = addDays(date, 7);
+    if (followingWeek <= menu.validThrough) candidates.add(followingWeek);
+  }
+  for (let offset = 0; offset <= 8; offset++) {
     const date = addDays(first, offset);
     if (date > menu.validThrough) break;
     candidates.add(date);

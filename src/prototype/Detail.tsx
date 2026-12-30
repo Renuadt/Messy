@@ -17,7 +17,9 @@ export function Portion({ value, set }: { value: number; set: (value: number) =>
       >
         <Icon name="minus" size={17} />
       </button>
-      <b aria-live="polite">{value}</b>
+      <b key={value} aria-live="polite">
+        {value}
+      </b>
       <button
         type="button"
         disabled={value >= 6}
@@ -87,7 +89,9 @@ export function Detail({
         </div>
         <section className="sheet phase4">
           <h1 id="dish-name">{dish.name}</h1>
-          {resolveFoodImage(dish.imageKey ?? dish.name)?.category && <small>Representative category photo</small>}
+          {resolveFoodImage(dish.imageKey ?? dish.name)?.category && (
+            <small>Representative category photo</small>
+          )}
           <p>{dietLabels[dish.diet]} · Check ingredients with dining staff if you have restrictions.</p>
           <div className="quantity">
             <span>

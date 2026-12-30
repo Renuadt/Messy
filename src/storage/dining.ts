@@ -7,6 +7,8 @@ const profile = z.object({
   avoid: z.string().max(200),
   foods: z.string().max(200),
   interest: z.enum(['variety', 'familiar', 'fitness', 'none']),
+  walk: z.number().int().min(0).max(120).optional(),
+  buffer: z.number().int().min(0).max(60).optional(),
   goals: z.object({ kcal: goal, protein: goal, carbs: goal, fat: goal }),
 });
 const entry = z.object({

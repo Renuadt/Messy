@@ -2,7 +2,7 @@
   margin-block: 12px;
   border: 1px solid #e9e2ec;
   border-radius: 22px;
-  background: white;
+  background: var(--surface, white);
   padding: 4px 14px;
 }
 .service-line {
@@ -26,7 +26,7 @@
   font-size: 15px;
 }
 .serving-label {
-  color: #316126;
+  color: var(--success, #316126);
   font-weight: 750;
 }
 .service-count {
@@ -47,7 +47,7 @@
 }
 .calendar-action {
   min-height: 44px;
-  color: #44305e;
+  color: var(--secondary, #44305e);
   text-decoration: underline;
   padding: 0 5px;
   margin-left: -5px;
@@ -55,7 +55,7 @@
 }
 .upcoming-favorites {
   margin-block: 12px;
-  background: #f0e9fa;
+  background: var(--soft, #f0e9fa);
 }
 .upcoming-favorites h2 {
   margin-bottom: 4px;
@@ -69,7 +69,7 @@
   gap: 8px;
 }
 .upcoming-favorites .phase-button {
-  background: #fff;
+  background: var(--surface, #fff);
 }
 .share-text {
   flex: 1 1 100%;
@@ -111,6 +111,6 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  background: #f0e9fa;
+  background: var(--soft, #f0e9fa);
   margin-bottom: 8px;
 }

@@ -15,7 +15,7 @@ body {
 .page-header { border-bottom: 1px solid #c5d0ca; }
 h1, h2, h3 { line-height: 1.2; }
 h1, h2, h3, p { margin-block: 0 0.65rem; }
-a { color: #174e3b; }
+a { color: var(--secondary, #174e3b); }
 input, button, select {
   font: inherit;
   min-width: 0;
@@ -24,15 +24,15 @@ input, button, select {
   padding: 0.35rem 0.65rem;
   border: 1px solid #8c9b94;
   border-radius: 0.35rem;
-  background: #fff;
+  background: var(--surface, #fff);
   color: inherit;
 }
-button[aria-pressed="true"] { border-color: #316550; background: #d8eadd; }
+button[aria-pressed="true"] { border-color: #316550; background: var(--positive, #d8eadd); }
 button:disabled { opacity: 0.55; }
 :focus-visible { outline: 3px solid #255946; outline-offset: 3px; }
 .skip-link { position: absolute; inset-block-start: 0.5rem; inset-inline-start: 0.5rem; transform: translateY(-200%); }
-.skip-link:focus { transform: none; background: #fff; padding: 0.5rem; z-index: 1; }
-.notice { background: #e8eee9; padding: 0.75rem; }
+.skip-link:focus { transform: none; background: var(--surface, #fff); padding: 0.5rem; z-index: 1; }
+.notice { background: var(--positive, #e8eee9); padding: 0.75rem; }
 .date-controls, .filters, nav, .note-form {
   display: flex;
   flex-wrap: wrap;
@@ -42,11 +42,11 @@ button:disabled { opacity: 0.55; }
 }
 label { display: grid; gap: 0.25rem; }
 nav a { display: inline-flex; align-items: center; min-height: 44px; }
-.meal-section { margin-top: 1rem; padding: 1rem; border: 1px solid #c5d0ca; background: #fff; border-radius: 0.5rem; }
+.meal-section { margin-top: 1rem; padding: 1rem; border: 1px solid #c5d0ca; background: var(--surface, #fff); border-radius: 0.5rem; }
 .dishes { padding: 0; list-style: none; }
 .dish, .notes li { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; overflow-wrap: anywhere; }
 .dish { border-top: 1px solid #dce3df; padding-block: 0.5rem; }
-.dish span { display: block; color: #485b51; font-size: 0.875rem; }
+.dish span { display: block; color: var(--secondary, #485b51); font-size: 0.875rem; }
 .dish button { min-width: 44px; }
 .notes { list-style: none; padding: 0; }
 summary { cursor: pointer; min-height: 44px; padding-block: 0.5rem; }

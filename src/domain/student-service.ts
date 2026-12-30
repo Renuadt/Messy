@@ -42,10 +42,32 @@ export function studentService(menu: Menu, versions: readonly Menu[], now: Date)
 }
 
 export function countdownLabel(ms: number) {
-  if (ms < 60_000) return Math.max(0, Math.ceil(ms / 1000)) + 's';
-  const minutes = Math.ceil(ms / 60_000);
-  const hours = Math.floor(minutes / 60);
-  return hours ? hours + 'h' + (minutes % 60 ? ' ' + (minutes % 60) + 'm' : '') : minutes + 'm';
+  const seconds = Math.max(0, Math.ceil(ms / 1000));
+  return [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+    .map((value) => String(value).padStart(2, '0'))
+    .join(':');
+}
+
+export function departure(target: number, walk: number, buffer = 0, closing = false) {
+  return target - (walk + buffer + (closing && !buffer ? 1 : 0)) * 60000;
+}
+
+export function archiveService(menu: Menu, now: Date) {
+  const today = campusDate(now);
+  const sample = addDays('2026-10-04', new Date(today).getUTCDay());
+  const shift = Date.parse(today) - Date.parse(sample);
+  const status = getMealStatus(menu, new Date(now.getTime() - shift));
+  const project = (slot: ScheduledMeal) => ({
+    ...slot,
+    startsAt: new Date(slot.startsAt.getTime() + shift),
+    endsAt: new Date(slot.endsAt.getTime() + shift),
+  });
+  return {
+    active: true,
+    current: status.live[0] && project(status.live[0]),
+    next: status.upcoming && { slot: project(status.upcoming), menu },
+    sample,
+  };
 }
 
 export function dailyMenuText(menu: Menu, date: string) {
