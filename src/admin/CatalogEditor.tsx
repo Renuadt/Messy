@@ -3,11 +3,17 @@ import { diets } from '../domain/menu.ts';
 import { catalogRecordSchema, foodIdentity } from '../domain/catalog.ts';
 import type { CatalogRecord } from '../domain/catalog.ts';
 import { nutrientKeys, unknownNutrients } from '../domain/nutrition.ts';
+import { matchNutrition, references } from '../domain/nutrition.ts';
 import type { NutritionEstimate } from '../domain/nutrition.ts';
 import { calculateRecipe, recipeSchema } from '../domain/nutrition-record.ts';
 import { dedicatedImages } from '../prototype/food-catalog.ts';
 
-type Ingredient = { dishId: string; grams: string };
+type Ingredient = {
+  dishId: string;
+  grams: string;
+  ediblePercent?: number;
+  state?: 'raw' | 'cooked' | 'as supplied';
+};
 const labels = { kcal: 'Energy (kcal)', protein: 'Protein (g)', carbs: 'Carbs (g)', fat: 'Fat (g)' };
 export function newDish(name = ''): CatalogRecord {
   return {
@@ -67,6 +73,16 @@ export function CatalogEditor({
       estimate: calculateRecipe(recipe, (id) => ingredients.find((item) => item.id === id)?.estimate, source),
     };
   }
+  const match = matchNutrition(record.name, aliases.split('\n'));
+  function applyReference(id: number) {
+    const item = references.find((r) => r.id === id);
+    if (!item) return;
+    setRecord({ ...record, estimate: item.estimate });
+    setMode('reference estimate');
+    setServing('100');
+    setSource(item.estimate.source!);
+    setPreview(undefined);
+  }
   function submit() {
     const estimate: NutritionEstimate = {
       servingGrams: serving ? Number(serving) : null,
@@ -111,6 +127,31 @@ export function CatalogEditor({
           }
         }}
       >
+        <details open={mode === 'unknown' && match.candidates.length > 0}>
+          <summary>Local USDA references · {match.kind}</summary>
+          <p>Review preparation and ingredients before accepting. Skip to leave nutrition unknown.</p>
+          {match.candidates.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className="phase-button"
+              onClick={() => applyReference(item.id)}
+            >
+              Use {item.name} · {item.id}
+            </button>
+          ))}
+          <label>
+            Find a reference or recipe ingredient (per 100 g)
+            <select value="" onChange={(e) => applyReference(Number(e.target.value))}>
+              <option value="">Select only a verified match</option>
+              {references.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name} · {item.id}
+                </option>
+              ))}
+            </select>
+          </label>
+        </details>
         <div className="admin-grid">
           <label>
             Canonical name
@@ -254,8 +295,8 @@ export function CatalogEditor({
               />
             </label>
             <p>
-              Use ingredient weights in the preparation state described by their source. Unknown nutrients
-              remain unknown.
+              Include retained oil and water in the yield. Use edible ingredient weights in the preparation
+              state described by their source. Unknown nutrients remain unknown.
             </p>
             {items.map((item, index) => (
               <div key={index} className="admin-grid">
@@ -275,13 +316,48 @@ export function CatalogEditor({
                     <option value="">Choose ingredient</option>
                     {ingredients.map((part) => (
                       <option key={part.id} value={part.id}>
-                        {part.name}
+                        {part.name} · {part.estimate.source?.name}
                       </option>
                     ))}
                   </select>
                 </label>
                 <label>
-                  Ingredient weight (g)
+                  Preparation
+                  <select
+                    value={item.state ?? 'as supplied'}
+                    onChange={(e) =>
+                      setItems(
+                        items.map((part, i) =>
+                          i === index ? { ...part, state: e.target.value as Ingredient['state'] } : part,
+                        ),
+                      )
+                    }
+                  >
+                    {['as supplied', 'raw', 'cooked'].map((s) => (
+                      <option key={s}>{s}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Edible % · use 100 for edible weight
+                  <input
+                    type="number"
+                    required
+                    min="0.01"
+                    max="100"
+                    step="any"
+                    value={item.ediblePercent ?? 100}
+                    onChange={(e) =>
+                      setItems(
+                        items.map((part, i) =>
+                          i === index ? { ...part, ediblePercent: Number(e.target.value) } : part,
+                        ),
+                      )
+                    }
+                  />
+                </label>
+                <label>
+                  Weight including any waste (g)
                   <input
                     type="number"
                     step="any"

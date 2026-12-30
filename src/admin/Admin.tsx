@@ -265,8 +265,8 @@ export function Admin() {
                     onClick={() => {
                       let matches = 0;
                       const catalog = state.catalog.map((item) => {
-                        if (item.estimate.confidence !== 'unknown') return item;
-                        const estimate = estimateFor(item.name);
+                        if (item.recipe || item.estimate.confidence !== 'unknown') return item;
+                        const estimate = estimateFor(item.name, item.aliases);
                         if (estimate.confidence === 'unknown') return item;
                         matches++;
                         return { ...item, estimate };

@@ -28,6 +28,8 @@ export function mergePersonalBackup(current: PersonalBackup, incoming: PersonalB
       notes: mergeEntries(current.preferences.notes, incoming.preferences.notes),
     },
     dining: {
+      foods: mergeEntries(current.dining.foods ?? [], incoming.dining.foods ?? []),
+      servings: mergeEntries(current.dining.servings ?? [], incoming.dining.servings ?? []),
       profile: current.dining.profile ?? incoming.dining.profile,
       entries: mergeEntries(current.dining.entries, incoming.dining.entries),
       onboardingSeen: current.dining.onboardingSeen || incoming.dining.onboardingSeen,

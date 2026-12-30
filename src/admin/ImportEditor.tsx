@@ -1,3 +1,4 @@
+import { matchNutrition } from '../domain/nutrition.ts';
 import { NoticeEditor } from './NoticeEditor.tsx';
 import { ZodError } from 'zod';
 import { useMemo, useState } from 'react';
@@ -183,6 +184,15 @@ export function ImportEditor({ draft, setDraft, catalog, history, needsReview, c
               <legend>
                 Row {index + 1} · {matched?.name ?? (closed ? 'Closed date' : 'Review match')}
               </legend>
+              {!closed && (
+                <small>
+                  Nutrition ·{' '}
+                  {matched?.estimate.confidence && matched.estimate.confidence !== 'unknown'
+                    ? matched.estimate.confidence
+                    : matchNutrition(matched?.name ?? row.name, matched?.aliases).kind +
+                      ' · review in catalog or leave unknown'}
+                </small>
+              )}
               <div className="admin-grid">
                 <label>
                   Day or date

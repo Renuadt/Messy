@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { estimateSchema } from '../domain/nutrition-record.ts';
 
+import { privateFood, measureSchema, personalLabel } from '../domain/servings.ts';
 const goal = z.number().positive().max(10000).optional();
 const profile = z.object({
   diet: z.enum(['any', 'vegetarian', 'egg']),
@@ -17,13 +18,28 @@ const entry = z.object({
   name: z.string(),
   date: z.iso.date(),
   meal: z.string(),
-  portions: z.number().min(0.5).max(6).multipleOf(0.5),
-  estimate: estimateSchema,
+  portions: z.number().positive().max(100000),
+  estimate: estimateSchema.or(personalLabel),
   note: z.string().max(240),
   rating: z.int().min(1).max(5).nullable(),
 });
 export const diningSchema = z.object({
   profile: profile.nullable(),
+  foods: z
+    .array(privateFood)
+    .refine((items) => new Set(items.map((f) => f.id)).size === items.length)
+    .optional(),
+  servings: z
+    .array(
+      z
+        .strictObject({
+          id: z.string().min(1),
+          measure: measureSchema,
+          amount: z.number().positive().max(10000),
+        })
+        .refine((s) => s.measure.grams * s.amount <= 10000),
+    )
+    .optional(),
   entries: z.array(entry),
   onboardingSeen: z.boolean(),
 });

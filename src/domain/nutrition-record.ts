@@ -22,7 +22,14 @@ export const recipeSchema = z
     cookedGrams: z.number().positive(),
     servingGrams: z.number().positive(),
     ingredients: z
-      .array(z.strictObject({ dishId: z.string().min(1), grams: z.number().positive() }))
+      .array(
+        z.strictObject({
+          dishId: z.string().min(1),
+          grams: z.number().positive(),
+          ediblePercent: z.number().positive().max(100).optional(),
+          state: z.enum(['raw', 'cooked', 'as supplied']).optional(),
+        }),
+      )
       .min(1)
       .max(50),
   })
@@ -43,14 +50,16 @@ export function calculateRecipe(
   for (const key of nutrientKeys) {
     let sum = 0;
     let complete = true;
-    for (const { dishId, grams } of recipe.ingredients) {
+    for (const { dishId, grams, ediblePercent = 100, state } of recipe.ingredients) {
       const ingredient = lookup(dishId);
       const value = ingredient?.values[key];
+      if (state && state !== 'as supplied' && !ingredient?.source?.name.toLowerCase().includes(state))
+        throw Error('Check ingredient preparation against the source.');
       if (!ingredient?.servingGrams || ingredient.confidence === 'recipe estimate' || value == null) {
         complete = false;
         break;
       }
-      sum += (value * grams) / ingredient.servingGrams;
+      sum += (value * grams * (ediblePercent / 100)) / ingredient.servingGrams;
     }
     if (complete) values[key] = Math.round(((sum * recipe.servingGrams) / recipe.cookedGrams) * 10) / 10;
   }

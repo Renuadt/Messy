@@ -9,73 +9,117 @@ export interface NutritionEstimate {
   confidence: 'measured' | 'reference estimate' | 'recipe estimate' | 'unknown';
 }
 
-const pilot: Record<string, { id: number; values: Nutrients; basis?: string }> = {
-  Papad: {
-    id: 168106,
-    basis: 'papad, preparation unspecified',
-    values: { kcal: 371, protein: 25.56, carbs: 59.87, fat: 3.25 },
-  },
-  Appalam: {
-    id: 168106,
-    basis: 'plain papad proxy, frying oil excluded',
-    values: { kcal: 371, protein: 25.56, carbs: 59.87, fat: 3.25 },
-  },
-  Curd: {
-    id: 171284,
-    basis: 'plain whole-milk yogurt',
-    values: { kcal: 61, protein: 3.47, carbs: 4.66, fat: 3.25 },
-  },
-  Buttermilk: {
-    id: 172225,
-    basis: 'whole buttermilk, undiluted',
-    values: { kcal: 62, protein: 3.21, carbs: 4.88, fat: 3.31 },
-  },
-  'Whole wheat bread': {
-    id: 172688,
-    basis: 'commercial whole-wheat bread',
-    values: { kcal: 252, protein: 12.45, carbs: 42.71, fat: 3.5 },
-  },
-  'Ice Cream': {
-    id: 167575,
-    basis: 'regular vanilla ice cream proxy',
-    values: { kcal: 207, protein: 3.5, carbs: 23.6, fat: 11 },
-  },
-  'Steam Rice': { id: 168878, values: { kcal: 130, protein: 2.7, carbs: 28.2, fat: 0.3 } },
-  'Cut Watermelon': { id: 167765, values: { kcal: 30, protein: 0.6, carbs: 7.6, fat: 0.2 } },
-  'Cut Papaya': { id: 169926, values: { kcal: 43, protein: 0.5, carbs: 10.8, fat: 0.3 } },
-  'Cut Pappya': { id: 169926, values: { kcal: 43, protein: 0.5, carbs: 10.8, fat: 0.3 } },
-  Guava: { id: 173044, values: { kcal: 68, protein: 2.6, carbs: 14.3, fat: 1 } },
-  Banana: { id: 173944, values: { kcal: 89, protein: 1.1, carbs: 22.8, fat: 0.3 } },
-  'Boiled Egg': { id: 173424, values: { kcal: 155, protein: 12.6, carbs: 1.1, fat: 10.6 } },
-};
+import { foods } from '../data/usda.ts';
 
-export function estimateFor(name: string): NutritionEstimate {
-  const key = Object.keys(pilot).find(
-    (item) => item.toLowerCase() === name.trim().replace(/\s+/g, ' ').toLowerCase(),
+// Explicit approvals only. No stripping preparation words or splitting mixed menu lines.
+const approved: Record<number, string[]> = {
+  168106: ['Papad', 'Appalam', 'Papadam'],
+  171284: ['Curd', 'Plain curd', 'Dahi'],
+  172225: ['Buttermilk'],
+  172688: ['Whole wheat bread', 'Whole-wheat bread'],
+  167575: ['Ice Cream'],
+  168878: ['Steam Rice', 'Steamed rice', 'Plain steamed rice'],
+  167765: ['Cut Watermelon', 'Watermelon'],
+  169926: ['Cut Papaya', 'Cut Pappya', 'Papaya'],
+  173044: ['Guava'],
+  173944: ['Banana'],
+  173424: ['Boiled Egg', 'Hard boiled egg'],
+  2707430: ['Sambar', 'Sambhar', 'Vegetable Sambhar', 'Veg Sambhar', 'Vegetable sambar', 'Veg sambar'],
+  2708346: ['Plain idli', 'Idli', 'Idly', 'Plain idly'],
+  2708347: ['Plain dosa'],
+  2707713: ['Chapati', 'Chapathi', 'Roti', 'Phulka'],
+  2707481: ['Veg Burger', 'Veggie burger'],
+  2710067: ['Mix veg curry', 'Mixed vegetable curry'],
+  2709792: ['Garden Green Salad', 'Green Salad (NI)'],
+  2709128: ['Upma'],
+  2707715: ['Paratha'],
+  2708730: ['Samosa'],
+  2706437: ['Chicken curry'],
+  2707431: ['Lentil curry'],
+  2705740: ['Paneer'],
+};
+const review: Record<string, number[]> = {
+  lemonade: [2710570, 2710571],
+  'hyderabadi murgh dum biryani': [2706538],
+  'rawa veg upma': [2709128],
+  'yellow dal': [2707431],
+  'malabari paratha': [2707715],
+  'tossed salad (ni)': [2709792],
+};
+const normalize = (v: string) => v.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
+const index = new Map<string, number[]>();
+export const references = foods.map(([id, version, name, kcal, protein, carbs, fat]) => {
+  for (const label of [name, ...(approved[id] ?? [])]) {
+    const key = normalize(label);
+    index.set(key, [...new Set([...(index.get(key) ?? []), id])]);
+  }
+  const estimate: NutritionEstimate = {
+    servingGrams: 100,
+    confidence: 'reference estimate',
+    values: { kcal, protein, carbs, fat },
+    source: {
+      name: 'USDA ' + version + ' · ' + name + ' · FDC ' + id,
+      url: 'https://fdc.nal.usda.gov/food-details/' + id + '/nutrients',
+    },
+  };
+  return { id, name, version, estimate };
+});
+if (new Set(references.map((r) => r.id)).size !== foods.length) throw Error('Duplicate USDA reference');
+const direct = new Set([
+  'papad',
+  'whole wheat bread',
+  'cut watermelon',
+  'cut papaya',
+  'guava',
+  'banana',
+  'boiled egg',
+  'plain idli',
+  'sambar',
+  'vegetable sambhar',
+  'veg sambhar',
+]);
+export function matchNutrition(name: string, aliases: readonly string[] = []) {
+  const labels = [name, ...aliases].map(normalize);
+  const ids = new Set(labels.flatMap((label) => index.get(label) ?? []));
+  const pending = labels.flatMap((label) => (Object.hasOwn(review, label) ? review[label]! : []));
+  const candidates = references.filter((item) => ids.has(item.id) || pending.includes(item.id));
+  const kind = !candidates.length
+    ? 'unknown'
+    : pending.length || ids.size !== 1
+      ? 'ambiguous'
+      : direct.has(labels[0]!) || normalize(candidates[0]!.name) === labels[0]
+        ? 'direct reference'
+        : 'approved equivalent';
+  return {
+    kind,
+    candidates,
+    estimate: kind === 'unknown' || kind === 'ambiguous' ? undefined : candidates[0]?.estimate,
+  };
+}
+export function estimateFor(name: string, aliases: readonly string[] = []): NutritionEstimate {
+  return (
+    matchNutrition(name, aliases).estimate ?? {
+      servingGrams: null,
+      values: unknownNutrients,
+      source: null,
+      confidence: 'unknown',
+    }
   );
-  const reference = key ? pilot[key] : undefined;
-  return reference
-    ? {
-        servingGrams: 100,
-        values: reference.values,
-        source: {
-          name: 'USDA FoodData Central, SR Legacy' + (reference.basis ? ' · ' + reference.basis : ''),
-          url: 'https://fdc.nal.usda.gov/food-details/' + reference.id + '/nutrients',
-        },
-        confidence: 'reference estimate',
-      }
-    : { servingGrams: null, values: unknownNutrients, source: null, confidence: 'unknown' };
 }
 
-export function nutritionTotals(items: readonly { estimate: NutritionEstimate; portions: number }[]) {
+export function nutritionTotals(
+  items: readonly { estimate: Pick<NutritionEstimate, 'values'>; portions: number }[],
+) {
   const values = { ...unknownNutrients };
+  const known = { kcal: 0, protein: 0, carbs: 0, fat: 0 };
   let missing = 0;
   for (const { estimate, portions } of items) {
     if (nutrientKeys.some((key) => estimate.values[key] === null)) missing++;
     for (const key of nutrientKeys) {
       const value = estimate.values[key];
+      if (value !== null) known[key]++;
       if (value !== null) values[key] = (values[key] ?? 0) + value * portions;
     }
   }
-  return { values, missing };
+  return { values, missing, known, count: items.length };
 }
