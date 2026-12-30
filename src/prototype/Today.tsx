@@ -24,7 +24,7 @@ interface Props {
   upcomingFavorites: Dish[];
   quickLog: (dish: Dish) => void;
   focus?: ScheduledMeal;
-  featured: ReturnType<typeof suggestions>;
+  featured: ReturnType<typeof suggestions<Dish>>;
   slotImages: Record<string, Dish | undefined>;
   totals: ReturnType<typeof nutritionTotals>;
   profile: Profile | null;

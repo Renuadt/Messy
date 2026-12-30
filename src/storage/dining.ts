@@ -4,6 +4,7 @@ import { estimateSchema } from '../domain/nutrition-record.ts';
 import { privateFood, measureSchema, personalLabel } from '../domain/servings.ts';
 const goal = z.number().positive().max(10000).optional();
 const profile = z.object({
+  name: z.string().trim().max(40).optional(),
   diet: z.enum(['any', 'vegetarian', 'egg']),
   avoid: z.string().max(200),
   foods: z.string().max(200),
@@ -13,6 +14,7 @@ const profile = z.object({
   goals: z.object({ kcal: goal, protein: goal, carbs: goal, fat: goal }),
 });
 const entry = z.object({
+  plateId: z.string().min(1).optional(),
   id: z.string(),
   dishId: z.string(),
   name: z.string(),
@@ -23,7 +25,25 @@ const entry = z.object({
   note: z.string().max(240),
   rating: z.int().min(1).max(5).nullable(),
 });
+export const savedPlate = z.strictObject({
+  id: z.string().min(1),
+  date: z.iso.date(),
+  meal: z.string().min(1),
+  lines: z
+    .array(
+      z.strictObject({
+        dishId: z.string().min(1),
+        name: z.string().min(1),
+        portions: z.number().positive().max(100000),
+        basis: z.number().positive().nullable(),
+      }),
+    )
+    .min(1)
+    .max(200),
+});
+export type SavedPlate = z.infer<typeof savedPlate>;
 export const diningSchema = z.object({
+  plates: z.array(savedPlate).optional(),
   profile: profile.nullable(),
   foods: z
     .array(privateFood)
