@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { nutritionTotals } from './nutrition.ts';
+import { estimateFor, nutritionTotals } from './nutrition.ts';
 import type { Dining, DiaryEntry } from '../storage/dining.ts';
 import type { Menu } from './menu.ts';
 import type { Preferences } from '../storage/preferences.ts';
@@ -60,11 +60,20 @@ export function nutritionContext(
   plate: Parameters<typeof nutritionTotals>[0],
 ) {
   const entries = state.entries.filter((item) => item.date === diaryDate);
+  const slots = mealsOnDate(menu, menuDate);
+  const available = [...new Set(slots.flatMap((s) => s.entries.map((e) => e.dishId)))].map((id) => {
+    const dish = menu.dishes[id]!;
+    return {
+      id,
+      ...dish,
+      estimate: dish.estimate ?? estimateFor(menu.status === 'historical-sample' ? dish.name : ''),
+    };
+  });
   return {
     menuDate,
     diaryDate,
-    slots: mealsOnDate(menu, menuDate),
-    dishes: menu.dishes,
+    slots,
+    dishes: available,
     preferences,
     profile: state.profile,
     goals: state.profile?.goals,

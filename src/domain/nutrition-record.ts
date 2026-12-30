@@ -53,7 +53,14 @@ export function calculateRecipe(
     for (const { dishId, grams, ediblePercent = 100, state } of recipe.ingredients) {
       const ingredient = lookup(dishId);
       const value = ingredient?.values[key];
-      if (state && state !== 'as supplied' && !ingredient?.source?.name.toLowerCase().includes(state))
+      if (
+        state &&
+        state !== 'as supplied' &&
+        !ingredient?.source?.name
+          .toLowerCase()
+          .split(/[^a-z]+/)
+          .includes(state)
+      )
         throw Error('Check ingredient preparation against the source.');
       if (!ingredient?.servingGrams || ingredient.confidence === 'recipe estimate' || value == null) {
         complete = false;

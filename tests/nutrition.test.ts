@@ -19,6 +19,7 @@ test('versioned USDA rows have unique IDs, validated amounts and source links', 
 test('regional and declared aliases work without fuzzy or composite assignments', () => {
   assert.equal(estimateFor('  PLAIN   IDLY ').values.kcal, 128);
   assert.equal(estimateFor('local special', ['Plain idli']).values.kcal, 128);
+  assert.equal(estimateFor('Fried idli', ['Idli']).confidence, 'unknown');
   assert.equal(matchNutrition('Idli', ['Dosa, plain']).kind, 'ambiguous');
   for (const name of [
     'Lemonade',

@@ -1,3 +1,7 @@
+import { MeasurePicker, weightText, defaultRatio, Evidence } from './Measures.tsx';
+import type { ServingProps } from './Measures.tsx';
+import { nutrientKeys } from '../domain/nutrition.ts';
+import { nutrientLabels } from './Progress.tsx';
 import { useState } from 'react';
 import type { Menu } from '../domain/menu.ts';
 import { mealsOnDate } from '../domain/schedule.ts';
@@ -9,6 +13,8 @@ import { Food, Icon } from './Art.tsx';
 import { nutrientValue } from './Progress.tsx';
 
 export function PlateBuilder({
+  servings,
+  remember,
   menu,
   date,
   today,
@@ -22,7 +28,7 @@ export function PlateBuilder({
   initialMeal?: string;
   done: (items: { dish: Dish; portions: number }[]) => void;
   cancel: () => void;
-}) {
+} & ServingProps) {
   const slots = mealsOnDate(menu, date);
   const [meal, setMeal] = useState(initialMeal ?? slots[0]?.meal.id);
   const [chosen, setChosen] = useState<Record<string, number>>({});
@@ -37,7 +43,7 @@ export function PlateBuilder({
         <div>
           <p className="eyeline">
             {menu.status === 'historical-sample' ? 'Archive · ' : ''}
-            {dateLabel(date)}
+            {dateLabel(date)} · {date.slice(0, 4)}
           </p>
           <h1>Build my plate</h1>
         </div>
@@ -61,25 +67,52 @@ export function PlateBuilder({
       </div>
       <div className="phase-card plate-selection">
         <div className="heading">
-          <h2>Your plate</h2>
+          <h2>Plate preview</h2>
           <b>{picked.length} selected</b>
         </div>
-        <p aria-live="polite">
-          {totals.values.kcal === null
-            ? 'Energy estimate unavailable'
-            : nutrientValue(totals.values.kcal, 'kcal')}
-          {totals.missing > 0 && ' · ' + totals.missing + ' unknown'}
-        </p>
+        {picked.length && !Object.values(totals.known).some(Boolean) ? (
+          <p>No sourced values for this selection. Logging will record the foods only.</p>
+        ) : picked.length ? (
+          <>
+            <p>Projected only · separate from your diary</p>
+            <div className="projection" aria-live="polite">
+              {nutrientKeys.map((key) => (
+                <span key={key}>
+                  <small>{nutrientLabels[key]}</small>
+                  <strong>{nutrientValue(totals.values[key], key === 'kcal' ? 'kcal' : 'g')}</strong>
+                  <small>
+                    {totals.known[key]}/{totals.count} known
+                  </small>
+                </span>
+              ))}
+            </div>
+            {!!totals.missing && <small>Missing values excluded · totals may be partial.</small>}
+          </>
+        ) : (
+          <p>Select foods to preview nutrition.</p>
+        )}
         {picked.map(({ dish, portions }) => (
           <div className="plate-picked" key={dish.id}>
-            <strong>{dish.name}</strong>
+            <strong>
+              {dish.name} · {weightText(dish.estimate.servingGrams, portions)}
+            </strong>
             <Portion value={portions} set={(value) => setChosen({ ...chosen, [dish.id]: value })} />
+            {dish.estimate.servingGrams && (
+              <MeasurePicker
+                id={dish.id}
+                basis={dish.estimate.servingGrams}
+                set={(value) => setChosen({ ...chosen, [dish.id]: value })}
+                servings={servings}
+                remember={remember}
+              />
+            )}
+            <Evidence estimate={dish.estimate} />
           </div>
         ))}
         <button className="primary" disabled={!picked.length} onClick={() => done(picked)}>
           Log plate for today <Icon name="arrow" />
         </button>
-        <small>Diary date · {dateLabel(today)}</small>
+        <small>Diary date · {today} IST</small>
       </div>
       <section className="phase-card plate-options">
         <h2>Available dishes</h2>
@@ -97,7 +130,14 @@ export function PlateBuilder({
               className="round quick-log"
               aria-label={(chosen[dish.id] ? 'Remove ' : 'Add ') + dish.name}
               aria-pressed={!!chosen[dish.id]}
-              onClick={() => setChosen({ ...chosen, [dish.id]: chosen[dish.id] ? 0 : 1 })}
+              onClick={() =>
+                setChosen({
+                  ...chosen,
+                  [dish.id]: chosen[dish.id]
+                    ? 0
+                    : defaultRatio(dish.id, dish.estimate.servingGrams, servings),
+                })
+              }
             >
               <Icon name={chosen[dish.id] ? 'tick' : 'plus'} size={18} />
             </button>

@@ -209,7 +209,12 @@ export function Admin() {
                     key={draftKey}
                     needsReview={needsReview}
                     {...{ draft, setDraft, catalog: state.catalog, history: state.snapshots }}
-                    create={(index) => {
+                    create={(index, existing) => {
+                      if (existing) {
+                        setEditor({ record: existing, editing: true, row: index });
+                        setTab('catalog');
+                        return;
+                      }
                       const row = draft.rows[index]!;
                       review(
                         draft.incoming.find((item) => item.id === row.incomingId) ?? newDish(row.name),

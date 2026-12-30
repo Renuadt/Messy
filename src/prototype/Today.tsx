@@ -93,7 +93,11 @@ export function Today({
         <span>.</span>
       </div>
       <div className="today-meta">
-        <span>{day.archive ? 'Archive · ' + dateLabel(day.date, true) : dateLabel(day.today, true)}</span>
+        <span>
+          {day.archive
+            ? 'Archive · ' + dateLabel(day.date, true) + ' ' + day.date.slice(0, 4)
+            : dateLabel(day.today, true)}
+        </span>
         {day.archive || !service.active ? (
           <span>
             {simulation
@@ -150,7 +154,13 @@ export function Today({
             </h1>
           </div>
           <p className="dish-reason">
-            {category && current.reason === 'On this menu.' ? category + ' category photo' : current.reason}
+            {category ? category + ' category photo' : current.reason}
+            {current.dish.estimate.values.kcal !== null &&
+              ' · ~' +
+                Math.round(current.dish.estimate.values.kcal) +
+                ' kcal / ' +
+                current.dish.estimate.servingGrams +
+                ' g'}
             {ratings[current.dish.id] && ' · You rated ' + ratings[current.dish.id] + '/5'}
           </p>
           <button className="primary view" onClick={() => showDish(current.dish)}>
@@ -282,7 +292,7 @@ export function Today({
             })}
           </div>
         </section>
-        <Progress {...totals} goals={profile?.goals} open={showDiary} />
+        <Progress date={day.today} {...totals} goals={profile?.goals} open={showDiary} />
       </div>
     </main>
   );

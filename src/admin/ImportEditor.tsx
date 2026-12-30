@@ -13,7 +13,7 @@ interface Props {
   catalog: CatalogRecord[];
   history: MenuSnapshot[];
   needsReview: boolean;
-  create: (index: number) => void;
+  create: (index: number, existing?: CatalogRecord) => void;
   publish: (snapshot: MenuSnapshot) => void;
 }
 
@@ -22,6 +22,18 @@ export function ImportEditor({ draft, setDraft, catalog, history, needsReview, c
   const [page, setPage] = useState(0);
   const [review, setReview] = useState<number>();
   const matches = useMemo(() => draft.rows.map(rowResolver(catalog, draft.incoming)), [draft, catalog]);
+  const nutritionQueue = useMemo(() => {
+    const seen = new Set<string>();
+    return draft.rows.flatMap(({ name }, i) => {
+      const record = matches[i];
+      const key = record?.id ?? name.trim().toLowerCase();
+      if (!key || seen.has(key) || record?.recipe || (record && record.estimate.confidence !== 'unknown'))
+        return [];
+      seen.add(key);
+      const result = matchNutrition(record?.name ?? name, record?.aliases);
+      return result.candidates.length ? [{ i, record, name: record?.name ?? name, result }] : [];
+    });
+  }, [draft, matches]);
   const validation = useMemo(() => {
     try {
       return { snapshot: makeSnapshot(draft, catalog, history), error: '' };
@@ -68,6 +80,30 @@ export function ImportEditor({ draft, setDraft, catalog, history, needsReview, c
             Review changes
           </a>
         </div>
+        {!!nutritionQueue.length && (
+          <details>
+            <summary>Optional nutrition review · {nutritionQueue.length} foods</summary>
+            <p>
+              Confirm the preparation before applying a source. Unresolved values stay unknown and do not
+              block publication.
+            </p>
+            <ul className="admin-list">
+              {nutritionQueue.map(({ i, name, record, result }) => (
+                <li key={i}>
+                  <div>
+                    <strong>
+                      {name} · {result.kind}
+                    </strong>
+                    <small>{result.candidates.map((c) => c.name).join(' / ')}</small>
+                  </div>
+                  <button className="phase-button" onClick={() => create(i, record)}>
+                    Review source
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
         <div className="admin-grid">
           {(['campus', 'diningHall'] as const).map((key) =>
             (['id', 'name'] as const).map((field) => (

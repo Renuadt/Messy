@@ -1,3 +1,4 @@
+import { foods } from '../data/usda.ts';
 export const nutrientKeys = ['kcal', 'protein', 'carbs', 'fat'] as const;
 export type Nutrients = Record<(typeof nutrientKeys)[number], number | null>;
 export const unknownNutrients: Nutrients = { kcal: null, protein: null, carbs: null, fat: null };
@@ -8,8 +9,6 @@ export interface NutritionEstimate {
   source: { name: string; url: string } | null;
   confidence: 'measured' | 'reference estimate' | 'recipe estimate' | 'unknown';
 }
-
-import { foods } from '../data/usda.ts';
 
 // Explicit approvals only. No stripping preparation words or splitting mixed menu lines.
 const approved: Record<number, string[]> = {
@@ -83,9 +82,15 @@ export function matchNutrition(name: string, aliases: readonly string[] = []) {
   const ids = new Set(labels.flatMap((label) => index.get(label) ?? []));
   const pending = labels.flatMap((label) => (Object.hasOwn(review, label) ? review[label]! : []));
   const candidates = references.filter((item) => ids.has(item.id) || pending.includes(item.id));
+  // Image aliases can be broader than food equivalence. Do not fill modified preparations from them.
+  const modified =
+    !index.has(labels[0]!) &&
+    /\b(fried|steamed|sweetened|unsweetened|vegetable|veg|chicken|raw|cooked|roasted|boiled|sugar|masala)\b|[,+/&]/.test(
+      labels[0]!,
+    );
   const kind = !candidates.length
     ? 'unknown'
-    : pending.length || ids.size !== 1
+    : modified || pending.length || ids.size !== 1
       ? 'ambiguous'
       : direct.has(labels[0]!) || normalize(candidates[0]!.name) === labels[0]
         ? 'direct reference'

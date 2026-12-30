@@ -1,3 +1,6 @@
+import { Outside } from './Outside.tsx';
+import { Evidence, weightText } from './Measures.tsx';
+import type { ComponentProps } from 'react';
 import { useState } from 'react';
 import { nutritionTotals } from '../domain/nutrition.ts';
 import type { DiaryEntry, Profile } from '../storage/dining.ts';
@@ -21,7 +24,12 @@ function EditEntry({
       className="edit-entry"
       onSubmit={(event) => {
         event.preventDefault();
-        save(draft);
+        const grams = new FormData(event.currentTarget).get('grams');
+        save(
+          grams && draft.estimate.servingGrams
+            ? { ...draft, portions: Number(grams) / draft.estimate.servingGrams }
+            : draft,
+        );
       }}
     >
       <label>
@@ -34,9 +42,24 @@ function EditEntry({
         />
       </label>
       <div className="quantity">
-        <span>Portions</span>
+        <span>Portions · {weightText(draft.estimate.servingGrams, draft.portions)}</span>
         <Portion value={draft.portions} set={(portions) => setDraft({ ...draft, portions })} />
       </div>
+      {draft.estimate.servingGrams && (
+        <label>
+          Adjust total grams
+          <input
+            key={draft.portions}
+            name="grams"
+            required
+            type="number"
+            min="0.01"
+            max="10000"
+            step="any"
+            defaultValue={Number((draft.portions * draft.estimate.servingGrams).toFixed(5))}
+          />
+        </label>
+      )}
       <label>
         Rating
         <select
@@ -70,6 +93,9 @@ function EditEntry({
 }
 
 export function Planner({
+  foods,
+  update,
+  log,
   entries,
   date,
   setDate,
@@ -85,7 +111,7 @@ export function Planner({
   save: (entry: DiaryEntry) => void;
   remove: (id: string) => void;
   build: () => void;
-}) {
+} & Omit<ComponentProps<typeof Outside>, 'entries' | 'date'>) {
   const [editing, setEditing] = useState<string>();
   const current = entries.filter((entry) => entry.date === date);
   const meals = [...new Set(current.map((entry) => entry.meal))];
@@ -93,7 +119,7 @@ export function Planner({
     <main className="phase4 diary" id="content" tabIndex={-1}>
       <header className="phase-heading">
         <div>
-          <p className="eyeline">Your dining history</p>
+          <p className="eyeline">My nutrition · private</p>
           <h1>Meal diary</h1>
         </div>
         <button className="phase-button" onClick={build}>
@@ -101,7 +127,7 @@ export function Planner({
         </button>
       </header>
       <label className="calendar-picker">
-        Diary date
+        Diary date · IST
         <input
           type="date"
           value={date}
@@ -113,6 +139,7 @@ export function Planner({
       <div className="plan-grid">
         <Progress {...nutritionTotals(current)} goals={goals} />
         <div className="diary-meals">
+          <Outside {...{ foods, entries, date, update, log }} />
           {!current.length && (
             <section className="phase-card">
               <h2>Nothing logged yet</h2>
@@ -130,13 +157,19 @@ export function Planner({
                     <article className="diary-entry" key={entry.id}>
                       <div className="menu-dish">
                         <div className="dish-open">
-                          <Food dish={entry} thumbnail />
+                          {entry.estimate.confidence === 'personal label' ? (
+                            <span className="label-mark" aria-hidden="true">
+                              {entry.name.slice(0, 1).toUpperCase()}
+                            </span>
+                          ) : (
+                            <Food dish={entry} thumbnail />
+                          )}
                           <span>
                             <strong>{entry.name}</strong>
                             <small>
-                              {entry.portions} portion{entry.portions === 1 ? '' : 's'} ·{' '}
+                              {weightText(entry.estimate.servingGrams, entry.portions)} ·{' '}
                               {values.kcal === null
-                                ? 'Nutrition unknown'
+                                ? 'Energy unavailable'
                                 : nutrientValue(values.kcal, 'kcal')}
                               {entry.rating ? ' · ' + entry.rating + '/5' : ''}
                             </small>
@@ -150,6 +183,7 @@ export function Planner({
                           Edit
                         </button>
                       </div>
+                      <Evidence estimate={entry.estimate} />
                       {entry.note && editing !== entry.id && <p className="entry-note">{entry.note}</p>}
                       {editing === entry.id && (
                         <>

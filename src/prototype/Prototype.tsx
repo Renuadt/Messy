@@ -1,3 +1,6 @@
+import { defaultRatio } from './Measures.tsx';
+import type { Serving } from './Measures.tsx';
+import { outsideEntry } from '../domain/servings.ts';
 import { useEffect, useRef, useState } from 'react';
 import type { Menu } from '../domain/menu.ts';
 import { mealsOnDate, campusDate } from '../domain/schedule.ts';
@@ -26,6 +29,7 @@ import { Today } from './Today.tsx';
 import './prototype.css';
 import './personal.css';
 import '../ui/living.css';
+import './nutrition.css';
 
 const tabs = ['today', 'menu', 'planner', 'saved'] as const;
 type Tab = (typeof tabs)[number];
@@ -217,6 +221,13 @@ export function Prototype({
       favoriteIds: ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id],
     });
   }
+  const servings = data.servings ?? [];
+  function remember(id: string, s?: Serving) {
+    store({ ...data, servings: [...servings.filter((item) => item.id !== id), ...(s ? [s] : [])] });
+  }
+  function quick(item: Dish) {
+    log([{ dish: item, portions: defaultRatio(item.id, item.estimate.servingGrams, servings) }], false);
+  }
   function log(items: { dish: Dish; portions: number }[], openDiary = true) {
     const logDate = campusDate(new Date());
     const added: DiaryEntry[] = items.map(({ dish: item, portions }) => ({
@@ -344,7 +355,7 @@ export function Prototype({
           releasedAt={releasedAt}
           ratings={ratings}
           upcomingFavorites={upcomingFavorites}
-          quickLog={(item) => log([{ dish: item, portions: 1 }], false)}
+          quickLog={quick}
           focus={focus}
           featured={picks}
           slotImages={slotImages}
@@ -400,12 +411,20 @@ export function Prototype({
             onFavorite={toggle}
             onDish={setDish}
             build={() => openPlate(date, initialMeal)}
-            onLog={(item) => log([{ dish: item, portions: 1 }], false)}
+            onLog={quick}
           />
         </>
       )}
       {screen === 'planner' && (
         <Planner
+          foods={data.foods ?? []}
+          update={(foods) => store({ ...data, foods })}
+          log={(food, portions) => {
+            const entry = outsideEntry(food, diaryDate, portions, crypto.randomUUID());
+            store({ ...data, entries: [...data.entries, entry] });
+            setUndoIds([entry.id]);
+            setFeedback(food.name + ' logged · ' + diaryDate);
+          }}
           entries={data.entries}
           date={diaryDate}
           setDate={setDiaryDate}
@@ -420,6 +439,8 @@ export function Prototype({
       )}
       {screen === 'plate' && (
         <PlateBuilder
+          servings={servings}
+          remember={remember}
           menu={browsing}
           date={date}
           today={day.today}
@@ -510,6 +531,10 @@ export function Prototype({
       )}
       {dish && (
         <Detail
+          key={dish.id}
+          today={today}
+          servings={servings}
+          remember={remember}
           dish={dish}
           favorite={preferences.favoriteIds.includes(dish.id)}
           close={() => setDish(undefined)}

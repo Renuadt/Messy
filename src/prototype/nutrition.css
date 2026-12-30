@@ -1,0 +1,228 @@
+.outside,
+.measure,
+.evidence {
+  overflow-wrap: anywhere;
+}
+.outside {
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--secondary);
+}
+.outside form,
+.measure[open] {
+  background: var(--soft);
+  border-radius: 18px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.outside summary,
+.measure summary,
+.evidence summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+  min-height: 42px;
+  padding: 11px 0;
+  color: var(--secondary);
+}
+.outside article {
+  padding: 10px 0;
+}
+.outside article strong {
+  display: block;
+}
+.label-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0;
+}
+.label-fields label,
+.outside label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-size: 14px;
+}
+.measure-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.measure-actions > button {
+  min-height: 44px;
+}
+.measure-actions .primary {
+  width: auto;
+}
+.evidence,
+.diary-entry > small,
+.measure {
+  display: block;
+  margin: 6px 0;
+  font-size: 13px;
+}
+.evidence a {
+  text-decoration: underline;
+  color: inherit;
+}
+.diary .diary-meals > .phase-card {
+  box-shadow: none;
+  background: transparent;
+  border: 0;
+  padding: 12px 4px;
+}
+.diary .diary-entry {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  padding-bottom: 10px;
+}
+.diary .macros small,
+.diary-progress .macros small {
+  display: block;
+  font-size: 12px;
+}
+.plate-picked {
+  flex-wrap: wrap;
+}
+.plate-picked > .measure,
+.plate-picked > .evidence {
+  flex-basis: 100%;
+}
+.projection {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.projection small {
+  display: block;
+}
+.hero-art img.food[title],
+.dish-photo img.food[title] {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #ffffff70;
+  box-shadow: 0 10px 22px #21182b26;
+}
+@media (max-width: 640px) {
+  .prototype .timing {
+    padding: 10px 14px 6px;
+    margin: 8px 0 12px;
+    border-radius: 20px;
+  }
+  .prototype .timing-row {
+    gap: 3px 8px;
+  }
+  .prototype .timing-row + .timing-row {
+    margin-top: 6px;
+    padding-top: 6px;
+  }
+  .timing .simulation {
+    margin: 0 0 3px;
+    font-size: 11px;
+  }
+  .timing .timing-row .next-link {
+    display: block;
+    min-height: 34px;
+    padding: 0;
+  }
+  .timing .peek summary {
+    min-height: 35px;
+    padding: 7px 0;
+  }
+  .timing .departure {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.25;
+  }
+  .timing-row progress {
+    height: 5px;
+  }
+  .timing .timing-row h2 {
+    margin: 0;
+    line-height: 1.1;
+  }
+  .timing .timing-row .service-count strong {
+    line-height: 1.1;
+  }
+  .diary .phase-heading {
+    flex-wrap: wrap;
+  }
+  .phase4 .measure input,
+  .phase4 .measure select,
+  .outside input {
+    font-size: 16px;
+  }
+}
+
+.energy-total {
+  display: grid;
+  align-content: center;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 12px;
+}
+.energy-total strong {
+  font-size: clamp(21px, 6vw, 32px);
+  letter-spacing: -0.05em;
+}
+.nutrition-empty {
+  margin-top: 16px;
+  border-left: 4px solid var(--secondary);
+  padding-left: 14px;
+}
+.nutrition-empty p {
+  margin: 4px 0;
+  color: var(--secondary);
+  font-size: 14px;
+}
+.diary-progress .summary {
+  flex-wrap: wrap;
+  row-gap: 12px;
+}
+.diary-progress .macros {
+  margin-top: 4px;
+  gap: 4%;
+}
+.diary-progress .macros > div {
+  min-width: 48px;
+}
+.diary-progress .macros small {
+  font-size: 11px;
+}
+@media (max-width: 375px) {
+  .energy-total {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 10px;
+  }
+  .diary-progress .summary > div + div {
+    flex-basis: 100%;
+  }
+}
+
+.label-mark {
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-weight: 700;
+}
+.food-library {
+  max-height: 310px;
+  overflow: auto;
+}
+.diary .outside {
+  border-color: color-mix(in srgb, currentColor 18%, transparent);
+}
+.evidence summary::first-letter {
+  text-transform: uppercase;
+}

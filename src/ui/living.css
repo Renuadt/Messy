@@ -486,8 +486,8 @@
     font-weight: 500;
     color: inherit;
   }
-  .prototype:has(input:focus, textarea:focus) .dock {
-    visibility: hidden;
+  html {
+    scroll-padding-bottom: calc(110px + env(safe-area-inset-bottom));
   }
 }
 @media (prefers-reduced-motion: no-preference) {
