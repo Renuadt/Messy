@@ -1,3 +1,4 @@
+import { equivalents } from '../data/cofid.ts';
 import { foods } from '../data/usda.ts';
 export const nutrientKeys = ['kcal', 'protein', 'carbs', 'fat'] as const;
 export type Nutrients = Record<(typeof nutrientKeys)[number], number | null>;
@@ -77,20 +78,23 @@ const direct = new Set([
   'vegetable sambhar',
   'veg sambhar',
 ]);
+export const allReferences = [...references, ...equivalents];
 export function matchNutrition(name: string, aliases: readonly string[] = []) {
   const labels = [name, ...aliases].map(normalize);
   const ids = new Set(labels.flatMap((label) => index.get(label) ?? []));
   const pending = labels.flatMap((label) => (Object.hasOwn(review, label) ? review[label]! : []));
-  const candidates = references.filter((item) => ids.has(item.id) || pending.includes(item.id));
+  const uk = equivalents.filter((item) => labels.includes(normalize(item.label)));
+  const candidates = [...references.filter((item) => ids.has(item.id) || pending.includes(item.id)), ...uk];
   // Image aliases can be broader than food equivalence. Do not fill modified preparations from them.
   const modified =
+    !uk.some((item) => normalize(item.label) === labels[0]) &&
     !index.has(labels[0]!) &&
     /\b(fried|steamed|sweetened|unsweetened|vegetable|veg|chicken|raw|cooked|roasted|boiled|sugar|masala)\b|[,+/&]/.test(
       labels[0]!,
     );
   const kind = !candidates.length
     ? 'unknown'
-    : modified || pending.length || ids.size !== 1
+    : modified || pending.length || ids.size + uk.length !== 1
       ? 'ambiguous'
       : direct.has(labels[0]!) || normalize(candidates[0]!.name) === labels[0]
         ? 'direct reference'

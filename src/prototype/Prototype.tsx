@@ -1,3 +1,5 @@
+import { commitPlate, conflict } from '../domain/mentor.ts';
+import type { Picked } from '../domain/mentor.ts';
 import { defaultRatio } from './Measures.tsx';
 import type { Serving } from './Measures.tsx';
 import { outsideEntry } from '../domain/servings.ts';
@@ -12,7 +14,7 @@ import './student.css';
 import { adminStorageKey } from '../storage/admin.ts';
 import { nutritionTotals } from '../domain/nutrition.ts';
 import { createDiningStore } from '../storage/dining.ts';
-import type { Dining, DiaryEntry } from '../storage/dining.ts';
+import type { Dining } from '../storage/dining.ts';
 import { createPreferencesStore } from '../storage/preferences.ts';
 import type { Preferences } from '../storage/preferences.ts';
 import { App } from '../ui/App.tsx';
@@ -30,6 +32,7 @@ import './prototype.css';
 import './personal.css';
 import '../ui/living.css';
 import './nutrition.css';
+import './mentor.css';
 
 const tabs = ['today', 'menu', 'planner', 'saved'] as const;
 type Tab = (typeof tabs)[number];
@@ -93,6 +96,7 @@ export function Prototype({
   const [selectedDate, setDate] = useState<string>();
   const [chosenDiaryDate, setDiaryDate] = useState<string>();
   const diaryDate = chosenDiaryDate ?? today;
+  const [usual, setUsual] = useState(false);
   const [initialMeal, setInitialMeal] = useState<string>();
   const day = diningDay(menu, now);
   const date =
@@ -126,6 +130,7 @@ export function Prototype({
     ? [...new Set(next.slot.entries.map((entry) => entry.dishId))]
         .filter((id) => preferences.favoriteIds.includes(id))
         .map((id) => dishFor(next.menu, id, next.slot.meal.id))
+        .filter((d) => !conflict(d, data.profile))
     : [];
   const slotImages = Object.fromEntries(
     day.slots.map((slot) => [
@@ -228,19 +233,9 @@ export function Prototype({
   function quick(item: Dish) {
     log([{ dish: item, portions: defaultRatio(item.id, item.estimate.servingGrams, servings) }], false);
   }
-  function log(items: { dish: Dish; portions: number }[], openDiary = true) {
+  function log(items: Picked[], openDiary = true) {
     const logDate = campusDate(new Date());
-    const added: DiaryEntry[] = items.map(({ dish: item, portions }) => ({
-      id: crypto.randomUUID(),
-      dishId: item.id,
-      name: item.name,
-      date: logDate,
-      meal: item.meal,
-      estimate: item.estimate,
-      portions,
-      note: '',
-      rating: null,
-    }));
+    const added = commitPlate(items, logDate, () => crypto.randomUUID());
     if (!added.length) return;
     store({ ...data, entries: [...data.entries, ...added] });
     setUndoIds(added.map(({ id }) => id));
@@ -263,7 +258,8 @@ export function Prototype({
     setReturnScreen(activeTab);
     navigate('profile');
   }
-  function openPlate(start: string, meal?: string) {
+  function openPlate(start: string, meal?: string, memory = false) {
+    setUsual(memory);
     setDate(start);
     setReturnScreen(activeTab);
     navigate('plate', meal);
@@ -337,6 +333,7 @@ export function Prototype({
       </div>
       {screen === 'today' && (
         <Today
+          dining={data}
           day={day}
           menu={menu}
           service={service}
@@ -417,6 +414,10 @@ export function Prototype({
       )}
       {screen === 'planner' && (
         <Planner
+          repeat={() => {
+            setTargetMenu(focusMenu);
+            openPlate(focus?.date ?? day.date, focus?.meal.id, true);
+          }}
           foods={data.foods ?? []}
           update={(foods) => store({ ...data, foods })}
           log={(food, portions) => {
@@ -429,7 +430,10 @@ export function Prototype({
           date={diaryDate}
           setDate={setDiaryDate}
           goals={data.profile?.goals}
-          build={() => openPlate(day.date, focus?.meal.id)}
+          build={() => {
+            setTargetMenu(focusMenu);
+            openPlate(focus?.date ?? day.date, focus?.meal.id);
+          }}
           save={(entry) => {
             store({ ...data, entries: data.entries.map((item) => (item.id === entry.id ? entry : item)) });
             setDiaryDate(entry.date);
@@ -439,6 +443,11 @@ export function Prototype({
       )}
       {screen === 'plate' && (
         <PlateBuilder
+          key={browsing.id + date}
+          data={data}
+          favorites={preferences.favoriteIds}
+          startUsual={usual}
+          savePlans={(plates) => store({ ...data, plates })}
           servings={servings}
           remember={remember}
           menu={browsing}
@@ -452,6 +461,33 @@ export function Prototype({
       {screen === 'profile' && (
         <>
           <Profile
+            servings={servings}
+            dishes={allDishes}
+            forget={(id) => remember(id)}
+            erase={(all) => {
+              if (!all) {
+                store({ ...data, profile: null, onboardingSeen: true });
+                navigate(returnScreen);
+                return;
+              }
+              const cleared = { profile: null, entries: [], onboardingSeen: true };
+              const prefs = { favoriteIds: [], notes: [] };
+              try {
+                savePersonalBackup(window.localStorage, {
+                  format: 'messy-personal-v1',
+                  preferences: prefs,
+                  dining: cleared,
+                });
+                setData(cleared);
+                setPreferences(prefs);
+                setUndoIds([]);
+                setFeedback('Personal data deleted');
+                setFailed(false);
+                navigate('today');
+              } catch {
+                setFailed(true);
+              }
+            }}
             initial={data.profile}
             save={(profile) => {
               store({ ...data, profile, onboardingSeen: true });
@@ -517,7 +553,15 @@ export function Prototype({
       {foodCredits.length > 0 && (
         <footer className="food-credits">
           <details>
-            <summary>Food photo credits</summary>
+            <summary>Food and nutrition credits</summary>
+            <p>
+              USDA FoodData Central · Public Health England, CoFID 2021 © Crown copyright. Contains public
+              sector information licensed under the{' '}
+              <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">
+                Open Government Licence v3.0
+              </a>
+              .
+            </p>
             <ul>
               {foodCredits.map((credit) => (
                 <li key={credit.sourceUrl}>

@@ -1,3 +1,4 @@
+import { recipeImport } from '../src/domain/nutrition-record.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -127,4 +128,24 @@ test('profile limits, old backups and saved plates survive offline storage', () 
   assert.ok(store.save(mergePersonalBackup(legacy, updated).dining));
   assert.deepEqual(store.load().plates, updated.dining.plates);
   assert.equal(store.load().profile?.name, 'Adi');
+});
+
+test('CoFID homemade equivalents keep incompatible carbohydrate values unknown', () => {
+  const korma = estimateFor('Chicken Korma');
+  assert.equal(korma.values.kcal, 127);
+  assert.equal(korma.values.carbs, null);
+  assert.equal(estimateFor('Gulab Jamun').values.kcal, 273);
+  assert.equal(sourceKind('Chicken Korma', korma), 'approved equivalent');
+  assert.equal(estimateFor('Vegetable korma').values.kcal, null);
+});
+test('reviewed recipe imports validate yield, serving evidence and provenance', () => {
+  const input = {
+    dishId: 'example',
+    source: { name: 'Test only', url: 'https://example.org' },
+    portionNote: 'Unit test',
+    recipe: { ingredients: [{ dishId: 'rice', grams: 20 }], servingGrams: 30, cookedGrams: 40 },
+  };
+  assert.deepEqual(recipeImport.parse(input), input);
+  assert.throws(() => recipeImport.parse({ ...input, portionNote: '' }));
+  assert.throws(() => recipeImport.parse({ ...input, recipe: { ...input.recipe, cookedGrams: 10 } }));
 });

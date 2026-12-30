@@ -15,6 +15,30 @@ interface Asset {
 // Bundle licensed files locally for offline use. Record the original source and license here.
 const assets: Asset[] = [
   {
+    file: 'steam-rice.webp',
+    thumbnail: 'steam-rice-small.webp',
+    names: ['Steam Rice', 'Steamed rice'],
+    attribution: {
+      kind: 'licensed',
+      creator: 'Ananth Pattabiraman',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Cooked_Rice.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    },
+  },
+  {
+    file: 'plain-curd.webp',
+    thumbnail: 'plain-curd-small.webp',
+    names: ['Curd'],
+    attribution: {
+      kind: 'licensed',
+      creator: 'Alabama Extension · Janet Guynn',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Plain_Yogurt.jpg',
+      license: 'CC0 1.0',
+      licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    },
+  },
+  {
     file: 'chicken.webp',
     thumbnail: 'chicken-small.webp',
     names: ['Hyderabadi Murgh dum Biryani', 'Chicken Biryani', 'Chicken Dum Biryani'],

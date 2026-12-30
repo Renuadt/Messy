@@ -1,3 +1,4 @@
+import { sourceKind } from '../domain/mentor.ts';
 import { MeasurePicker, weightText, defaultRatio } from './Measures.tsx';
 import type { ServingProps } from './Measures.tsx';
 import { resolveFoodImage } from './food-catalog.ts';
@@ -128,7 +129,10 @@ export function Detail({
           )}
           {source && dish.estimate.confidence !== 'unknown' ? (
             <details className="evidence">
-              <summary>Source · per {dish.estimate.servingGrams} g · campus portions vary</summary>
+              <summary>
+                {sourceKind(dish.originalName, dish.estimate)} · per {dish.estimate.servingGrams} g · campus
+                portions vary
+              </summary>
               <small>
                 {dish.estimate.confidence === 'measured'
                   ? 'Measured values'

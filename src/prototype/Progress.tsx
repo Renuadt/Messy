@@ -5,7 +5,9 @@ import { Icon } from './Art.tsx';
 
 export const nutrientLabels = { kcal: 'Energy', protein: 'Protein', carbs: 'Carbs', fat: 'Fat' };
 export const nutrientValue = (value: number | null, unit: string) =>
-  value === null ? '—' : '~' + Math.round(value).toLocaleString('en-IN') + ' ' + unit;
+  value === null
+    ? '—'
+    : '~' + value.toLocaleString('en-IN', { maximumFractionDigits: unit === 'g' ? 1 : 0 }) + ' ' + unit;
 
 export function Progress({
   values,

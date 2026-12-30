@@ -1,3 +1,5 @@
+import type { Menu } from '../domain/menu.ts';
+import type { Serving } from './Measures.tsx';
 import { useState } from 'react';
 import { emptyProfile } from '../storage/dining.ts';
 import type { Profile as ProfileData } from '../storage/dining.ts';
@@ -6,11 +8,19 @@ import { nutrientKeys } from '../domain/nutrition.ts';
 import { nutrientLabels } from './Progress.tsx';
 
 export function Profile({
+  servings,
+  dishes,
+  forget,
+  erase,
   initial,
   save,
   leave,
 }: {
   initial: ProfileData | null;
+  servings: Serving[];
+  dishes: Menu['dishes'];
+  forget: (id: string) => void;
+  erase: (all: boolean) => void;
   save: (value: ProfileData) => void;
   leave: () => void;
 }) {
@@ -30,10 +40,20 @@ export function Profile({
       <form
         onSubmit={(event) => {
           event.preventDefault();
-          save(profile);
+          save({ ...profile, name: profile.name?.trim() });
         }}
       >
         <section className="phase-card settings">
+          <label>
+            Preferred name
+            <input
+              placeholder="Optional"
+              autoComplete="given-name"
+              maxLength={40}
+              value={profile.name ?? ''}
+              onChange={(e) => setProfile({ ...profile, name: e.target.value })}
+            />
+          </label>
           <h2>Appearance</h2>
           <div className="appearance" role="group" aria-label="Appearance">
             {['system', 'light', 'dark'].map((mode) => (
@@ -158,6 +178,44 @@ export function Profile({
           </button>
         </div>
       </form>
+      <details className="memory">
+        <summary>My servings · {servings.length}</summary>
+        <p>Set grams or a household measure in a dish or plate. Use &amp; save makes it your default.</p>
+        {servings.map((s) => (
+          <div className="heading" key={s.id}>
+            <span>
+              {dishes[s.id]?.name ?? s.id} · {s.amount} {s.measure.unit} (
+              {Number((s.amount * s.measure.grams).toFixed(2))} g)
+            </span>
+            <button className="phase-button" onClick={() => forget(s.id)}>
+              Reset
+            </button>
+          </div>
+        ))}
+      </details>
+      <details className="memory">
+        <summary>Manage local data</summary>
+        <p>Export a backup below before deleting. Appearance and local menu versions are kept.</p>
+        <button
+          className="phase-button"
+          onClick={() =>
+            confirm('Delete your profile, goals and walking preferences? Keep your diary and saved foods.') &&
+            erase(false)
+          }
+        >
+          Delete profile
+        </button>
+        <button
+          className="delete-plan"
+          onClick={() =>
+            confirm(
+              'Permanently erase this profile, diary, favorites, notes, personal foods, portions and plates on this device?',
+            ) && erase(true)
+          }
+        >
+          Delete all dining data
+        </button>
+      </details>
     </main>
   );
 }

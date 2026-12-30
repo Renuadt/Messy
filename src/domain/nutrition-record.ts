@@ -39,6 +39,12 @@ export const recipeSchema = z
     'Combine duplicate ingredients',
   );
 
+export const recipeImport = z.strictObject({
+  dishId: z.string().min(1),
+  recipe: recipeSchema,
+  source: z.strictObject({ name: z.string().trim().min(1), url: z.url({ protocol: /^https$/ }) }),
+  portionNote: z.string().trim().min(1).max(240),
+});
 export type Recipe = z.infer<typeof recipeSchema>;
 
 export function calculateRecipe(

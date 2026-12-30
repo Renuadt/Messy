@@ -16,7 +16,10 @@ export function PersonalData({
   return (
     <section className="phase-card personal-backup">
       <h2>Private backup</h2>
-      <p>Export your profile, saved dishes, notes, and diary as a private JSON file.</p>
+      <p>
+        Export your profile, servings, plates, private foods, saved dishes, notes and diary as a private JSON
+        file.
+      </p>
       <div className="today-actions">
         <button
           className="phase-button"

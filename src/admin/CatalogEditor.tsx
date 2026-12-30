@@ -3,9 +3,9 @@ import { diets } from '../domain/menu.ts';
 import { catalogRecordSchema, foodIdentity } from '../domain/catalog.ts';
 import type { CatalogRecord } from '../domain/catalog.ts';
 import { nutrientKeys, unknownNutrients } from '../domain/nutrition.ts';
-import { matchNutrition, references } from '../domain/nutrition.ts';
+import { matchNutrition, allReferences as references } from '../domain/nutrition.ts';
 import type { NutritionEstimate } from '../domain/nutrition.ts';
-import { calculateRecipe, recipeSchema } from '../domain/nutrition-record.ts';
+import { calculateRecipe, recipeSchema, recipeImport } from '../domain/nutrition-record.ts';
 import { dedicatedImages } from '../prototype/food-catalog.ts';
 
 type Ingredient = {
@@ -74,8 +74,8 @@ export function CatalogEditor({
     };
   }
   const match = matchNutrition(record.name, aliases.split('\n'));
-  function applyReference(id: number) {
-    const item = references.find((r) => r.id === id);
+  function applyReference(id: number | string) {
+    const item = references.find((r) => String(r.id) === String(id));
     if (!item) return;
     setRecord({ ...record, estimate: item.estimate });
     setMode('reference estimate');
@@ -127,8 +127,45 @@ export function CatalogEditor({
           }
         }}
       >
+        <details>
+          <summary>Load an owner-reviewed SRM recipe</summary>
+          <p>
+            Check the dish, source, preparation and edible weights. Loading fills the form only. Calculate and
+            review before saving.
+          </p>
+          <label>
+            Recipe JSON
+            <input
+              type="file"
+              accept=".json"
+              onChange={async (e) => {
+                const file = e.target.files?.[0];
+                e.target.value = '';
+                if (!file) return;
+                try {
+                  if (file.size > 64000) throw Error('Choose a recipe under 64 KB.');
+                  const input = recipeImport.parse(JSON.parse(await file.text()));
+                  if (input.dishId !== record.id || !editing)
+                    throw Error('Open the matching saved dish before loading its recipe.');
+                  if (input.recipe.ingredients.some((i) => !ingredients.some((d) => d.id === i.dishId)))
+                    throw Error('Resolve missing or unsourced ingredients in the catalog first.');
+                  setMode('recipe estimate');
+                  setItems(input.recipe.ingredients.map((i) => ({ ...i, grams: String(i.grams) })));
+                  setServing(String(input.recipe.servingGrams));
+                  setYield(String(input.recipe.cookedGrams));
+                  setSource(input.source);
+                  setRecord({ ...record, portionNote: input.portionNote });
+                  setError('');
+                  setPreview(undefined);
+                } catch (cause) {
+                  setError(cause instanceof Error ? cause.message : 'Invalid recipe');
+                }
+              }}
+            />
+          </label>
+        </details>
         <details open={mode === 'unknown' && match.candidates.length > 0}>
-          <summary>Local USDA references · {match.kind}</summary>
+          <summary>Local nutrition references · {match.kind}</summary>
           <p>Review preparation and ingredients before accepting. Skip to leave nutrition unknown.</p>
           {match.candidates.map((item) => (
             <button
@@ -142,7 +179,7 @@ export function CatalogEditor({
           ))}
           <label>
             Find a reference or recipe ingredient (per 100 g)
-            <select value="" onChange={(e) => applyReference(Number(e.target.value))}>
+            <select value="" onChange={(e) => applyReference(e.target.value)}>
               <option value="">Select only a verified match</option>
               {references.map((item) => (
                 <option key={item.id} value={item.id}>

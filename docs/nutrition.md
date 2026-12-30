@@ -22,3 +22,9 @@ The extractor targets the quoted food and food_nutrient CSV fields of these two 
 4. Review and export the version. Later catalog edits do not recalculate old diary entries. Personal label foods and saved measures travel only in the personal backup. A household unit requires your own grams per unit. Saved portions apply to that dish in detail, plate and quick logging. Editing a label affects future logs only.
 
 For the archive browser smoke test, run npm run build:preview and npm run preview. With Chrome and playwright-core available, run node tests/nutrition-preview.cjs http://127.0.0.1:4173/ in another terminal. Screenshots are optional via the ART directory environment variable.
+
+## Phase 10 additions
+
+[Public Health England CoFID 2021](https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid), © Crown copyright. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). See src/data/cofid.ts for the two reviewed homemade equivalents from 1.3 Proximates (19-565 and 11-1081). Carbs omitted because of the different measurement basis. No AUSNUT records imported.
+
+For a documented campus recipe, open the existing catalog dish, then Load an owner-reviewed SRM recipe. Supply a JSON object with dishId, portionNote (serving basis and review date), source ({name, url} with an HTTPS URL), and recipe ({servingGrams, cookedGrams, ingredients}). Each ingredient requires a sourced catalog dishId and grams, with optional ediblePercent and state (raw, cooked, as supplied). Use only approved records and public source links. Calculate, review the result and save. The file does not authenticate its author.

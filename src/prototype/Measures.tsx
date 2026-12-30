@@ -1,3 +1,4 @@
+import { sourceKind } from '../domain/mentor.ts';
 import { useState } from 'react';
 import type { Dining, DiaryEntry } from '../storage/dining.ts';
 import { portionRatio } from '../domain/servings.ts';
@@ -11,12 +12,13 @@ export function defaultRatio(id: string, basis: number | null, servings: Serving
   return ratio <= 100000 ? ratio : 1;
 }
 export function MeasurePicker({
+  short,
   id,
   basis,
   set,
   servings,
   remember,
-}: { id: string; basis: number; set: (value: number) => void } & ServingProps) {
+}: { short?: boolean; id: string; basis: number; set: (value: number) => void } & ServingProps) {
   const saved = servings.find((s) => s.id === id);
   const [unit, unitTo] = useState<Measure['unit']>(saved?.measure.unit ?? 'g');
   const [grams, weight] = useState(saved && saved.measure.unit !== 'g' ? String(saved.measure.grams) : '');
@@ -32,7 +34,7 @@ export function MeasurePicker({
   const [notice, message] = useState('');
   return (
     <details className="measure" onChange={() => message('')}>
-      <summary>Adjust grams or household measure</summary>
+      <summary>{short ? 'Portion' : 'Adjust grams or household measure'}</summary>
       <div className="label-fields">
         <label>
           Quantity
@@ -117,14 +119,27 @@ export function MeasurePicker({
 export function weightText(basis: number | null, ratio: number) {
   return basis ? Number((basis * ratio).toFixed(2)) + ' g' : Number(ratio.toFixed(2)) + ' × portion';
 }
-export function Evidence({ estimate }: { estimate: DiaryEntry['estimate'] }) {
+export function Evidence({
+  estimate,
+  name,
+  short,
+}: {
+  short?: boolean;
+  name: string;
+  estimate: DiaryEntry['estimate'];
+}) {
   if (estimate.confidence === 'unknown')
     return <small>No sourced values · excluded from nutrition totals.</small>;
   return (
     <details className="evidence">
       <summary>
-        {estimate.confidence} · per {estimate.servingGrams} g
+        {short ? 'Source' : sourceKind(name, estimate) + ' · per ' + estimate.servingGrams + ' g'}
       </summary>
+      {short && (
+        <p>
+          {sourceKind(name, estimate)} · per {estimate.servingGrams} g
+        </p>
+      )}
       {estimate.source ? (
         <>
           <a href={estimate.source.url}>{estimate.source.name}</a>

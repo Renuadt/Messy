@@ -1,3 +1,4 @@
+import { MessMemory } from './PlateTools.tsx';
 import { Outside } from './Outside.tsx';
 import { Evidence, weightText } from './Measures.tsx';
 import type { ComponentProps } from 'react';
@@ -93,6 +94,7 @@ function EditEntry({
 }
 
 export function Planner({
+  repeat,
   foods,
   update,
   log,
@@ -104,6 +106,7 @@ export function Planner({
   remove,
   build,
 }: {
+  repeat: () => void;
   entries: DiaryEntry[];
   date: string;
   goals?: Profile['goals'];
@@ -137,7 +140,19 @@ export function Planner({
         />
       </label>
       <div className="plan-grid">
-        <Progress {...nutritionTotals(current)} goals={goals} />
+        <div>
+          <Progress {...nutritionTotals(current)} goals={goals} />
+          <div className="recap">
+            <span>
+              {current.length} {current.length === 1 ? 'food' : 'foods'} · {meals.length}{' '}
+              {meals.length === 1 ? 'meal group' : 'meal groups'}
+            </span>
+            <button className="phase-button" onClick={repeat}>
+              My usual ↗
+            </button>
+          </div>
+          <MessMemory entries={entries} />
+        </div>
         <div className="diary-meals">
           <Outside {...{ foods, entries, date, update, log }} />
           {!current.length && (
@@ -183,7 +198,7 @@ export function Planner({
                           Edit
                         </button>
                       </div>
-                      <Evidence estimate={entry.estimate} />
+                      <Evidence name={entry.name} estimate={entry.estimate} />
                       {entry.note && editing !== entry.id && <p className="entry-note">{entry.note}</p>}
                       {editing === entry.id && (
                         <>

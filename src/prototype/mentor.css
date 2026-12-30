@@ -1,0 +1,461 @@
+.welcome,
+.pick,
+.mentor-note,
+.repeat,
+.compare,
+.recap,
+.memory,
+.plate-options {
+  overflow-wrap: anywhere;
+}
+.mentor-note,
+.memory,
+.usual,
+.compare,
+.plate-options,
+.plate-selection {
+  margin: 16px 0;
+}
+.mentor-note,
+.memory {
+  border-block: 1px solid var(--line, #d9d2da);
+  padding: 6px 0;
+}
+.mentor-note summary,
+.memory summary,
+.plate-options summary {
+  padding: 14px 0;
+  cursor: pointer;
+  font-weight: 700;
+}
+.mentor-note summary span {
+  float: right;
+  color: var(--secondary);
+  font-size: 13px;
+}
+.mentor-note > button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 14px;
+  padding: 10px 0;
+  width: 100%;
+}
+.mentor-note > button span {
+  flex: 1;
+}
+.mentor-note small,
+.compare small,
+.repeat small,
+.memory small,
+.pick small,
+.plate-selection > small,
+.plate-options > small {
+  display: block;
+  color: var(--secondary);
+  line-height: 1.4;
+  font-size: 13px;
+}
+.mentor-note .food,
+.pick .food,
+.plate-options .food,
+.pair .food {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+.mentor-note .food-placeholder,
+.pair .food-placeholder,
+.pick .food-placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+}
+.mentor-note .food,
+.pick .food,
+.pair .food {
+  box-shadow: 0 4px 9px #2612311c;
+}
+.mode-line {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--soft);
+  border-radius: 18px;
+  margin: 10px 0 18px;
+}
+.mode-line button {
+  flex: 1;
+  min-height: 44px;
+  font-weight: 650;
+  font-size: 14px;
+  border-radius: 15px;
+}
+.mode-line [aria-pressed='true'] {
+  background: var(--action);
+  color: var(--action-text);
+}
+.plate-builder .plate-selection {
+  border-radius: 24px;
+  padding: 16px;
+  background: var(--surface);
+  box-shadow: var(--elevation);
+  min-width: 0;
+}
+.plate-builder .plate-selection h2,
+.compare h2,
+.usual h2,
+.plate-options h2 {
+  font-size: 23px;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+.plate-options {
+  min-width: 0;
+  padding: 6px;
+}
+.plate-options .menu-dish {
+  padding: 9px 0;
+}
+.plate-options .dish-open {
+  overflow-wrap: anywhere;
+}
+.plate-builder .pick {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) 42px;
+  gap: 3px 10px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line, #ded9e2);
+}
+.pick > .food,
+.pick > .label-mark {
+  grid-row: 1/3;
+}
+.pick > button {
+  min-height: 42px;
+}
+.pick > .stepper,
+.pick > input {
+  grid-column: 2/-1;
+  justify-self: start;
+}
+.plate-builder input[type='range'] {
+  width: 100%;
+  min-height: 36px;
+  cursor: pointer;
+  accent-color: var(--action);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.pick > .measure,
+.pick > .evidence,
+.pick > small {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.pick summary {
+  min-height: 36px;
+  padding: 9px 0;
+  font-size: 13px;
+}
+.pick > .measure[open] {
+  margin-bottom: 8px;
+}
+.plate-selection .projection {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.lens {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  margin: 12px 0;
+  background: var(--soft);
+  border-radius: 16px;
+  padding: 4px;
+}
+.lens button {
+  border-radius: 13px;
+  min-width: 0;
+  padding: 7px 2px;
+}
+.lens button[aria-pressed='true'] {
+  background: var(--action);
+  color: var(--action-text);
+}
+.plate-selection .lens small {
+  display: block;
+  color: inherit;
+  font-size: 11px;
+  margin: 2px 0;
+}
+.lens strong {
+  display: block;
+  font-size: clamp(13px, 3.7vw, 17px);
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+.barline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  margin: 9px 0;
+}
+.barline span {
+  min-width: 46px;
+}
+.barline div {
+  flex: 1;
+  height: 8px;
+  border-radius: 8px;
+  background: var(--soft);
+  overflow: hidden;
+}
+.barline i {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: #9074db;
+}
+.barline + .barline i {
+  background: #7aab47;
+}
+.plate-selection .primary,
+.compare .primary {
+  width: 100%;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.pair > div {
+  display: grid;
+  justify-items: center;
+  background: var(--soft);
+  border-radius: 24px;
+  gap: 4px;
+  padding: 12px;
+  min-width: 0;
+  text-align: center;
+}
+.pair > div + div {
+  background: var(--positive);
+}
+.pair .food {
+  width: min(100%, 108px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.phase4 .pair select {
+  font-weight: 700;
+  font-size: 16px;
+  padding: 4px;
+  border: 0;
+  color: inherit;
+  max-width: 100%;
+  background: var(--surface);
+}
+.difference > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 0;
+  text-align: center;
+  border-top: 1px solid var(--line, #ddd7dd);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.difference span {
+  font-size: 13px;
+}
+.compare p,
+.usual p {
+  line-height: 1.45;
+}
+.repeat,
+.recap {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 0;
+}
+.repeat,
+.history-list article {
+  border-top: 1px solid var(--line, #ddd7dd);
+}
+.repeat > div:last-child {
+  flex: none;
+  text-align: center;
+}
+.delete-plan {
+  color: var(--danger);
+  min-height: 44px;
+  display: block;
+  padding: 0 10px;
+}
+.history-list {
+  max-height: 340px;
+  overflow: auto;
+}
+.history-list article {
+  padding: 12px 0;
+}
+.history-list p {
+  margin: 4px 0;
+}
+.recap {
+  font-size: 14px;
+}
+@media (min-width: 900px) {
+  .phase4.plate-builder {
+    max-width: 1050px;
+  }
+  .plate-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 36px;
+    align-items: start;
+  }
+  .plate-builder :is(.compare, .usual) {
+    max-width: 680px;
+    margin: auto;
+  }
+  .plate-builder .mode-line {
+    max-width: 480px;
+  }
+}
+@media (max-width: 374px) {
+  .plate-builder .plate-selection {
+    padding: 12px;
+  }
+  .lens {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pair > div {
+    padding: 8px;
+  }
+  .mentor-note summary span {
+    float: none;
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .barline i {
+    transition: transform 0.18s ease;
+  }
+  .lens strong,
+  .pick,
+  .compare,
+  .usual,
+  .mentor-note[open] > button {
+    animation: mentor-in 0.18s ease-out;
+  }
+  @keyframes mentor-in {
+    from {
+      opacity: 0.6;
+      transform: translateY(3px);
+    }
+  }
+}
+
+.plate-selection .projection .lens button {
+  display: grid;
+  justify-items: center;
+  grid-template-columns: 100%;
+  gap: 1px;
+  align-content: center;
+  line-height: 1.3;
+}
+.plate-selection .lens strong {
+  font-size: clamp(12px, 3.4vw, 16px);
+  letter-spacing: -0.05em;
+}
+.plate-builder .pick {
+  grid-template-columns: 54px minmax(0, 1fr) minmax(0, 1fr) 36px;
+  gap: 0 8px;
+  padding: 7px 0;
+}
+.pick > div:not(.stepper) {
+  grid-column: 2/4;
+}
+.pick > .measure:not([open]) {
+  grid-column: 2/3;
+}
+.pick > .measure:not([open]) + .evidence:not([open]) {
+  grid-column: 3/-1;
+}
+.pick > .measure,
+.pick > .evidence {
+  align-self: start;
+}
+.pick > .measure summary,
+.pick > .evidence summary {
+  padding: 7px 0;
+  min-height: 32px;
+}
+.pick > .food {
+  height: 52px;
+  width: 52px;
+}
+.pick .measure[open],
+.pick .evidence[open] {
+  grid-column: 1/-1;
+}
+.plate-builder .pick > .stepper {
+  width: max-content;
+}
+.plate-builder .pick small {
+  margin: 0;
+}
+.pair small b {
+  display: block;
+}
+.pair .food {
+  max-width: 88px;
+}
+.repeat .food-stack {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+}
+.repeat .food-stack:empty {
+  display: none;
+}
+
+.repeat .food-stack + div {
+  flex: 1;
+}
+.food-stack .food,
+.history-list .food {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+}
+.food-stack .food + .food {
+  margin-top: -14px;
+  margin-left: 12px;
+}
+.history-list .food {
+  float: left;
+  margin-right: 12px;
+}
+.history-list article {
+  display: flow-root;
+}
+.food[src*='steam-rice'] {
+  object-position: 34% center;
+}
+@media (min-width: 376px) and (max-width: 640px) {
+  .plate-selection .lens strong {
+    font-size: 13px;
+  }
+}

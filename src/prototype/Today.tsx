@@ -1,3 +1,5 @@
+import { contribution, startingPortion, sourceKind } from '../domain/mentor.ts';
+import type { Dining } from '../storage/dining.ts';
 import { resolveFoodImage } from './food-catalog.ts';
 import { MenuNotice } from '../ui/MenuNotice.tsx';
 import { useEffect, useRef, useState } from 'react';
@@ -13,6 +15,7 @@ import { Progress } from './Progress.tsx';
 import type { nutritionTotals } from '../domain/nutrition.ts';
 
 interface Props {
+  dining: Dining;
   day: ReturnType<typeof diningDay>;
   menu: Menu;
   releasedAt?: string;
@@ -38,6 +41,7 @@ interface Props {
 }
 
 export function Today({
+  dining,
   day,
   menu,
   releasedAt,
@@ -90,6 +94,7 @@ export function Today({
     <main className="today-screen phase4" id="content" tabIndex={-1}>
       <div className="welcome">
         Good {hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening'}
+        {profile?.name && ', ' + profile.name}
         <span>.</span>
       </div>
       <div className="today-meta">
@@ -248,6 +253,29 @@ export function Today({
         )}
         <ShareMenu menu={menu} date={day.date} />
       </div>
+      {focus && featured.length > 0 && (
+        <details className="mentor-note" open={!!profile?.name}>
+          <summary>
+            <strong>{focus.meal.label} picks</strong>
+            <span>Why these dishes?</span>
+          </summary>
+          {featured.map(({ dish, reason }) => (
+            <button key={dish.id} onClick={() => showDish(dish)}>
+              <Food dish={dish} thumbnail />
+              <span>
+                <strong>{dish.name}</strong>
+                <small>
+                  {reason} {contribution(dish, dining, startingPortion(dish, dining), day.today)}
+                </small>
+                {dish.estimate.confidence !== 'unknown' && (
+                  <small>{sourceKind(dish.originalName, dish.estimate)}</small>
+                )}
+              </span>
+              <Icon name="up" size={16} />
+            </button>
+          ))}
+        </details>
+      )}
       {recent.length > 0 && (
         <button className="recent-log" onClick={showDiary}>
           <strong>Logged today ↗</strong>
