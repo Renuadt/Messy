@@ -9,6 +9,7 @@ import { campusDate } from './domain/schedule.ts';
 import { isEffective } from './domain/student-service.ts';
 
 const publicSite = import.meta.env.VITE_PUBLIC_RELEASE === '1';
+const rehearsal = !publicSite && import.meta.env.VITE_ARCHIVE_PREVIEW === '1';
 const Admin = publicSite
   ? null
   : lazy(() => import('./admin/Admin.tsx').then((module) => ({ default: module.Admin })));
@@ -17,7 +18,7 @@ const query = new URLSearchParams(location.search);
 
 async function bootstrap() {
   try {
-    if (Admin && query.has('admin')) {
+    if (!rehearsal && Admin && query.has('admin')) {
       root.render(
         <StrictMode>
           <Suspense fallback={<main className="page">Opening menu management…</main>}>
@@ -27,11 +28,11 @@ async function bootstrap() {
       );
     } else {
       const archive = loadHistoricalSample();
-      const release = await loadPublicMenu();
+      const release = rehearsal ? { snapshots: [], publishedAt: null } : await loadPublicMenu();
       let published = release.snapshots;
       let releasedAt = release.publishedAt ?? undefined;
       try {
-        const local = publicSite ? [] : loadAdmin().snapshots;
+        const local = publicSite || rehearsal ? [] : loadAdmin().snapshots;
         if (local.length) {
           published = local;
           releasedAt = undefined;
@@ -62,6 +63,7 @@ async function bootstrap() {
       }
       root.render(
         <StrictMode>
+          {rehearsal && <aside className="archive-rehearsal">iPhone test preview · October 2026 archive · Historical menu</aside>}
           <Prototype
             menu={menu}
             releasedAt={releasedAt}

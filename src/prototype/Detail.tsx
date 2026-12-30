@@ -1,3 +1,4 @@
+import { resolveFoodImage } from './food-catalog.ts';
 import { useEffect, useRef, useState } from 'react';
 import { nutritionTotals, nutrientKeys } from '../domain/nutrition.ts';
 import { Flourish, Food, Icon } from './Art.tsx';
@@ -86,6 +87,7 @@ export function Detail({
         </div>
         <section className="sheet phase4">
           <h1 id="dish-name">{dish.name}</h1>
+          {resolveFoodImage(dish.imageKey ?? dish.name)?.category && <small>Representative category photo</small>}
           <p>{dietLabels[dish.diet]} · Check ingredients with dining staff if you have restrictions.</p>
           <div className="quantity">
             <span>

@@ -75,10 +75,23 @@ const spellings: Record<string, string> = {
   raitha: 'raita',
   daal: 'dal',
   dhal: 'dal',
+  sambhar: 'sambar',
+  sambaar: 'sambar',
+  chapathi: 'chapati',
+  chapatti: 'chapati',
+  idly: 'idli',
+  pappya: 'papaya',
+  pickel: 'pickle',
+  pikcle: 'pickle',
+  pulav: 'pulao',
+  pulaav: 'pulao',
+  wada: 'vada',
+  cooffee: 'coffee',
 };
 
 export function normalizeDishName(name: string) {
   return name
+    .replace(/\((?:ni|si|for veg)\)/gi, ' ')
     .normalize('NFKD')
     .toLowerCase()
     .replace(/\p{M}/gu, '')
@@ -101,10 +114,47 @@ const dedicated = new Map(
   ),
 );
 
+// The first matching family wins for multi-part menu descriptions.
+const families: [string, string, string[]][] = [
+  ['Plain idli', 'Idli', ['idli']],
+  ['Upma', 'Upma', ['upma']],
+  ['Chapati', 'Flatbread', ['chapati', 'phulka']],
+  ['Aloo Paratha (NI)', 'Paratha', ['paratha']],
+  ['Sambar', 'Sambar', ['sambar']],
+  ['Tomato Rasam', 'Rasam', ['rasam']],
+  ['Tomato Chutney', 'Chutney', ['chutney']],
+  ['Mango pickle', 'Pickle', ['pickle']],
+  ['Papad', 'Papad', ['appalam', 'papad']],
+  ['Green Salad (NI)', 'Salad', ['salad']],
+  ['Mix Veg Pulao', 'Pulao', ['pulao']],
+  ['Tamarind Rice', 'Seasoned rice', ['curry leaf rice']],
+  ['Kadhai Paneer (for Veg)', 'Paneer curry', ['paneer', 'methi chaman']],
+  ['Chicken curry', 'Chicken curry', ['chicken curry', 'kodi curry', 'murgh', 'kodi']],
+  ['Aloo Bonda', 'Fried snacks', ['bonda', 'punugulu']],
+  ['Yellow Dal', 'Dal', ['pappu', 'chanadal', 'masoor', 'musoor']],
+  ['Beetroot Poriyal', 'Poriyal', ['poriyal']],
+  [
+    'Vegetable curry',
+    'Vegetable curry',
+    ['mix veg curry', 'vegetable korma', 'veg korma', 'lauki', 'vegetable kurma'],
+  ],
+  ['Bhindi Masala', 'Vegetable fry', ['vepudu']],
+  ['Masala chai', 'Tea', ['tea coffee milk']],
+];
+const categoryPhotos = families.map(([key, label, terms]) => ({
+  asset: dedicated.get(normalizeDishName(key)),
+  label,
+  terms,
+}));
+
 export function resolveFoodImage(name: string) {
   const normalized = normalizeDishName(name);
   const exact = dedicated.get(normalized);
   if (exact) return { asset: exact, category: undefined };
+  const family = categoryPhotos.find(
+    ({ asset, terms }) => asset && terms.some((term) => (' ' + normalized + ' ').includes(' ' + term + ' ')),
+  );
+  if (family?.asset) return { asset: family.asset, category: family.label };
   const words = normalized.split(' ');
   const match = assets.find((asset) => asset.category?.keywords.some((word) => words.includes(word)));
   return match ? { asset: match, category: match.category?.label } : undefined;

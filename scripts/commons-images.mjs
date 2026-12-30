@@ -90,7 +90,10 @@ async function discover(reportPath, inputPath) {
   const menus = input.snapshots?.map(({ menu }) => menu) ?? [input.menu ?? input];
   const names = [...new Set(menus.flatMap((menu) => Object.values(menu.dishes).map(({ name }) => name)))];
   const previous = await read(reportPath).catch(() => ({ results: {} }));
-  const cached = await read(registry);
+  const { normalizeDishName, resolveFoodImage } = await import('../src/prototype/food-catalog.ts');
+  const curated = await read('scripts/category-approvals.json');
+  const queries = new Map(curated.map(item => [normalizeDishName(item.dish), item.query ?? item.dish]));
+  const searched = new Map(Object.entries(previous.results).map(([name, row]) => [normalizeDishName(name), row]));
   const result = previous.results;
   const prefixes = {
     'Medu Wada': 'Medu vada',
@@ -102,11 +105,18 @@ async function discover(reportPath, inputPath) {
   let attempted = 0;
   let consecutiveErrors = 0;
   for (const name of names) {
-    if (result[name] && !result[name].error) continue;
-    if (cached.some((asset) => asset.names.includes(name))) {
+    if (Object.hasOwn(result, name)) continue;
+    const canonical = normalizeDishName(name);
+    const resolved = resolveFoodImage(name);
+    if (resolved && !resolved.category) {
       result[name] = { cached: true, candidates: [] };
       continue;
     }
+    if (searched.has(canonical)) {
+      result[name] = searched.get(canonical);
+      continue;
+    }
+    const searchName = queries.get(canonical) ?? prefixes[name] ?? canonical;
     try {
       const query = new URLSearchParams({
         action: 'query',
@@ -115,7 +125,7 @@ async function discover(reportPath, inputPath) {
         generator: 'search',
         gsrnamespace: '6',
         gsrlimit: '5',
-        gsrsearch: name.replace(/\([^)]*\)/g, ' ').trim(),
+        gsrsearch: searchName,
         prop: 'imageinfo',
         iiprop: 'url|mime|size|extmetadata',
         iiurlwidth: '480',
@@ -128,7 +138,7 @@ async function discover(reportPath, inputPath) {
         query.set('generator', 'allpages');
         query.set('gapnamespace', '6');
         query.set('gaplimit', '5');
-        query.set('gapprefix', (prefixes[name] ?? name.replace(/\([^)]*\)/g, ' ').split(/[,+/]/)[0]).trim());
+        query.set('gapprefix', searchName.charAt(0).toUpperCase() + searchName.slice(1));
       };
       if (process.env.MESSY_COMMONS_PREFIX_ONLY === '1') prefix();
       let data = await (await request(endpoint + '?' + query)).json();
@@ -150,11 +160,13 @@ async function discover(reportPath, inputPath) {
       result[name] = { error: error.message, candidates: [] };
       consecutiveErrors++;
     }
+    searched.set(canonical, result[name]);
     await save(reportPath, { scanned: Object.keys(result).length, total: names.length, results: result });
     if (consecutiveErrors >= 3)
       throw new Error('Three Commons requests failed in a row. Resume with the same report path.');
     await setTimeout(850);
   }
+  await save(reportPath, { scanned: Object.keys(result).length, total: names.length, results: result });
   console.log(
     JSON.stringify({
       names: names.length,
@@ -170,6 +182,7 @@ async function discoverFlickr(reportPath, names) {
     throw new Error('Supply 1 to 10 dish names for a targeted Openverse pass.');
   const report = await read(reportPath).catch(() => ({ results: {} }));
   for (const dish of names) {
+    if (Object.hasOwn(report.results, dish)) continue;
     const query = new URLSearchParams({
       q: dish,
       source: 'flickr',

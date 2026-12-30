@@ -43,16 +43,26 @@ export function ImportEditor({ draft, setDraft, catalog, history, needsReview, c
   const unresolved = draft.rows.filter(
     (row, index) => (row.name || row.meal || row.category) && !matches[index],
   ).length;
+  function jumpToIssue() {
+    const index = draft.rows.findIndex((row, i) => !matches[i] && !!(row.name || row.meal || row.category));
+    if (index < 0) return;
+    setPage(Math.floor(index / pageSize));
+    requestAnimationFrame(() => document.getElementById('assignment-' + index)?.focus());
+  }
   function update(index: number, patch: Partial<ImportRow>) {
     setDraft({ ...draft, rows: draft.rows.map((row, i) => (i === index ? { ...row, ...patch } : row)) });
   }
 
   return (
     <>
-      <NoticeEditor draft={draft} setDraft={setDraft} />
       <section className="phase-card">
         <div className="admin-heading">
           <h2>Location and effective dates</h2>
+          {unresolved > 0 && (
+            <button className="phase-button" onClick={jumpToIssue}>
+              Review unmatched ({unresolved})
+            </button>
+          )}
           <a className="phase-button" href="#review-changes">
             Review changes
           </a>
@@ -169,7 +179,7 @@ export function ImportEditor({ draft, setDraft, catalog, history, needsReview, c
           const matched = matches[index];
           const closed = !row.name && !row.meal && !row.category && /^\d{4}-\d{2}-\d{2}$/.test(row.when);
           return (
-            <fieldset className="assignment" key={index}>
+            <fieldset className="assignment" key={index} id={'assignment-' + index} tabIndex={-1}>
               <legend>
                 Row {index + 1} · {matched?.name ?? (closed ? 'Closed date' : 'Review match')}
               </legend>
@@ -292,6 +302,10 @@ export function ImportEditor({ draft, setDraft, catalog, history, needsReview, c
         )}
       </section>
       <section className="phase-card">
+        <details open={!!draft.notices || !!draft.timeOverrides}>
+          <summary>Closures, special menus and time changes</summary>
+          <NoticeEditor draft={draft} setDraft={setDraft} />
+        </details>
         <h2 id="review-changes" tabIndex={-1}>
           Review changes
         </h2>
@@ -367,6 +381,11 @@ export function ImportEditor({ draft, setDraft, catalog, history, needsReview, c
           <>
             <p className="admin-error" role="status">
               {validation.error}
+              {unresolved > 0 && (
+                <button className="phase-button" onClick={jumpToIssue}>
+                  Go to first unmatched dish
+                </button>
+              )}
             </p>
             <button className="primary" disabled>
               Accept local version

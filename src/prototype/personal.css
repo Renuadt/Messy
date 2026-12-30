@@ -657,3 +657,12 @@ button.dish-open {
 .profile-intro {
   padding-block: 12px;
 }
+
+.archive-rehearsal {
+  padding: calc(10px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
+  text-align: center;
+  background: #e3f89c;
+  color: #272038;
+  font-weight: 700;
+  font-size: 14px;
+}

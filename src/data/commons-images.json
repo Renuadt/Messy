@@ -1,6 +1,8 @@
 [
   {
-    "names": ["Pesarattu"],
+    "names": [
+      "Pesarattu"
+    ],
     "file": "commons/5c20657bc85ab3882d70.webp",
     "thumbnail": "commons/5c20657bc85ab3882d70-small.webp",
     "pageId": 16998436,
@@ -14,7 +16,9 @@
     }
   },
   {
-    "names": ["Medu Wada"],
+    "names": [
+      "Medu Wada"
+    ],
     "file": "commons/2d0292a8c8e6fc5b5f0c.webp",
     "thumbnail": "commons/2d0292a8c8e6fc5b5f0c-small.webp",
     "pageId": 40913856,
@@ -28,7 +32,9 @@
     }
   },
   {
-    "names": ["Guava"],
+    "names": [
+      "Guava"
+    ],
     "file": "commons/1f9521e6cc23fc2a3b9d.webp",
     "thumbnail": "commons/1f9521e6cc23fc2a3b9d-small.webp",
     "pageId": 127883386,
@@ -42,7 +48,9 @@
     }
   },
   {
-    "names": ["Gulab Jamun"],
+    "names": [
+      "Gulab Jamun"
+    ],
     "file": "flickr/2b8ae8c34e3313447ae0.webp",
     "thumbnail": "flickr/2b8ae8c34e3313447ae0-small.webp",
     "pageId": "403120539",
@@ -53,6 +61,486 @@
       "sourceUrl": "https://www.flickr.com/photos/87232391@N00/403120539",
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    }
+  },
+  {
+    "names": [
+      "Sambar"
+    ],
+    "file": "commons/76d67a5ae26ed7344d79.webp",
+    "thumbnail": "commons/76d67a5ae26ed7344d79-small.webp",
+    "pageId": 40922306,
+    "digest": "76d67a5ae26ed7344d790f97676ff18293017c7f70391c05e10426fb906a7e24",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Samphotography",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sambar,Kerala_cuisine.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "names": [
+      "Tomato Rasam"
+    ],
+    "file": "commons/e968259348d72b3509d0.webp",
+    "thumbnail": "commons/e968259348d72b3509d0-small.webp",
+    "pageId": 40558172,
+    "digest": "e968259348d72b3509d086c12ff90bbeaa1263c19c1f435d3c1ba44c6fb605aa",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Hayati123",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tomato_Rasam.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "names": [
+      "Green Salad (NI)"
+    ],
+    "file": "commons/a7c293c6d42f2bd4c496.webp",
+    "thumbnail": "commons/a7c293c6d42f2bd4c496-small.webp",
+    "pageId": 21111066,
+    "digest": "a7c293c6d42f2bd4c496ba290658ed1a10a4995a2228de52d75d1b945eb87f4c",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Jnanaranjan sahu",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Green_Salad.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "names": [
+      "Kadhai Paneer (for Veg)"
+    ],
+    "file": "commons/32dce0269a89971fee20.webp",
+    "thumbnail": "commons/32dce0269a89971fee20-small.webp",
+    "pageId": 102152984,
+    "digest": "32dce0269a89971fee20d42e10d961f828e8562ecb5e2358947cdafe4436ec9f",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Diajaitly",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kadhai_Paneer_with_Naan_-_Delhi-_002.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "names": [
+      "Aloo Paratha (NI)"
+    ],
+    "file": "commons/b364bdcdb7f68fdcee20.webp",
+    "thumbnail": "commons/b364bdcdb7f68fdcee20-small.webp",
+    "pageId": 40844820,
+    "digest": "b364bdcdb7f68fdcee20e7640328cf8808537a583c9005c784acc1c136dc7c61",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Mdsmds0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aloo_Paratha.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "names": [
+      "Papad"
+    ],
+    "file": "commons/769d2f922f2bfd5a179c.webp",
+    "thumbnail": "commons/769d2f922f2bfd5a179c-small.webp",
+    "pageId": 23923512,
+    "digest": "769d2f922f2bfd5a179c21d74be1635da91ff2f2faad371ed5fe056a6f23adc0",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Rameshng",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Papad_-_1.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "names": [
+      "Tomato Chutney"
+    ],
+    "file": "commons/503a895bdfa35027750a.webp",
+    "thumbnail": "commons/503a895bdfa35027750a-small.webp",
+    "pageId": 110593613,
+    "digest": "503a895bdfa35027750abed68922c762b0b8b8437376bfd20a2cbcd60b57f027",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Gaurav Dhwaj Khadka",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tomato_Chutney_2.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "names": [
+      "Tamarind Rice"
+    ],
+    "file": "commons/2aa6f67a805c995612ce.webp",
+    "thumbnail": "commons/2aa6f67a805c995612ce-small.webp",
+    "pageId": 40975758,
+    "digest": "2aa6f67a805c995612cef6e6fb797654212f25742b114d2bb1f25e01306c6766",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Talupu",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tamarind_Rice_(Puliyogare).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "names": [
+      "Dal Tadka"
+    ],
+    "file": "commons/ebfcf3159c1c22cfe948.webp",
+    "thumbnail": "commons/ebfcf3159c1c22cfe948-small.webp",
+    "pageId": 102245001,
+    "digest": "ebfcf3159c1c22cfe9480f28310249aeda1732913569179da925cb06f9c668bf",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "AugustineKajur",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dal_Tadka-Delhi.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "names": [
+      "Aloo Gobi Matar"
+    ],
+    "file": "commons/61a7ac6d66148bce9f3d.webp",
+    "thumbnail": "commons/61a7ac6d66148bce9f3d-small.webp",
+    "pageId": 110787123,
+    "digest": "61a7ac6d66148bce9f3d73a82c63d22cf2487a1ab5da0c0d53b92e907068be2c",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "やましこ",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aloo_Gobi_Matar_(49653225183).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "names": [
+      "Egg Curry (SI)"
+    ],
+    "file": "commons/642cca93039d5b88c6a2.webp",
+    "thumbnail": "commons/642cca93039d5b88c6a2-small.webp",
+    "pageId": 40820008,
+    "digest": "642cca93039d5b88c6a24cdd225768da2d4564dd13de755eeaf5f731686acf58",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Choudhuryabir",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Egg_Curry.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "names": [
+      "Aloo Bonda"
+    ],
+    "file": "commons/332f55589a9b24da0ea8.webp",
+    "thumbnail": "commons/332f55589a9b24da0ea8-small.webp",
+    "pageId": 40743993,
+    "digest": "332f55589a9b24da0ea8e2fc03aa5036168cb24f63e90abc748c9ff86061c2db",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Monicasnk",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aloo_Bonda.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "names": [
+      "Pongal"
+    ],
+    "file": "commons/5b5721406b3c6698c9df.webp",
+    "thumbnail": "commons/5b5721406b3c6698c9df-small.webp",
+    "pageId": 17670679,
+    "digest": "5b5721406b3c6698c9df452f8e0d4324bfb727f5a349e1abd0ef0ed7188242a8",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "த*உழவன்",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pongal-not_sweet-salem_Wiki_DEC2011-Tamil_Nadu592.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "names": [
+      "Bhel Puri"
+    ],
+    "file": "commons/33ac8187c92e5041cd29.webp",
+    "thumbnail": "commons/33ac8187c92e5041cd29-small.webp",
+    "pageId": 2205115,
+    "digest": "33ac8187c92e5041cd296881d029f2bf175065a8d02abeb863e9ef5c1934aac5",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Rakesh Krishna Kumar",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bhel_Puri_at_Juhu_Beach.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "names": [
+      "Whole wheat bread"
+    ],
+    "file": "commons/84044dfd183c5202c90d.webp",
+    "thumbnail": "commons/84044dfd183c5202c90d-small.webp",
+    "pageId": 72349899,
+    "digest": "84044dfd183c5202c90df3539c2cdc705a4164394ae63a7a5aa8169eeb3ffcbd",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "E4024",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Whole_wheat_bread.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "names": [
+      "Paani Puri"
+    ],
+    "file": "commons/f3ec847598b1acedc5af.webp",
+    "thumbnail": "commons/f3ec847598b1acedc5af-small.webp",
+    "pageId": 40717816,
+    "digest": "f3ec847598b1acedc5afa456d93daecbf3faae2f3ab82ead2ec390c5176cf193",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Prads2189",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paani_Puri.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "names": [
+      "Bhindi Masala"
+    ],
+    "file": "commons/f79566c59a2f92ea7278.webp",
+    "thumbnail": "commons/f79566c59a2f92ea7278-small.webp",
+    "pageId": 40878478,
+    "digest": "f79566c59a2f92ea72786258c8d77cf93f8de613b4bd7d9f05a1ba1c32e1a112",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Monali.mishra",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bhindi_Masala.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "names": [
+      "Boiled Egg"
+    ],
+    "file": "commons/2991848bf3a1bc6b675d.webp",
+    "thumbnail": "commons/2991848bf3a1bc6b675d-small.webp",
+    "pageId": 15816997,
+    "digest": "2991848bf3a1bc6b675d9b132b909a35e64d279fe4d4ce52c696eb57ccf8ebfa",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Ramesh NG",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boiled_Egg_-_Crossection.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "names": [
+      "Fryums"
+    ],
+    "file": "commons/337dd3caf489627380c5.webp",
+    "thumbnail": "commons/337dd3caf489627380c5-small.webp",
+    "pageId": 40964308,
+    "digest": "337dd3caf489627380c54c1df6f878c7077e0c271d930f3592efb278bb7a4f65",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Dharmadhyaksha",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fryums_-_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "names": [
+      "Upma"
+    ],
+    "file": "commons/cb417de0759e78f14590.webp",
+    "thumbnail": "commons/cb417de0759e78f14590-small.webp",
+    "pageId": 4589758,
+    "digest": "cb417de0759e78f145900635cac0c9d4ece4ee328a5fc941e05bfc370d737d8e",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "stu_spivack",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Upma.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "names": [
+      "Chapati"
+    ],
+    "file": "commons/cf7f9f2bd3af6eca682e.webp",
+    "thumbnail": "commons/cf7f9f2bd3af6eca682e-small.webp",
+    "pageId": 40832052,
+    "digest": "cf7f9f2bd3af6eca682e9974bf0d428d86245fa2bd81ffaaadbd1bd5c83b06fa",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Ashok Kumar P S",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chapathi.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "names": [
+      "Mango pickle"
+    ],
+    "file": "commons/ed52b0e1d449a1c3f7fe.webp",
+    "thumbnail": "commons/ed52b0e1d449a1c3f7fe-small.webp",
+    "pageId": 40671675,
+    "digest": "ed52b0e1d449a1c3f7fe7efa453801701d4b16e431dfc44e5234381d9c355b40",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "SHARATH1712",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mango_Pickle.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "names": [
+      "Cut Watermelon"
+    ],
+    "file": "commons/d4368b823c7c350ada0b.webp",
+    "thumbnail": "commons/d4368b823c7c350ada0b-small.webp",
+    "pageId": 19025094,
+    "digest": "d4368b823c7c350ada0b6fa48f478b20ed82d669ca8b2a3a1d2301a012483e14",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Irvin calicut",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Watermelon_sliced.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "names": [
+      "Mix Veg Pulao"
+    ],
+    "file": "commons/7bf493bcf6d23e4abcc8.webp",
+    "thumbnail": "commons/7bf493bcf6d23e4abcc8-small.webp",
+    "pageId": 40558140,
+    "digest": "7bf493bcf6d23e4abcc8cb78de2762890a3e1fdc577d69162e23f499f61bcbdf",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Hrishikes",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Veg_pulao.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "names": [
+      "Vegetable curry"
+    ],
+    "file": "commons/3169c953fd1f865a1c37.webp",
+    "thumbnail": "commons/3169c953fd1f865a1c37-small.webp",
+    "pageId": 30198407,
+    "digest": "3169c953fd1f865a1c37ad7928ca6ebc4a871e12982adbc8d531f4b9da508f7d",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Ibrahim Husain Meraj",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vegetable_Curry,_Dec_2013.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "names": [
+      "Cut Papaya"
+    ],
+    "file": "commons/12f4857078330cb365c0.webp",
+    "thumbnail": "commons/12f4857078330cb365c0-small.webp",
+    "pageId": 64076210,
+    "digest": "12f4857078330cb365c0f8b3843fa190b7f8be59f7734170d450445c656be70a",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Maksym Kozlenko",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Papaya_cut_half.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "names": [
+      "Plain idli"
+    ],
+    "file": "commons/06bb17723b1aa493e381.webp",
+    "thumbnail": "commons/06bb17723b1aa493e381-small.webp",
+    "pageId": 40982675,
+    "digest": "06bb17723b1aa493e381f47cb927e99e616b9b011c019e16f98d944199a62020",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "VeenaNair",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Idli_sambar_and_coconut_chutney.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "names": [
+      "Chicken curry"
+    ],
+    "file": "commons/65bae969147efe9e1765.webp",
+    "thumbnail": "commons/65bae969147efe9e1765-small.webp",
+    "pageId": 98961860,
+    "digest": "65bae969147efe9e1765dded5fb920a1c10e7f62f9c014a4fa94c257b1c7a830",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Rumi Borah~aswiki",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicken_curry,_Lakhimpur.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "names": [
+      "Curd rice"
+    ],
+    "file": "commons/4a613669474087f9a9b8.webp",
+    "thumbnail": "commons/4a613669474087f9a9b8-small.webp",
+    "pageId": 25387737,
+    "digest": "4a613669474087f9a9b80108669ee6bb4b8fa6a02f475c0fd3d5d54aefc78544",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "V Malik",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Curd_rice.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "names": [
+      "Masala chai"
+    ],
+    "file": "commons/d287a8f96a5ffc6b6bb4.webp",
+    "thumbnail": "commons/d287a8f96a5ffc6b6bb4-small.webp",
+    "pageId": 149116968,
+    "digest": "d287a8f96a5ffc6b6bb41c308a9db21954b5d4495399bd1456eb59764b178059",
+    "attribution": {
+      "kind": "licensed",
+      "creator": "Ganesh Mohan T",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masala_Chai.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   }
 ]

@@ -229,6 +229,7 @@ export function Admin() {
                         setError('');
                         setDraft(null);
                         setTab('history');
+                        window.scrollTo(0, 0);
                       } catch (cause) {
                         setError(errorText(cause));
                       }
@@ -355,7 +356,9 @@ export function Admin() {
                     try {
                       download(composePublication(state.snapshots), 'srm-menu.json');
                       setError('');
-                      setNotice('Shared release exported. The owner can publish it from GitHub.');
+                      setNotice(
+                        'Release ready. Replace public/srm-menu.json in GitHub, then run Publish approved SRM menu on main.',
+                      );
                     } catch (cause) {
                       setError(errorText(cause));
                     }

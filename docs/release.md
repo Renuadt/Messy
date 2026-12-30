@@ -36,3 +36,11 @@ After the owner approves an HTTPS Pages deployment, verify its project-subpath U
 - After one online launch and completed service worker installation, enable Airplane Mode, relaunch the installed app and check the last accepted menu, food images and diary.
 - With a deliberately dated test schedule, verify a closure, changed time and the next meal after midnight. Background and resume through a meal boundary.
 - Publish a newer approved test release when authorized. Verify the update control, redeploy the repaired data if required, and reopen offline. Browser automation cannot establish iOS installation, eviction behavior or device performance.
+
+## October test preview
+
+Run `npm run build:preview` then `npm run preview`. The test build ignores local and published schedules. The countdown replays the archive weekday at the current campus time. Use a separate HTTPS testing origin on iPhone so rehearsal diary entries stay separate. The local computer's loopback URL works only on that computer. Rebuild with the normal production command for release.
+
+New category photographs are recorded in scripts/category-approvals.json and the local asset registry. Keep the same discovery report to skip prior queries including empty results and errors. To retry a corrected search, remove just that report entry. Category aliases affect photography only.
+
+The six additional reference matches use the [USDA SR Legacy CSV](https://fdc.nal.usda.gov/download-datasets), nutrients 1008, 1003, 1005 and 1004 per 100 g. Each source label describes the proxy. Replace reference estimates with documented ingredient weights and cooked yield when kitchen records become available.

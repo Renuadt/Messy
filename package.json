@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "build:preview": "node scripts/archive-preview.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.ts",
     "build": "node scripts/check-publication.mjs && tsc --noEmit && vite build && node scripts/build-worker.mjs",

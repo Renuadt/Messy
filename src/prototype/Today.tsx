@@ -1,15 +1,41 @@
+import { resolveFoodImage } from './food-catalog.ts';
 import { MenuNotice } from '../ui/MenuNotice.tsx';
 import { useRef, useState } from 'react';
 import type { Menu } from '../domain/menu.ts';
 import type { studentService } from '../domain/student-service.ts';
 import { MealService, ShareMenu } from './MealService.tsx';
-import { campusDate, type ScheduledMeal } from '../domain/schedule.ts';
+import { campusDate, getMealStatus, type ScheduledMeal } from '../domain/schedule.ts';
 import type { Profile } from '../storage/dining.ts';
 import { Flourish, Food, Icon } from './Art.tsx';
 import { dateLabel, mealName, timeLabel } from './sample.ts';
 import type { Dish, diningDay, suggestions } from './sample.ts';
 import { Progress } from './Progress.tsx';
 import type { nutritionTotals } from '../domain/nutrition.ts';
+
+import { useCampusClock } from '../ui/useCampusClock.ts';
+import { countdownLabel } from '../domain/student-service.ts';
+
+function ArchiveCountdown({ menu }: { menu: Menu }) {
+  const now = useCampusClock('minute');
+  const today = campusDate(new Date(now));
+  const dayOffset = new Date(today).getUTCDay();
+  const simulated = new Date(
+    Date.parse('2026-10-04T00:00:00+05:30') +
+      dayOffset * 86400000 +
+      now -
+      Date.parse(today + 'T00:00:00+05:30'),
+  );
+  const status = getMealStatus(menu, simulated);
+  const slot = status.live[0] ?? status.upcoming;
+  if (!slot) return null;
+  const target = status.live.length ? slot.endsAt : slot.startsAt;
+  return (
+    <p className="menu-notice">
+      Simulated October schedule · {slot.meal.label} {status.live.length ? 'ends' : 'starts'} in{' '}
+      {countdownLabel(target.getTime() - simulated.getTime())}
+    </p>
+  );
+}
 
 interface Props {
   day: ReturnType<typeof diningDay>;
@@ -58,6 +84,7 @@ export function Today({
   const touch = useRef({ x: 0, y: 0 });
   const position = slide % Math.max(1, featured.length);
   const current = featured[position];
+  const category = current && resolveFoodImage(current.dish.imageKey ?? current.dish.name)?.category;
 
   function move(direction: number) {
     setSlide((index) => (index + direction + featured.length) % featured.length);
@@ -80,6 +107,9 @@ export function Today({
       {releasedAt && !day.archive && (
         <p className="menu-freshness">Published {dateLabel(campusDate(new Date(releasedAt)), true)}</p>
       )}
+      {day.archive &&
+        import.meta.env.VITE_ARCHIVE_PREVIEW === '1' &&
+        import.meta.env.VITE_PUBLIC_RELEASE !== '1' && <ArchiveCountdown menu={menu} />}
       <MenuNotice menu={menu} date={day.today} />
       {current && focus ? (
         <section
@@ -105,7 +135,7 @@ export function Today({
             <h1 key={current.dish.id}>{current.dish.name}</h1>
           </div>
           <p className="dish-reason">
-            {current.reason}
+            {category && current.reason === 'On this menu.' ? category + ' category photo' : current.reason}
             {ratings[current.dish.id] && ' · You rated ' + ratings[current.dish.id] + '/5'}
           </p>
           <button className="primary view" onClick={() => showDish(current.dish)}>
